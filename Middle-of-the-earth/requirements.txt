@@ -1,0 +1,11 @@
+# Tasks 1-2 (graph, ontology) and Task 3 (chatbot)
+neo4j==5.28.8
+python-dotenv==1.2.1
+rdflib==7.6.0
+rdflib-neo4j==1.1
+# Report, slides, figures and notebook builders
+Markdown==3.11.4
+matplotlib==3.11.2
+nbformat==5.11.1
+pillow==13.0.0
+python-pptx==1.0.2

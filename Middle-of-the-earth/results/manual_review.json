@@ -1,0 +1,109 @@
+{
+  "about": "Human verdict on each answer, made by reading the generated Cypher, the rows and the answer against the reference query. 'verdicts': results/test_results.json (Colab run of v1 and v2, 2026-12-06 21:07) and results/test_results_v3.json (Colab run of v3, 2026-12-07 06:05 UTC). 'verdicts_repeat': results/test_results_run2.json (second Colab run of v1 and v2, 2026-12-07 04:42 UTC). correct = right and complete; incomplete = true but leaves out facts the graph has; wrong = states something false. Used by report/build_report.py and slides/build_slides.py. A missing entry counts as correct.",
+  "verdicts": {
+    "v1": {
+      "1": {
+        "verdict": "incomplete",
+        "note": "Returned the node only; the answer misses that Aragorn is a member of the Fellowship."
+      },
+      "10": {
+        "verdict": "wrong",
+        "note": "ORDER BY ... LIMIT 1 keeps one row of a tie: says Frodo has more companions, but both have 8."
+      },
+      "11": {
+        "verdict": "incomplete",
+        "note": "Total (11) is right, but kinds come from the race property: no count per kind, Sauron (no race) left out; ontology not used."
+      },
+      "12": {
+        "verdict": "correct",
+        "note": "Invented a KILLED relationship (0 rows), then correctly said the graph does not contain the answer."
+      }
+    },
+    "v2": {
+      "1": {
+        "verdict": "incomplete",
+        "note": "Returned the properties only; the answer misses that Aragorn is a member of the Fellowship."
+      },
+      "11": {
+        "verdict": "incomplete",
+        "note": "Same query shape as v1: race property instead of INSTANCE_OF/subClassOf, no count per kind."
+      },
+      "12": {
+        "verdict": "correct",
+        "note": "Invented KILLED again; the 0-row retry produced the same query; correct 'not in the graph' answer."
+      }
+    },
+    "v3": {
+      "1": {
+        "verdict": "correct",
+        "note": "Followed every relationship of the node: race, alias, Fellowship membership and the 8 companions (marked inferred)."
+      },
+      "2": {
+        "verdict": "correct",
+        "note": "Properties and all 5 relationships: type, creator, place of forging, Bilbo, Frodo and Boromir."
+      },
+      "5": {
+        "verdict": "correct",
+        "note": "Right route. The query returned node names only, so the provenance text could not name the ROUTE_TO edges ('no relationship was used')."
+      },
+      "8": {
+        "verdict": "correct",
+        "note": "Used INSTANCE_OF -> Class 'Hobbit' instead of the race property."
+      },
+      "9": {
+        "verdict": "correct",
+        "note": "Counted per class through INSTANCE_OF: 4 Hobbits, 2 Men."
+      },
+      "10": {
+        "verdict": "correct",
+        "note": "No LIMIT: returned both counts (8 and 8) and reported the tie."
+      },
+      "11": {
+        "verdict": "correct",
+        "note": "Walked INSTANCE_OF/subClassOf*0..: same rows as the reference query, Sauron counted as a plain Character."
+      },
+      "12": {
+        "verdict": "correct",
+        "note": "The LLM answered NONE, so no query ran; the bot said the graph does not contain the answer."
+      }
+    }
+  },
+  "verdicts_repeat": {
+    "v1": {
+      "1": {
+        "verdict": "incomplete",
+        "note": "Same query as run 1 (RETURN c): no relationships, so Fellowship membership is missing."
+      },
+      "10": {
+        "verdict": "wrong",
+        "note": "LIMIT 1 again: 'Frodo Baggins has more companions', but both have 8."
+      },
+      "11": {
+        "verdict": "correct",
+        "note": "Grouped by the race property: 5 Hobbits, 2 Men, 1 Wizard, 1 Elf, 1 Dwarf and 1 'unspecified' (Sauron). Right counts, but the ontology was not used."
+      },
+      "12": {
+        "verdict": "correct",
+        "note": "Invented KILLED again (0 rows); said the graph does not contain the answer."
+      }
+    },
+    "v2": {
+      "1": {
+        "verdict": "incomplete",
+        "note": "Same query as run 1: properties only, Fellowship membership missing."
+      },
+      "2": {
+        "verdict": "incomplete",
+        "note": "Relationships returned, but not the type property: the answer leaves out 'Ring of Power'."
+      },
+      "11": {
+        "verdict": "correct",
+        "note": "Grouped by race like v1: right counts, Sauron as 'unspecified'; ontology not used."
+      },
+      "12": {
+        "verdict": "incomplete",
+        "note": "Matched any relationship into Boromir: only Aragorn -COMPANION_OF-> Boromir (stored once per pair), so the answer says 'not in the graph' but adds that only Aragorn is his companion; provenance became 'inferred'."
+      }
+    }
+  }
+}

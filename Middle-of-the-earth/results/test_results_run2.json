@@ -1,0 +1,1614 @@
+{
+  "meta": {
+    "provider": "colab",
+    "model": null,
+    "date": "2026-12-07 04:42"
+  },
+  "results": [
+    {
+      "question": "Who is Aragorn?",
+      "version": "v1",
+      "cypher": "MATCH (c:Character {name: 'Aragorn'})\nRETURN c",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character {name: 'Aragorn'})\nRETURN c",
+          "llm_cypher": "MATCH (c:Character {name: 'Aragorn'})\nRETURN c",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "c": {
+            "race": "Man",
+            "name": "Aragorn",
+            "alias": "Strider",
+            "_labels": [
+              "Character"
+            ]
+          }
+        }
+      ],
+      "answer": "Aragorn is a character whose race is Man. He is also known by the alias Strider.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [],
+        "inferred_types": [],
+        "text": "Provenance: EXPLICIT. This answer comes from node properties stored explicitly in the graph (no relationship was used)."
+      },
+      "final_answer": "Aragorn is a character whose race is Man. He is also known by the alias Strider.\nProvenance: EXPLICIT. This answer comes from node properties stored explicitly in the graph (no relationship was used).",
+      "id": 1,
+      "type": "Entity information",
+      "expected_provenance": "explicit",
+      "reference": "MATCH (c:Character {name: 'Aragorn'}) OPTIONAL MATCH (c)-[:MEMBER_OF]->(g:Group) RETURN c.name AS name, c.race AS race, c.alias AS alias, collect(g.name) AS member_of",
+      "reference_rows": [
+        {
+          "name": "Aragorn",
+          "race": "Man",
+          "alias": "Strider",
+          "member_of": [
+            "Fellowship of the Ring"
+          ]
+        }
+      ],
+      "seconds": 14.0,
+      "auto_check": {
+        "verdict": "partial",
+        "coverage": 0.75,
+        "missing": [
+          "fellowship of the ring"
+        ]
+      }
+    },
+    {
+      "question": "What do we know about the One Ring?",
+      "version": "v1",
+      "cypher": "MATCH (a:Artifact)\nWHERE a.name CONTAINS 'One Ring'\nOPTIONAL MATCH (a)-[r]-(related)\nRETURN a, r, related",
+      "attempts": [
+        {
+          "cypher": "MATCH (a:Artifact)\nWHERE a.name CONTAINS 'One Ring'\nOPTIONAL MATCH (a)-[r]-(related)\nRETURN a, r, related",
+          "llm_cypher": "MATCH (a:Artifact)\nWHERE a.name CONTAINS 'One Ring'\nOPTIONAL MATCH (a)-[r]-(related)\nRETURN a, r, related",
+          "repaired": false,
+          "error": null,
+          "rows": 6
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "a": {
+            "name": "One Ring",
+            "type": "Ring of Power",
+            "_labels": [
+              "Artifact"
+            ]
+          },
+          "r": {
+            "_type": "BEARS",
+            "_from": "Frodo Baggins",
+            "_to": "One Ring"
+          },
+          "related": {
+            "race": "Hobbit",
+            "name": "Frodo Baggins",
+            "_labels": [
+              "Character"
+            ]
+          }
+        },
+        {
+          "a": {
+            "name": "One Ring",
+            "type": "Ring of Power",
+            "_labels": [
+              "Artifact"
+            ]
+          },
+          "r": {
+            "_type": "CREATED",
+            "_from": "Sauron",
+            "_to": "One Ring"
+          },
+          "related": {
+            "name": "Sauron",
+            "title": "Dark Lord",
+            "_labels": [
+              "Character"
+            ]
+          }
+        },
+        {
+          "a": {
+            "name": "One Ring",
+            "type": "Ring of Power",
+            "_labels": [
+              "Artifact"
+            ]
+          },
+          "r": {
+            "_type": "FORGED_IN",
+            "_from": "One Ring",
+            "_to": "Mordor"
+          },
+          "related": {
+            "name": "Mordor",
+            "type": "land",
+            "_labels": [
+              "Place"
+            ]
+          }
+        },
+        {
+          "a": {
+            "name": "One Ring",
+            "type": "Ring of Power",
+            "_labels": [
+              "Artifact"
+            ]
+          },
+          "r": {
+            "_type": "POSSESSED",
+            "_from": "Bilbo Baggins",
+            "_to": "One Ring"
+          },
+          "related": {
+            "race": "Hobbit",
+            "name": "Bilbo Baggins",
+            "_labels": [
+              "Character"
+            ]
+          }
+        },
+        {
+          "a": {
+            "name": "One Ring",
+            "type": "Ring of Power",
+            "_labels": [
+              "Artifact"
+            ]
+          },
+          "r": {
+            "_type": "TRIED_TO_TAKE",
+            "_from": "Boromir",
+            "_to": "One Ring"
+          },
+          "related": {
+            "race": "Man",
+            "name": "Boromir",
+            "_labels": [
+              "Character"
+            ]
+          }
+        },
+        {
+          "a": {
+            "name": "One Ring",
+            "type": "Ring of Power",
+            "_labels": [
+              "Artifact"
+            ]
+          },
+          "r": {
+            "_type": "INSTANCE_OF",
+            "_from": "One Ring",
+            "_to": null
+          },
+          "related": {
+            "comment": "A notable object",
+            "label": "Artifact",
+            "uri": "http://example.org/lotr#Artifact",
+            "_labels": [
+              "Class"
+            ]
+          }
+        }
+      ],
+      "answer": "The One Ring is an artifact classified as a Ring of Power that was created by the Dark Lord Sauron and forged in Mordor. It was possessed by the Hobbit Bilbo Baggins and borne by the Hobbit Frodo Baggins. Additionally, Boromir, a Man, tried to take the Ring.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "BEARS",
+          "CREATED",
+          "FORGED_IN",
+          "INSTANCE_OF",
+          "POSSESSED",
+          "TRIED_TO_TAKE"
+        ],
+        "inferred_types": [],
+        "text": "Provenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (BEARS, CREATED, FORGED_IN, INSTANCE_OF, POSSESSED, TRIED_TO_TAKE)."
+      },
+      "final_answer": "The One Ring is an artifact classified as a Ring of Power that was created by the Dark Lord Sauron and forged in Mordor. It was possessed by the Hobbit Bilbo Baggins and borne by the Hobbit Frodo Baggins. Additionally, Boromir, a Man, tried to take the Ring.\nProvenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (BEARS, CREATED, FORGED_IN, INSTANCE_OF, POSSESSED, TRIED_TO_TAKE).",
+      "id": 2,
+      "type": "Entity information",
+      "expected_provenance": "explicit",
+      "reference": "MATCH (r:Artifact {name: 'One Ring'}) OPTIONAL MATCH (r)-[:FORGED_IN]->(p:Place) OPTIONAL MATCH (c:Character)-[rel]->(r) RETURN r.name AS artifact, r.type AS type, p.name AS forged_in, collect(c.name) AS characters",
+      "reference_rows": [
+        {
+          "artifact": "One Ring",
+          "type": "Ring of Power",
+          "forged_in": "Mordor",
+          "characters": [
+            "Frodo Baggins",
+            "Sauron",
+            "Bilbo Baggins",
+            "Boromir"
+          ]
+        }
+      ],
+      "seconds": 24.4,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "What is the relationship between Sam and Frodo?",
+      "version": "v1",
+      "cypher": "MATCH (c1:Character)-[r]-(c2:Character)\nWHERE c1.name CONTAINS 'Sam' AND c2.name CONTAINS 'Frodo'\nRETURN type(r)",
+      "attempts": [
+        {
+          "cypher": "MATCH (c1:Character)-[r]-(c2:Character)\nWHERE c1.name CONTAINS 'Sam' AND c2.name CONTAINS 'Frodo'\nRETURN type(r)",
+          "llm_cypher": "MATCH (c1:Character)-[r]-(c2:Character)\nWHERE c1.name CONTAINS 'Sam' AND c2.name CONTAINS 'Frodo'\nRETURN type(r)",
+          "repaired": false,
+          "error": null,
+          "rows": 2
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "type(r)": "GARDENER_OF"
+        },
+        {
+          "type(r)": "COMPANION_OF"
+        }
+      ],
+      "answer": "The relationships between Sam and Frodo are gardener of and companion of.",
+      "provenance": {
+        "kind": "explicit + inferred",
+        "explicit_types": [
+          "GARDENER_OF"
+        ],
+        "inferred_types": [
+          "COMPANION_OF"
+        ],
+        "text": "Provenance: EXPLICIT + INFERRED. The answer combines relationships stored explicitly in the graph (GARDENER_OF) and relationships produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF)."
+      },
+      "final_answer": "The relationships between Sam and Frodo are gardener of and companion of.\nProvenance: EXPLICIT + INFERRED. The answer combines relationships stored explicitly in the graph (GARDENER_OF) and relationships produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF).",
+      "id": 3,
+      "type": "Relationship",
+      "expected_provenance": "explicit + inferred",
+      "reference": "MATCH (:Character {name: 'Samwise Gamgee'})-[r]-(:Character {name: 'Frodo Baggins'}) RETURN type(r) AS relation",
+      "reference_rows": [
+        {
+          "relation": "GARDENER_OF"
+        },
+        {
+          "relation": "COMPANION_OF"
+        }
+      ],
+      "seconds": 13.7,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Are Legolas and Gimli companions?",
+      "version": "v1",
+      "cypher": "MATCH (c1:Character {name: 'Legolas'})-[r:COMPANION_OF]-(c2:Character {name: 'Gimli'})\nRETURN count(r) > 0 AS are_companions",
+      "attempts": [
+        {
+          "cypher": "MATCH (c1:Character {name: 'Legolas'})-[r:COMPANION_OF]-(c2:Character {name: 'Gimli'})\nRETURN count(r) > 0 AS are_companions",
+          "llm_cypher": "MATCH (c1:Character {name: 'Legolas'})-[r:COMPANION_OF]-(c2:Character {name: 'Gimli'})\nRETURN count(r) > 0 AS are_companions",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "are_companions": true
+        }
+      ],
+      "answer": "Yes, Legolas and Gimli are companions.",
+      "provenance": {
+        "kind": "inferred",
+        "explicit_types": [],
+        "inferred_types": [
+          "COMPANION_OF"
+        ],
+        "text": "Provenance: INFERRED. This answer was produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF), not by a stored fact."
+      },
+      "final_answer": "Yes, Legolas and Gimli are companions.\nProvenance: INFERRED. This answer was produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF), not by a stored fact.",
+      "id": 4,
+      "type": "Relationship",
+      "expected_provenance": "inferred",
+      "reference": "MATCH (:Character {name: 'Legolas'})-[r:COMPANION_OF]-(:Character {name: 'Gimli'}) RETURN count(r) > 0 AS are_companions",
+      "reference_rows": [
+        {
+          "are_companions": true
+        }
+      ],
+      "seconds": 17.3,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "How can one get from the Shire to Mordor?",
+      "version": "v1",
+      "cypher": "MATCH path = (p1:Place {name: 'The Shire'})-[:ROUTE_TO*]->(p2:Place {name: 'Mordor'})\nRETURN path",
+      "attempts": [
+        {
+          "cypher": "MATCH path = (p1:Place {name: 'The Shire'})-[:ROUTE_TO*]->(p2:Place {name: 'Mordor'})\nRETURN path",
+          "llm_cypher": "MATCH path = (p1:Place {name: 'The Shire'})-[:ROUTE_TO*]->(p2:Place {name: 'Mordor'})\nRETURN path",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "path": {
+            "_path": [
+              "The Shire",
+              "-[ROUTE_TO]-",
+              "Rivendell",
+              "-[ROUTE_TO]-",
+              "Moria",
+              "-[ROUTE_TO]-",
+              "Lothlórien",
+              "-[ROUTE_TO]-",
+              "Mordor"
+            ]
+          }
+        }
+      ],
+      "answer": "To get from the Shire to Mordor, one can travel along a route passing through Rivendell, Moria, and Lothlórien before reaching Mordor.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "ROUTE_TO"
+        ],
+        "inferred_types": [],
+        "text": "Provenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (ROUTE_TO)."
+      },
+      "final_answer": "To get from the Shire to Mordor, one can travel along a route passing through Rivendell, Moria, and Lothlórien before reaching Mordor.\nProvenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (ROUTE_TO).",
+      "id": 5,
+      "type": "Path-finding",
+      "expected_provenance": "explicit",
+      "reference": "MATCH p = (:Place {name: 'The Shire'})-[:ROUTE_TO*]->(:Place {name: 'Mordor'}) RETURN [n IN nodes(p) | n.name] AS route",
+      "reference_rows": [
+        {
+          "route": [
+            "The Shire",
+            "Rivendell",
+            "Moria",
+            "Lothlórien",
+            "Mordor"
+          ]
+        }
+      ],
+      "seconds": 21.7,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "How is Bilbo connected to Mordor?",
+      "version": "v1",
+      "cypher": "MATCH path = shortestPath((c:Character)-[*]-(p:Place {name: 'Mordor'}))\nWHERE c.name CONTAINS 'Bilbo'\nRETURN path",
+      "attempts": [
+        {
+          "cypher": "MATCH path = shortestPath((c:Character)-[*]-(p:Place {name: 'Mordor'}))\nWHERE c.name CONTAINS 'Bilbo'\nRETURN path",
+          "llm_cypher": "MATCH path = shortestPath((c:Character)-[*]-(p:Place {name: 'Mordor'}))\nWHERE c.name CONTAINS 'Bilbo'\nRETURN path",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "path": {
+            "_path": [
+              "Bilbo Baggins",
+              "-[POSSESSED]-",
+              "One Ring",
+              "-[FORGED_IN]-",
+              "Mordor"
+            ]
+          }
+        }
+      ],
+      "answer": "Bilbo Baggins is connected to Mordor through the One Ring. He possessed the One Ring, which was forged in Mordor.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "FORGED_IN",
+          "POSSESSED"
+        ],
+        "inferred_types": [],
+        "text": "Provenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (FORGED_IN, POSSESSED)."
+      },
+      "final_answer": "Bilbo Baggins is connected to Mordor through the One Ring. He possessed the One Ring, which was forged in Mordor.\nProvenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (FORGED_IN, POSSESSED).",
+      "id": 6,
+      "type": "Path-finding",
+      "expected_provenance": "explicit",
+      "reference": "MATCH p = shortestPath((:Character {name: 'Bilbo Baggins'})-[*]-(:Place {name: 'Mordor'})) WHERE none(n IN nodes(p) WHERE n:Resource) RETURN [n IN nodes(p) | n.name] AS nodes, [r IN relationships(p) | type(r)] AS relations",
+      "reference_rows": [
+        {
+          "nodes": [
+            "Bilbo Baggins",
+            "One Ring",
+            "Mordor"
+          ],
+          "relations": [
+            "POSSESSED",
+            "FORGED_IN"
+          ]
+        }
+      ],
+      "seconds": 18.6,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Who are Gimli's companions?",
+      "version": "v1",
+      "cypher": "MATCH (c:Character {name: 'Gimli'})-[:COMPANION_OF]-(companion:Character)\nRETURN companion.name",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character {name: 'Gimli'})-[:COMPANION_OF]-(companion:Character)\nRETURN companion.name",
+          "llm_cypher": "MATCH (c:Character {name: 'Gimli'})-[:COMPANION_OF]-(companion:Character)\nRETURN companion.name",
+          "repaired": false,
+          "error": null,
+          "rows": 8
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "companion.name": "Samwise Gamgee"
+        },
+        {
+          "companion.name": "Merry Brandybuck"
+        },
+        {
+          "companion.name": "Pippin Took"
+        },
+        {
+          "companion.name": "Legolas"
+        },
+        {
+          "companion.name": "Frodo Baggins"
+        },
+        {
+          "companion.name": "Gandalf"
+        },
+        {
+          "companion.name": "Aragorn"
+        },
+        {
+          "companion.name": "Boromir"
+        }
+      ],
+      "answer": "Gimli's companions are Samwise Gamgee, Merry Brandybuck, Pippin Took, Legolas, Frodo Baggins, Gandalf, Aragorn, and Boromir.",
+      "provenance": {
+        "kind": "inferred",
+        "explicit_types": [],
+        "inferred_types": [
+          "COMPANION_OF"
+        ],
+        "text": "Provenance: INFERRED. This answer was produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF), not by a stored fact."
+      },
+      "final_answer": "Gimli's companions are Samwise Gamgee, Merry Brandybuck, Pippin Took, Legolas, Frodo Baggins, Gandalf, Aragorn, and Boromir.\nProvenance: INFERRED. This answer was produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF), not by a stored fact.",
+      "id": 7,
+      "type": "Listing",
+      "expected_provenance": "inferred",
+      "reference": "MATCH (:Character {name: 'Gimli'})-[:COMPANION_OF]-(c:Character) RETURN c.name AS companion ORDER BY companion",
+      "reference_rows": [
+        {
+          "companion": "Aragorn"
+        },
+        {
+          "companion": "Boromir"
+        },
+        {
+          "companion": "Frodo Baggins"
+        },
+        {
+          "companion": "Gandalf"
+        },
+        {
+          "companion": "Legolas"
+        },
+        {
+          "companion": "Merry Brandybuck"
+        },
+        {
+          "companion": "Pippin Took"
+        },
+        {
+          "companion": "Samwise Gamgee"
+        }
+      ],
+      "seconds": 10.2,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Which members of the Fellowship are Hobbits?",
+      "version": "v1",
+      "cypher": "MATCH (c:Character)-[:MEMBER_OF]->(g:Group)\nWHERE g.name CONTAINS 'Fellowship' AND c.race = 'Hobbit'\nRETURN c.name",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character)-[:MEMBER_OF]->(g:Group)\nWHERE g.name CONTAINS 'Fellowship' AND c.race = 'Hobbit'\nRETURN c.name",
+          "llm_cypher": "MATCH (c:Character)-[:MEMBER_OF]->(g:Group)\nWHERE g.name CONTAINS 'Fellowship' AND c.race = 'Hobbit'\nRETURN c.name",
+          "repaired": false,
+          "error": null,
+          "rows": 4
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "c.name": "Frodo Baggins"
+        },
+        {
+          "c.name": "Samwise Gamgee"
+        },
+        {
+          "c.name": "Merry Brandybuck"
+        },
+        {
+          "c.name": "Pippin Took"
+        }
+      ],
+      "answer": "The members of the Fellowship who are Hobbits are Frodo Baggins, Samwise Gamgee, Merry Brandybuck, and Pippin Took.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "MEMBER_OF"
+        ],
+        "inferred_types": [],
+        "text": "Provenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (MEMBER_OF)."
+      },
+      "final_answer": "The members of the Fellowship who are Hobbits are Frodo Baggins, Samwise Gamgee, Merry Brandybuck, and Pippin Took.\nProvenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (MEMBER_OF).",
+      "id": 8,
+      "type": "Listing",
+      "expected_provenance": "explicit",
+      "reference": "MATCH (c:Character {race: 'Hobbit'})-[:MEMBER_OF]->(:Group {name: 'Fellowship of the Ring'}) RETURN c.name AS hobbit ORDER BY hobbit",
+      "reference_rows": [
+        {
+          "hobbit": "Frodo Baggins"
+        },
+        {
+          "hobbit": "Merry Brandybuck"
+        },
+        {
+          "hobbit": "Pippin Took"
+        },
+        {
+          "hobbit": "Samwise Gamgee"
+        }
+      ],
+      "seconds": 9.5,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Are there more Hobbits or Men in the Fellowship?",
+      "version": "v1",
+      "cypher": "MATCH (c:Character)-[:MEMBER_OF]->(g:Group)\nWHERE g.name CONTAINS 'Fellowship' AND c.race IN ['Hobbit', 'Man']\nRETURN c.race AS race, count(c) AS count\nORDER BY count DESC",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character)-[:MEMBER_OF]->(g:Group)\nWHERE g.name CONTAINS 'Fellowship' AND c.race IN ['Hobbit', 'Man']\nRETURN c.race AS race, count(c) AS count\nORDER BY count DESC",
+          "llm_cypher": "MATCH (c:Character)-[:MEMBER_OF]->(g:Group)\nWHERE g.name CONTAINS 'Fellowship' AND c.race IN ['Hobbit', 'Man']\nRETURN c.race AS race, count(c) AS count\nORDER BY count DESC",
+          "repaired": false,
+          "error": null,
+          "rows": 2
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "race": "Hobbit",
+          "count": 4
+        },
+        {
+          "race": "Man",
+          "count": 2
+        }
+      ],
+      "answer": "There are more Hobbits than Men in the Fellowship. The Fellowship includes four Hobbits and two Men.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "MEMBER_OF"
+        ],
+        "inferred_types": [],
+        "text": "Provenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (MEMBER_OF)."
+      },
+      "final_answer": "There are more Hobbits than Men in the Fellowship. The Fellowship includes four Hobbits and two Men.\nProvenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (MEMBER_OF).",
+      "id": 9,
+      "type": "Comparison",
+      "expected_provenance": "explicit",
+      "reference": "MATCH (c:Character)-[:MEMBER_OF]->(:Group {name: 'Fellowship of the Ring'}) WHERE c.race IN ['Hobbit', 'Man'] RETURN c.race AS race, count(*) AS members",
+      "reference_rows": [
+        {
+          "race": "Hobbit",
+          "members": 4
+        },
+        {
+          "race": "Man",
+          "members": 2
+        }
+      ],
+      "seconds": 19.4,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Who has more companions, Frodo or Gandalf?",
+      "version": "v1",
+      "cypher": "MATCH (c:Character)\nWHERE c.name CONTAINS 'Frodo' OR c.name CONTAINS 'Gandalf'\nMATCH (c)-[:COMPANION_OF]-(companion:Character)\nRETURN c.name AS character, count(DISTINCT companion) AS companions\nORDER BY companions DESC\nLIMIT 1",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character)\nWHERE c.name CONTAINS 'Frodo' OR c.name CONTAINS 'Gandalf'\nMATCH (c)-[:COMPANION_OF]-(companion:Character)\nRETURN c.name AS character, count(DISTINCT companion) AS companions\nORDER BY companions DESC\nLIMIT 1",
+          "llm_cypher": "MATCH (c:Character)\nWHERE c.name CONTAINS 'Frodo' OR c.name CONTAINS 'Gandalf'\nMATCH (c)-[:COMPANION_OF]-(companion:Character)\nRETURN c.name AS character, count(DISTINCT companion) AS companions\nORDER BY companions DESC\nLIMIT 1",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "character": "Frodo Baggins",
+          "companions": 8
+        }
+      ],
+      "answer": "Frodo Baggins has more companions, with a total of 8 companions.",
+      "provenance": {
+        "kind": "inferred",
+        "explicit_types": [],
+        "inferred_types": [
+          "COMPANION_OF"
+        ],
+        "text": "Provenance: INFERRED. This answer was produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF), not by a stored fact."
+      },
+      "final_answer": "Frodo Baggins has more companions, with a total of 8 companions.\nProvenance: INFERRED. This answer was produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF), not by a stored fact.",
+      "id": 10,
+      "type": "Comparison",
+      "expected_provenance": "inferred",
+      "reference": "MATCH (c:Character)-[:COMPANION_OF]-(x:Character) WHERE c.name IN ['Frodo Baggins', 'Gandalf'] RETURN c.name AS character, count(DISTINCT x) AS companions",
+      "reference_rows": [
+        {
+          "character": "Frodo Baggins",
+          "companions": 8
+        },
+        {
+          "character": "Gandalf",
+          "companions": 8
+        }
+      ],
+      "seconds": 17.1,
+      "auto_check": {
+        "verdict": "partial",
+        "coverage": 0.67,
+        "missing": [
+          "gandalf"
+        ]
+      }
+    },
+    {
+      "question": "How many characters are in the graph, and of which kinds?",
+      "version": "v1",
+      "cypher": "MATCH (c:Character)\nRETURN c.race AS race, count(c) AS count",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character)\nRETURN c.race AS race, count(c) AS count",
+          "llm_cypher": "MATCH (c:Character)\nRETURN c.race AS race, count(c) AS count",
+          "repaired": false,
+          "error": null,
+          "rows": 6
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "race": "Hobbit",
+          "count": 5
+        },
+        {
+          "race": "Wizard",
+          "count": 1
+        },
+        {
+          "race": "Man",
+          "count": 2
+        },
+        {
+          "race": "Elf",
+          "count": 1
+        },
+        {
+          "race": "Dwarf",
+          "count": 1
+        },
+        {
+          "race": null,
+          "count": 1
+        }
+      ],
+      "answer": "There are 11 characters in the graph. They consist of 5 Hobbits, 2 Men, 1 Wizard, 1 Elf, 1 Dwarf, and 1 character with an unspecified race.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [],
+        "inferred_types": [],
+        "text": "Provenance: EXPLICIT. This answer comes from node properties stored explicitly in the graph (no relationship was used)."
+      },
+      "final_answer": "There are 11 characters in the graph. They consist of 5 Hobbits, 2 Men, 1 Wizard, 1 Elf, 1 Dwarf, and 1 character with an unspecified race.\nProvenance: EXPLICIT. This answer comes from node properties stored explicitly in the graph (no relationship was used).",
+      "id": 11,
+      "type": "Aggregation (ontology)",
+      "expected_provenance": "explicit",
+      "reference": "MATCH (n)-[:INSTANCE_OF]->(k:Class)-[:subClassOf*0..]->(:Class {label: 'Character'}) RETURN k.label AS kind, count(n) AS characters ORDER BY characters DESC",
+      "reference_rows": [
+        {
+          "kind": "Hobbit",
+          "characters": 5
+        },
+        {
+          "kind": "Man",
+          "characters": 2
+        },
+        {
+          "kind": "Character",
+          "characters": 1
+        },
+        {
+          "kind": "Dwarf",
+          "characters": 1
+        },
+        {
+          "kind": "Elf",
+          "characters": 1
+        },
+        {
+          "kind": "Wizard",
+          "characters": 1
+        }
+      ],
+      "seconds": 34.3,
+      "auto_check": {
+        "verdict": "partial",
+        "coverage": 0.89,
+        "missing": [
+          "character"
+        ]
+      }
+    },
+    {
+      "question": "Who killed Boromir?",
+      "version": "v1",
+      "cypher": "MATCH (killer:Character)-[:KILLED]->(boromir:Character {name: 'Boromir'})\nRETURN killer.name",
+      "attempts": [
+        {
+          "cypher": "MATCH (killer:Character)-[:KILLED]->(boromir:Character {name: 'Boromir'})\nRETURN killer.name",
+          "llm_cypher": "MATCH (killer:Character)-[:KILLED]->(boromir:Character {name: 'Boromir'})\nRETURN killer.name",
+          "repaired": false,
+          "error": null,
+          "rows": 0
+        }
+      ],
+      "error": null,
+      "rows": [],
+      "answer": "The knowledge graph does not contain information about who killed Boromir.",
+      "provenance": {
+        "kind": "none",
+        "explicit_types": [],
+        "inferred_types": [],
+        "text": "Provenance: NONE. The query returned no rows, so no fact of the graph (explicit or inferred) supports an answer."
+      },
+      "final_answer": "The knowledge graph does not contain information about who killed Boromir.\nProvenance: NONE. The query returned no rows, so no fact of the graph (explicit or inferred) supports an answer.",
+      "id": 12,
+      "type": "Out-of-graph",
+      "expected_provenance": "none",
+      "reference": null,
+      "reference_rows": [],
+      "seconds": 26.1,
+      "auto_check": {
+        "verdict": "manual",
+        "coverage": null,
+        "missing": []
+      }
+    },
+    {
+      "question": "Who is Aragorn?",
+      "version": "v2",
+      "cypher": "MATCH (c:Character {name: 'Aragorn'}) RETURN c.name AS name, c.race AS race, c.alias AS alias, c.title AS title",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character {name: 'Aragorn'}) RETURN c.name AS name, c.race AS race, c.alias AS alias, c.title AS title",
+          "llm_cypher": "MATCH (c:Character {name: 'Aragorn'}) RETURN c.name AS name, c.race AS race, c.alias AS alias, c.title AS title",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "name": "Aragorn",
+          "race": "Man",
+          "alias": "Strider",
+          "title": null
+        }
+      ],
+      "answer": "Aragorn is a Man who is also known by the alias Strider.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [],
+        "inferred_types": [],
+        "text": "Provenance: EXPLICIT. This answer comes from node properties stored explicitly in the graph (no relationship was used)."
+      },
+      "final_answer": "Aragorn is a Man who is also known by the alias Strider.\nProvenance: EXPLICIT. This answer comes from node properties stored explicitly in the graph (no relationship was used).",
+      "id": 1,
+      "type": "Entity information",
+      "expected_provenance": "explicit",
+      "reference": "MATCH (c:Character {name: 'Aragorn'}) OPTIONAL MATCH (c)-[:MEMBER_OF]->(g:Group) RETURN c.name AS name, c.race AS race, c.alias AS alias, collect(g.name) AS member_of",
+      "reference_rows": [
+        {
+          "name": "Aragorn",
+          "race": "Man",
+          "alias": "Strider",
+          "member_of": [
+            "Fellowship of the Ring"
+          ]
+        }
+      ],
+      "seconds": 8.6,
+      "auto_check": {
+        "verdict": "partial",
+        "coverage": 0.75,
+        "missing": [
+          "fellowship of the ring"
+        ]
+      }
+    },
+    {
+      "question": "What do we know about the One Ring?",
+      "version": "v2",
+      "cypher": "MATCH (a:Artifact {name: 'One Ring'})-[r]-(m) RETURN a.name AS artifact, type(r) AS relation, coalesce(m.name, m.label) AS entity",
+      "attempts": [
+        {
+          "cypher": "MATCH (a:Artifact {name: 'One Ring'})-[r]-(m) RETURN a.name AS artifact, type(r) AS relation, coalesce(m.name, m.label) AS entity",
+          "llm_cypher": "MATCH (a:Artifact {name: 'One Ring'})-[r]-(m) RETURN a.name AS artifact, type(r) AS relation, coalesce(m.name, m.label) AS entity",
+          "repaired": false,
+          "error": null,
+          "rows": 6
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "artifact": "One Ring",
+          "relation": "BEARS",
+          "entity": "Frodo Baggins"
+        },
+        {
+          "artifact": "One Ring",
+          "relation": "CREATED",
+          "entity": "Sauron"
+        },
+        {
+          "artifact": "One Ring",
+          "relation": "FORGED_IN",
+          "entity": "Mordor"
+        },
+        {
+          "artifact": "One Ring",
+          "relation": "POSSESSED",
+          "entity": "Bilbo Baggins"
+        },
+        {
+          "artifact": "One Ring",
+          "relation": "TRIED_TO_TAKE",
+          "entity": "Boromir"
+        },
+        {
+          "artifact": "One Ring",
+          "relation": "INSTANCE_OF",
+          "entity": "Artifact"
+        }
+      ],
+      "answer": "The One Ring is an artifact that was created by Sauron and forged in Mordor. It was possessed by Bilbo Baggins and borne by Frodo Baggins. Additionally, Boromir tried to take it.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "BEARS",
+          "CREATED",
+          "FORGED_IN",
+          "INSTANCE_OF",
+          "POSSESSED",
+          "TRIED_TO_TAKE"
+        ],
+        "inferred_types": [],
+        "text": "Provenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (BEARS, CREATED, FORGED_IN, INSTANCE_OF, POSSESSED, TRIED_TO_TAKE)."
+      },
+      "final_answer": "The One Ring is an artifact that was created by Sauron and forged in Mordor. It was possessed by Bilbo Baggins and borne by Frodo Baggins. Additionally, Boromir tried to take it.\nProvenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (BEARS, CREATED, FORGED_IN, INSTANCE_OF, POSSESSED, TRIED_TO_TAKE).",
+      "id": 2,
+      "type": "Entity information",
+      "expected_provenance": "explicit",
+      "reference": "MATCH (r:Artifact {name: 'One Ring'}) OPTIONAL MATCH (r)-[:FORGED_IN]->(p:Place) OPTIONAL MATCH (c:Character)-[rel]->(r) RETURN r.name AS artifact, r.type AS type, p.name AS forged_in, collect(c.name) AS characters",
+      "reference_rows": [
+        {
+          "artifact": "One Ring",
+          "type": "Ring of Power",
+          "forged_in": "Mordor",
+          "characters": [
+            "Frodo Baggins",
+            "Sauron",
+            "Bilbo Baggins",
+            "Boromir"
+          ]
+        }
+      ],
+      "seconds": 25.3,
+      "auto_check": {
+        "verdict": "partial",
+        "coverage": 0.86,
+        "missing": [
+          "ring of power"
+        ]
+      }
+    },
+    {
+      "question": "What is the relationship between Sam and Frodo?",
+      "version": "v2",
+      "cypher": "MATCH (c1:Character {name: 'Samwise Gamgee'})-[r]-(c2:Character {name: 'Frodo Baggins'}) RETURN c1.name AS character1, type(r) AS relation, r.inferred AS inferred, c2.name AS character2",
+      "attempts": [
+        {
+          "cypher": "MATCH (c1:Character {name: 'Samwise Gamgee'})-[r]-(c2:Character {name: 'Frodo Baggins'}) RETURN c1.name AS character1, type(r) AS relation, r.inferred AS inferred, c2.name AS character2",
+          "llm_cypher": "MATCH (c1:Character {name: 'Samwise Gamgee'})-[r]-(c2:Character {name: 'Frodo Baggins'}) RETURN c1.name AS character1, type(r) AS relation, r.inferred AS inferred, c2.name AS character2",
+          "repaired": false,
+          "error": null,
+          "rows": 2
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "character1": "Samwise Gamgee",
+          "relation": "GARDENER_OF",
+          "inferred": null,
+          "character2": "Frodo Baggins"
+        },
+        {
+          "character1": "Samwise Gamgee",
+          "relation": "COMPANION_OF",
+          "inferred": true,
+          "character2": "Frodo Baggins"
+        }
+      ],
+      "answer": "Samwise Gamgee is the gardener of Frodo Baggins. Additionally, he is a companion of Frodo Baggins.",
+      "provenance": {
+        "kind": "explicit + inferred",
+        "explicit_types": [
+          "GARDENER_OF"
+        ],
+        "inferred_types": [
+          "COMPANION_OF"
+        ],
+        "text": "Provenance: EXPLICIT + INFERRED. The answer combines relationships stored explicitly in the graph (GARDENER_OF) and relationships produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF)."
+      },
+      "final_answer": "Samwise Gamgee is the gardener of Frodo Baggins. Additionally, he is a companion of Frodo Baggins.\nProvenance: EXPLICIT + INFERRED. The answer combines relationships stored explicitly in the graph (GARDENER_OF) and relationships produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF).",
+      "id": 3,
+      "type": "Relationship",
+      "expected_provenance": "explicit + inferred",
+      "reference": "MATCH (:Character {name: 'Samwise Gamgee'})-[r]-(:Character {name: 'Frodo Baggins'}) RETURN type(r) AS relation",
+      "reference_rows": [
+        {
+          "relation": "GARDENER_OF"
+        },
+        {
+          "relation": "COMPANION_OF"
+        }
+      ],
+      "seconds": 12.5,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Are Legolas and Gimli companions?",
+      "version": "v2",
+      "cypher": "MATCH (c1:Character {name: 'Legolas'})-[r:COMPANION_OF]-(c2:Character {name: 'Gimli'}) RETURN c1.name AS character1, type(r) AS relation, c2.name AS character2, r.inferred AS inferred",
+      "attempts": [
+        {
+          "cypher": "MATCH (c1:Character {name: 'Legolas'})-[r:COMPANION_OF]-(c2:Character {name: 'Gimli'}) RETURN c1.name AS character1, type(r) AS relation, c2.name AS character2, r.inferred AS inferred",
+          "llm_cypher": "MATCH (c1:Character {name: 'Legolas'})-[r:COMPANION_OF]-(c2:Character {name: 'Gimli'}) RETURN c1.name AS character1, type(r) AS relation, c2.name AS character2, r.inferred AS inferred",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "character1": "Legolas",
+          "relation": "COMPANION_OF",
+          "character2": "Gimli",
+          "inferred": true
+        }
+      ],
+      "answer": "Yes, Legolas and Gimli are companions.",
+      "provenance": {
+        "kind": "inferred",
+        "explicit_types": [],
+        "inferred_types": [
+          "COMPANION_OF"
+        ],
+        "text": "Provenance: INFERRED. This answer was produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF), not by a stored fact."
+      },
+      "final_answer": "Yes, Legolas and Gimli are companions.\nProvenance: INFERRED. This answer was produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF), not by a stored fact.",
+      "id": 4,
+      "type": "Relationship",
+      "expected_provenance": "inferred",
+      "reference": "MATCH (:Character {name: 'Legolas'})-[r:COMPANION_OF]-(:Character {name: 'Gimli'}) RETURN count(r) > 0 AS are_companions",
+      "reference_rows": [
+        {
+          "are_companions": true
+        }
+      ],
+      "seconds": 13.0,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "How can one get from the Shire to Mordor?",
+      "version": "v2",
+      "cypher": "MATCH p = (start:Place {name: 'The Shire'})-[:ROUTE_TO*]->(end:Place {name: 'Mordor'}) RETURN [n IN nodes(p) | n.name] AS route",
+      "attempts": [
+        {
+          "cypher": "MATCH p = (start:Place {name: 'The Shire'})-[:ROUTE_TO*]->(end:Place {name: 'Mordor'}) RETURN [n IN nodes(p) | n.name] AS route",
+          "llm_cypher": "MATCH p = (start:Place {name: 'The Shire'})-[:ROUTE_TO*]->(end:Place {name: 'Mordor'}) RETURN [n IN nodes(p) | n.name] AS route",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "route": [
+            "The Shire",
+            "Rivendell",
+            "Moria",
+            "Lothlórien",
+            "Mordor"
+          ]
+        }
+      ],
+      "answer": "To travel from the Shire to Mordor, one can follow a route that goes through Rivendell, Moria, and Lothlórien.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "ROUTE_TO"
+        ],
+        "inferred_types": [],
+        "text": "Provenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (ROUTE_TO)."
+      },
+      "final_answer": "To travel from the Shire to Mordor, one can follow a route that goes through Rivendell, Moria, and Lothlórien.\nProvenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (ROUTE_TO).",
+      "id": 5,
+      "type": "Path-finding",
+      "expected_provenance": "explicit",
+      "reference": "MATCH p = (:Place {name: 'The Shire'})-[:ROUTE_TO*]->(:Place {name: 'Mordor'}) RETURN [n IN nodes(p) | n.name] AS route",
+      "reference_rows": [
+        {
+          "route": [
+            "The Shire",
+            "Rivendell",
+            "Moria",
+            "Lothlórien",
+            "Mordor"
+          ]
+        }
+      ],
+      "seconds": 38.1,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "How is Bilbo connected to Mordor?",
+      "version": "v2",
+      "cypher": "MATCH p = shortestPath((c:Character {name: 'Bilbo Baggins'})-[*]-(m:Place {name: 'Mordor'}))\nWHERE none(n IN nodes(p) WHERE n:Resource)\nRETURN [n IN nodes(p) | n.name] AS path, [r IN relationships(p) | type(r)] AS relationships",
+      "attempts": [
+        {
+          "cypher": "MATCH p = shortestPath((c:Character {name: 'Bilbo Baggins'})-[*]-(m:Place {name: 'Mordor'}))\nWHERE none(n IN nodes(p) WHERE n:Resource)\nRETURN [n IN nodes(p) | n.name] AS path, [r IN relationships(p) | type(r)] AS relationships",
+          "llm_cypher": "MATCH p = shortestPath((c:Character {name: 'Bilbo Baggins'})-[*]-(m:Place {name: 'Mordor'}))\nWHERE none(n IN nodes(p) WHERE n:Resource)\nRETURN [n IN nodes(p) | n.name] AS path, [r IN relationships(p) | type(r)] AS relationships",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "path": [
+            "Bilbo Baggins",
+            "One Ring",
+            "Mordor"
+          ],
+          "relationships": [
+            "POSSESSED",
+            "FORGED_IN"
+          ]
+        }
+      ],
+      "answer": "Bilbo Baggins is connected to Mordor through the One Ring. Bilbo possessed the One Ring, which was forged in Mordor.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "FORGED_IN",
+          "POSSESSED"
+        ],
+        "inferred_types": [],
+        "text": "Provenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (FORGED_IN, POSSESSED)."
+      },
+      "final_answer": "Bilbo Baggins is connected to Mordor through the One Ring. Bilbo possessed the One Ring, which was forged in Mordor.\nProvenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (FORGED_IN, POSSESSED).",
+      "id": 6,
+      "type": "Path-finding",
+      "expected_provenance": "explicit",
+      "reference": "MATCH p = shortestPath((:Character {name: 'Bilbo Baggins'})-[*]-(:Place {name: 'Mordor'})) WHERE none(n IN nodes(p) WHERE n:Resource) RETURN [n IN nodes(p) | n.name] AS nodes, [r IN relationships(p) | type(r)] AS relations",
+      "reference_rows": [
+        {
+          "nodes": [
+            "Bilbo Baggins",
+            "One Ring",
+            "Mordor"
+          ],
+          "relations": [
+            "POSSESSED",
+            "FORGED_IN"
+          ]
+        }
+      ],
+      "seconds": 60.1,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Who are Gimli's companions?",
+      "version": "v2",
+      "cypher": "MATCH (g:Character {name: 'Gimli'})-[r:COMPANION_OF]-(c:Character) RETURN c.name AS companion, r.inferred AS inferred",
+      "attempts": [
+        {
+          "cypher": "MATCH (g:Character {name: 'Gimli'})-[r:COMPANION_OF]-(c:Character) RETURN c.name AS companion, r.inferred AS inferred",
+          "llm_cypher": "MATCH (g:Character {name: 'Gimli'})-[r:COMPANION_OF]-(c:Character) RETURN c.name AS companion, r.inferred AS inferred",
+          "repaired": false,
+          "error": null,
+          "rows": 8
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "companion": "Samwise Gamgee",
+          "inferred": true
+        },
+        {
+          "companion": "Merry Brandybuck",
+          "inferred": true
+        },
+        {
+          "companion": "Pippin Took",
+          "inferred": true
+        },
+        {
+          "companion": "Legolas",
+          "inferred": true
+        },
+        {
+          "companion": "Frodo Baggins",
+          "inferred": true
+        },
+        {
+          "companion": "Gandalf",
+          "inferred": true
+        },
+        {
+          "companion": "Aragorn",
+          "inferred": true
+        },
+        {
+          "companion": "Boromir",
+          "inferred": true
+        }
+      ],
+      "answer": "Gimli's companions are Samwise Gamgee, Merry Brandybuck, Pippin Took, Legolas, Frodo Baggins, Gandalf, Aragorn, and Boromir.",
+      "provenance": {
+        "kind": "inferred",
+        "explicit_types": [],
+        "inferred_types": [
+          "COMPANION_OF"
+        ],
+        "text": "Provenance: INFERRED. This answer was produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF), not by a stored fact."
+      },
+      "final_answer": "Gimli's companions are Samwise Gamgee, Merry Brandybuck, Pippin Took, Legolas, Frodo Baggins, Gandalf, Aragorn, and Boromir.\nProvenance: INFERRED. This answer was produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF), not by a stored fact.",
+      "id": 7,
+      "type": "Listing",
+      "expected_provenance": "inferred",
+      "reference": "MATCH (:Character {name: 'Gimli'})-[:COMPANION_OF]-(c:Character) RETURN c.name AS companion ORDER BY companion",
+      "reference_rows": [
+        {
+          "companion": "Aragorn"
+        },
+        {
+          "companion": "Boromir"
+        },
+        {
+          "companion": "Frodo Baggins"
+        },
+        {
+          "companion": "Gandalf"
+        },
+        {
+          "companion": "Legolas"
+        },
+        {
+          "companion": "Merry Brandybuck"
+        },
+        {
+          "companion": "Pippin Took"
+        },
+        {
+          "companion": "Samwise Gamgee"
+        }
+      ],
+      "seconds": 9.2,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Which members of the Fellowship are Hobbits?",
+      "version": "v2",
+      "cypher": "MATCH (c:Character {race: 'Hobbit'})-[:MEMBER_OF]->(g:Group {name: 'Fellowship of the Ring'}) RETURN c.name AS hobbit",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character {race: 'Hobbit'})-[:MEMBER_OF]->(g:Group {name: 'Fellowship of the Ring'}) RETURN c.name AS hobbit",
+          "llm_cypher": "MATCH (c:Character {race: 'Hobbit'})-[:MEMBER_OF]->(g:Group {name: 'Fellowship of the Ring'}) RETURN c.name AS hobbit",
+          "repaired": false,
+          "error": null,
+          "rows": 4
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "hobbit": "Frodo Baggins"
+        },
+        {
+          "hobbit": "Samwise Gamgee"
+        },
+        {
+          "hobbit": "Merry Brandybuck"
+        },
+        {
+          "hobbit": "Pippin Took"
+        }
+      ],
+      "answer": "The members of the Fellowship who are Hobbits are Frodo Baggins, Samwise Gamgee, Merry Brandybuck, and Pippin Took.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "MEMBER_OF"
+        ],
+        "inferred_types": [],
+        "text": "Provenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (MEMBER_OF)."
+      },
+      "final_answer": "The members of the Fellowship who are Hobbits are Frodo Baggins, Samwise Gamgee, Merry Brandybuck, and Pippin Took.\nProvenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (MEMBER_OF).",
+      "id": 8,
+      "type": "Listing",
+      "expected_provenance": "explicit",
+      "reference": "MATCH (c:Character {race: 'Hobbit'})-[:MEMBER_OF]->(:Group {name: 'Fellowship of the Ring'}) RETURN c.name AS hobbit ORDER BY hobbit",
+      "reference_rows": [
+        {
+          "hobbit": "Frodo Baggins"
+        },
+        {
+          "hobbit": "Merry Brandybuck"
+        },
+        {
+          "hobbit": "Pippin Took"
+        },
+        {
+          "hobbit": "Samwise Gamgee"
+        }
+      ],
+      "seconds": 9.5,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Are there more Hobbits or Men in the Fellowship?",
+      "version": "v2",
+      "cypher": "MATCH (c:Character)-[:MEMBER_OF]->(g:Group {name: 'Fellowship of the Ring'})\nWHERE c.race IN ['Hobbit', 'Man']\nRETURN c.race AS race, count(c) AS count\nORDER BY count DESC",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character)-[:MEMBER_OF]->(g:Group {name: 'Fellowship of the Ring'})\nWHERE c.race IN ['Hobbit', 'Man']\nRETURN c.race AS race, count(c) AS count\nORDER BY count DESC",
+          "llm_cypher": "MATCH (c:Character)-[:MEMBER_OF]->(g:Group {name: 'Fellowship of the Ring'})\nWHERE c.race IN ['Hobbit', 'Man']\nRETURN c.race AS race, count(c) AS count\nORDER BY count DESC",
+          "repaired": false,
+          "error": null,
+          "rows": 2
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "race": "Hobbit",
+          "count": 4
+        },
+        {
+          "race": "Man",
+          "count": 2
+        }
+      ],
+      "answer": "There are more Hobbits than Men in the Fellowship. The Fellowship includes four Hobbits and two Men.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "MEMBER_OF"
+        ],
+        "inferred_types": [],
+        "text": "Provenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (MEMBER_OF)."
+      },
+      "final_answer": "There are more Hobbits than Men in the Fellowship. The Fellowship includes four Hobbits and two Men.\nProvenance: EXPLICIT. This answer comes from relationships stored explicitly in the graph (MEMBER_OF).",
+      "id": 9,
+      "type": "Comparison",
+      "expected_provenance": "explicit",
+      "reference": "MATCH (c:Character)-[:MEMBER_OF]->(:Group {name: 'Fellowship of the Ring'}) WHERE c.race IN ['Hobbit', 'Man'] RETURN c.race AS race, count(*) AS members",
+      "reference_rows": [
+        {
+          "race": "Hobbit",
+          "members": 4
+        },
+        {
+          "race": "Man",
+          "members": 2
+        }
+      ],
+      "seconds": 10.8,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Who has more companions, Frodo or Gandalf?",
+      "version": "v2",
+      "cypher": "MATCH (c:Character) WHERE c.name IN ['Frodo Baggins', 'Gandalf']\nMATCH (c)-[:COMPANION_OF]-(companion:Character)\nRETURN c.name AS character, count(companion) AS companionCount\nORDER BY companionCount DESC",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character) WHERE c.name IN ['Frodo Baggins', 'Gandalf']\nMATCH (c)-[:COMPANION_OF]-(companion:Character)\nRETURN c.name AS character, count(companion) AS companionCount\nORDER BY companionCount DESC",
+          "llm_cypher": "MATCH (c:Character) WHERE c.name IN ['Frodo Baggins', 'Gandalf']\nMATCH (c)-[:COMPANION_OF]-(companion:Character)\nRETURN c.name AS character, count(companion) AS companionCount\nORDER BY companionCount DESC",
+          "repaired": false,
+          "error": null,
+          "rows": 2
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "character": "Frodo Baggins",
+          "companionCount": 8
+        },
+        {
+          "character": "Gandalf",
+          "companionCount": 8
+        }
+      ],
+      "answer": "Neither Frodo nor Gandalf has more companions, as both have an equal count of 8 companions.",
+      "provenance": {
+        "kind": "inferred",
+        "explicit_types": [],
+        "inferred_types": [
+          "COMPANION_OF"
+        ],
+        "text": "Provenance: INFERRED. This answer was produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF), not by a stored fact."
+      },
+      "final_answer": "Neither Frodo nor Gandalf has more companions, as both have an equal count of 8 companions.\nProvenance: INFERRED. This answer was produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF), not by a stored fact.",
+      "id": 10,
+      "type": "Comparison",
+      "expected_provenance": "inferred",
+      "reference": "MATCH (c:Character)-[:COMPANION_OF]-(x:Character) WHERE c.name IN ['Frodo Baggins', 'Gandalf'] RETURN c.name AS character, count(DISTINCT x) AS companions",
+      "reference_rows": [
+        {
+          "character": "Frodo Baggins",
+          "companions": 8
+        },
+        {
+          "character": "Gandalf",
+          "companions": 8
+        }
+      ],
+      "seconds": 13.7,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "How many characters are in the graph, and of which kinds?",
+      "version": "v2",
+      "cypher": "MATCH (c:Character) RETURN c.race AS kind, count(c) AS count",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character) RETURN c.race AS kind, count(c) AS count",
+          "llm_cypher": "MATCH (c:Character) RETURN c.race AS kind, count(c) AS count",
+          "repaired": false,
+          "error": null,
+          "rows": 6
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "kind": "Hobbit",
+          "count": 5
+        },
+        {
+          "kind": "Wizard",
+          "count": 1
+        },
+        {
+          "kind": "Man",
+          "count": 2
+        },
+        {
+          "kind": "Elf",
+          "count": 1
+        },
+        {
+          "kind": "Dwarf",
+          "count": 1
+        },
+        {
+          "kind": null,
+          "count": 1
+        }
+      ],
+      "answer": "There are 11 characters in total. By kind, there are 5 Hobbits, 2 Men, 1 Wizard, 1 Elf, 1 Dwarf, and 1 character with an unspecified kind.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [],
+        "inferred_types": [],
+        "text": "Provenance: EXPLICIT. This answer comes from node properties stored explicitly in the graph (no relationship was used)."
+      },
+      "final_answer": "There are 11 characters in total. By kind, there are 5 Hobbits, 2 Men, 1 Wizard, 1 Elf, 1 Dwarf, and 1 character with an unspecified kind.\nProvenance: EXPLICIT. This answer comes from node properties stored explicitly in the graph (no relationship was used).",
+      "id": 11,
+      "type": "Aggregation (ontology)",
+      "expected_provenance": "explicit",
+      "reference": "MATCH (n)-[:INSTANCE_OF]->(k:Class)-[:subClassOf*0..]->(:Class {label: 'Character'}) RETURN k.label AS kind, count(n) AS characters ORDER BY characters DESC",
+      "reference_rows": [
+        {
+          "kind": "Hobbit",
+          "characters": 5
+        },
+        {
+          "kind": "Man",
+          "characters": 2
+        },
+        {
+          "kind": "Character",
+          "characters": 1
+        },
+        {
+          "kind": "Dwarf",
+          "characters": 1
+        },
+        {
+          "kind": "Elf",
+          "characters": 1
+        },
+        {
+          "kind": "Wizard",
+          "characters": 1
+        }
+      ],
+      "seconds": 16.2,
+      "auto_check": {
+        "verdict": "partial",
+        "coverage": 0.89,
+        "missing": [
+          "character"
+        ]
+      }
+    },
+    {
+      "question": "Who killed Boromir?",
+      "version": "v2",
+      "cypher": "MATCH (c:Character)-[r]->(b:Character {name: 'Boromir'}) RETURN c.name AS killer, type(r) AS relation",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character)-[r]->(b:Character {name: 'Boromir'}) RETURN c.name AS killer, type(r) AS relation",
+          "llm_cypher": "MATCH (c:Character)-[r]->(b:Character {name: 'Boromir'}) RETURN c.name AS killer, type(r) AS relation",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "error": null,
+      "rows": [
+        {
+          "killer": "Aragorn",
+          "relation": "COMPANION_OF"
+        }
+      ],
+      "answer": "The knowledge graph does not contain information about who killed Boromir. It only records that Aragorn is a companion of Boromir.",
+      "provenance": {
+        "kind": "inferred",
+        "explicit_types": [],
+        "inferred_types": [
+          "COMPANION_OF"
+        ],
+        "text": "Provenance: INFERRED. This answer was produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF), not by a stored fact."
+      },
+      "final_answer": "The knowledge graph does not contain information about who killed Boromir. It only records that Aragorn is a companion of Boromir.\nProvenance: INFERRED. This answer was produced by the graph's inference rule (COMPANION_OF; R1: same Group => COMPANION_OF), not by a stored fact.",
+      "id": 12,
+      "type": "Out-of-graph",
+      "expected_provenance": "none",
+      "reference": null,
+      "reference_rows": [],
+      "seconds": 36.2,
+      "auto_check": {
+        "verdict": "manual",
+        "coverage": null,
+        "missing": []
+      }
+    }
+  ]
+}

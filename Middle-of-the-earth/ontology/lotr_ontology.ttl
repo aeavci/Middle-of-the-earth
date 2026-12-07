@@ -1,0 +1,65 @@
+@prefix lotr: <http://example.org/lotr#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+lotr:Artifact a rdfs:Class ;
+    rdfs:label "Artifact" ;
+    rdfs:comment "A notable object"@en .
+
+lotr:Character a rdfs:Class ;
+    rdfs:label "Character" ;
+    rdfs:comment "A person or being of Middle-earth"@en .
+
+lotr:Dwarf a rdfs:Class ;
+    rdfs:label "Dwarf" ;
+    rdfs:subClassOf lotr:Character .
+
+lotr:Elf a rdfs:Class ;
+    rdfs:label "Elf" ;
+    rdfs:subClassOf lotr:Character .
+
+lotr:Group a rdfs:Class ;
+    rdfs:label "Group" ;
+    rdfs:comment "A named company of characters"@en .
+
+lotr:Hobbit a rdfs:Class ;
+    rdfs:label "Hobbit" ;
+    rdfs:subClassOf lotr:Character .
+
+lotr:Man a rdfs:Class ;
+    rdfs:label "Man" ;
+    rdfs:subClassOf lotr:Character .
+
+lotr:Place a rdfs:Class ;
+    rdfs:label "Place" ;
+    rdfs:comment "A location of Middle-earth"@en .
+
+lotr:Wizard a rdfs:Class ;
+    rdfs:label "Wizard" ;
+    rdfs:subClassOf lotr:Character .
+
+lotr:BEARS a rdf:Property ;
+    rdfs:label "BEARS" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Artifact .
+
+lotr:COMPANION_OF a rdf:Property ;
+    rdfs:label "COMPANION_OF" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
+
+lotr:LIVES_IN a rdf:Property ;
+    rdfs:label "LIVES_IN" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Place .
+
+lotr:MEMBER_OF a rdf:Property ;
+    rdfs:label "MEMBER_OF" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Group .
+
+lotr:ROUTE_TO a rdf:Property ;
+    rdfs:label "ROUTE_TO" ;
+    rdfs:domain lotr:Place ;
+    rdfs:range lotr:Place .
+
