@@ -2,13 +2,23 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
+lotr:Agent a rdfs:Class ;
+    rdfs:label "Agent" ;
+    rdfs:comment "Someone who can act: a character or a group"@en .
+
 lotr:Artifact a rdfs:Class ;
     rdfs:label "Artifact" ;
     rdfs:comment "A notable object"@en .
 
+lotr:Battle a rdfs:Class ;
+    rdfs:label "Battle" ;
+    rdfs:comment "An armed confrontation"@en ;
+    rdfs:subClassOf lotr:Event .
+
 lotr:Character a rdfs:Class ;
     rdfs:label "Character" ;
-    rdfs:comment "A person or being of Middle-earth"@en .
+    rdfs:comment "A person or being of Middle-earth"@en ;
+    rdfs:subClassOf lotr:Agent .
 
 lotr:Dwarf a rdfs:Class ;
     rdfs:label "Dwarf" ;
@@ -18,9 +28,18 @@ lotr:Elf a rdfs:Class ;
     rdfs:label "Elf" ;
     rdfs:subClassOf lotr:Character .
 
+lotr:Ent a rdfs:Class ;
+    rdfs:label "Ent" ;
+    rdfs:subClassOf lotr:Character .
+
+lotr:Event a rdfs:Class ;
+    rdfs:label "Event" ;
+    rdfs:comment "Something that happens in the story"@en .
+
 lotr:Group a rdfs:Class ;
     rdfs:label "Group" ;
-    rdfs:comment "A named company of characters"@en .
+    rdfs:comment "A named company, people or army"@en ;
+    rdfs:subClassOf lotr:Agent .
 
 lotr:Hobbit a rdfs:Class ;
     rdfs:label "Hobbit" ;
@@ -30,36 +49,231 @@ lotr:Man a rdfs:Class ;
     rdfs:label "Man" ;
     rdfs:subClassOf lotr:Character .
 
+lotr:NaturalPlace a rdfs:Class ;
+    rdfs:label "NaturalPlace" ;
+    rdfs:comment "A forest, hill, marsh, mountain or pass"@en ;
+    rdfs:subClassOf lotr:Place .
+
 lotr:Place a rdfs:Class ;
     rdfs:label "Place" ;
     rdfs:comment "A location of Middle-earth"@en .
 
+lotr:Realm a rdfs:Class ;
+    rdfs:label "Realm" ;
+    rdfs:comment "A kingdom, land or region"@en ;
+    rdfs:subClassOf lotr:Place .
+
+lotr:Settlement a rdfs:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:comment "A city, village or other inhabited place"@en ;
+    rdfs:subClassOf lotr:Place .
+
+lotr:Stronghold a rdfs:Class ;
+    rdfs:label "Stronghold" ;
+    rdfs:comment "A fortress, tower or fortified gate"@en ;
+    rdfs:subClassOf lotr:Place .
+
+lotr:Weapon a rdfs:Class ;
+    rdfs:label "Weapon" ;
+    rdfs:comment "A weapon"@en ;
+    rdfs:subClassOf lotr:Artifact .
+
 lotr:Wizard a rdfs:Class ;
     rdfs:label "Wizard" ;
     rdfs:subClassOf lotr:Character .
+
+lotr:ATTENDED a rdf:Property ;
+    rdfs:label "ATTENDED" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Event .
 
 lotr:BEARS a rdf:Property ;
     rdfs:label "BEARS" ;
     rdfs:domain lotr:Character ;
     rdfs:range lotr:Artifact .
 
+lotr:BEFRIENDED a rdf:Property ;
+    rdfs:label "BEFRIENDED" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
+
+lotr:CAPTURED a rdf:Property ;
+    rdfs:label "CAPTURED" ;
+    rdfs:domain lotr:Agent ;
+    rdfs:range lotr:Character .
+
 lotr:COMPANION_OF a rdf:Property ;
     rdfs:label "COMPANION_OF" ;
     rdfs:domain lotr:Character ;
     rdfs:range lotr:Character .
+
+lotr:CREATED a rdf:Property ;
+    rdfs:label "CREATED" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Artifact .
+
+lotr:DESCENDANT_OF a rdf:Property ;
+    rdfs:label "DESCENDANT_OF" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
+
+lotr:ENGAGED_TO a rdf:Property ;
+    rdfs:label "ENGAGED_TO" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
+
+lotr:FORGED_IN a rdf:Property ;
+    rdfs:label "FORGED_IN" ;
+    rdfs:domain lotr:Artifact ;
+    rdfs:range lotr:Place .
+
+lotr:FOUGHT_AGAINST a rdf:Property ;
+    rdfs:label "FOUGHT_AGAINST" ;
+    rdfs:domain lotr:Agent ;
+    rdfs:range lotr:Group .
+
+lotr:FOUGHT_IN a rdf:Property ;
+    rdfs:label "FOUGHT_IN" ;
+    rdfs:domain lotr:Agent ;
+    rdfs:range lotr:Event .
+
+lotr:GARDENER_OF a rdf:Property ;
+    rdfs:label "GARDENER_OF" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
+
+lotr:HEALED a rdf:Property ;
+    rdfs:label "HEALED" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
+
+lotr:HEIR_OF a rdf:Property ;
+    rdfs:label "HEIR_OF" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
+
+lotr:HELPED a rdf:Property ;
+    rdfs:label "HELPED" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
+
+lotr:KILLED a rdf:Property ;
+    rdfs:label "KILLED" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
+
+lotr:LEADS a rdf:Property ;
+    rdfs:label "LEADS" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Group .
 
 lotr:LIVES_IN a rdf:Property ;
     rdfs:label "LIVES_IN" ;
     rdfs:domain lotr:Character ;
     rdfs:range lotr:Place .
 
+lotr:LOCATED_IN a rdf:Property ;
+    rdfs:label "LOCATED_IN" ;
+    rdfs:domain lotr:Place ;
+    rdfs:range lotr:Place .
+
+lotr:MARRIED_TO a rdf:Property ;
+    rdfs:label "MARRIED_TO" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
+
 lotr:MEMBER_OF a rdf:Property ;
     rdfs:label "MEMBER_OF" ;
     rdfs:domain lotr:Character ;
     rdfs:range lotr:Group .
 
+lotr:NIECE_OF a rdf:Property ;
+    rdfs:label "NIECE_OF" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
+
+lotr:PARENT_OF a rdf:Property ;
+    rdfs:label "PARENT_OF" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
+
+lotr:PART_OF a rdf:Property ;
+    rdfs:label "PART_OF" ;
+    rdfs:domain lotr:Event ;
+    rdfs:range lotr:Event .
+
+lotr:POSSESSED a rdf:Property ;
+    rdfs:label "POSSESSED" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Artifact .
+
+lotr:REFORGED_INTO a rdf:Property ;
+    rdfs:label "REFORGED_INTO" ;
+    rdfs:domain lotr:Artifact ;
+    rdfs:range lotr:Artifact .
+
 lotr:ROUTE_TO a rdf:Property ;
     rdfs:label "ROUTE_TO" ;
     rdfs:domain lotr:Place ;
     rdfs:range lotr:Place .
+
+lotr:RULES a rdf:Property ;
+    rdfs:label "RULES" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Place .
+
+lotr:SAILED_TO a rdf:Property ;
+    rdfs:label "SAILED_TO" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Place .
+
+lotr:SERVES a rdf:Property ;
+    rdfs:label "SERVES" ;
+    rdfs:domain lotr:Agent ;
+    rdfs:range lotr:Character .
+
+lotr:SISTER_OF a rdf:Property ;
+    rdfs:label "SISTER_OF" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
+
+lotr:SUCCEEDED_BY a rdf:Property ;
+    rdfs:label "SUCCEEDED_BY" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
+
+lotr:TOOK_PLACE_IN a rdf:Property ;
+    rdfs:label "TOOK_PLACE_IN" ;
+    rdfs:domain lotr:Event ;
+    rdfs:range lotr:Place .
+
+lotr:TRIED_TO_TAKE a rdf:Property ;
+    rdfs:label "TRIED_TO_TAKE" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Artifact .
+
+lotr:USED a rdf:Property ;
+    rdfs:label "USED" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Artifact .
+
+lotr:WAS_IN a rdf:Property ;
+    rdfs:label "WAS_IN" ;
+    rdfs:domain lotr:Agent ;
+    rdfs:range lotr:Place .
+
+lotr:WIELDS a rdf:Property ;
+    rdfs:label "WIELDS" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Weapon .
+
+lotr:WITHIN a rdf:Property ;
+    rdfs:label "WITHIN" ;
+    rdfs:domain lotr:Place ;
+    rdfs:range lotr:Place .
+
+lotr:WOUNDED a rdf:Property ;
+    rdfs:label "WOUNDED" ;
+    rdfs:domain lotr:Character ;
+    rdfs:range lotr:Character .
 

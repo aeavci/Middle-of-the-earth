@@ -21,6 +21,13 @@ RETURN relType,
                           THEN a.name + ' -' + relType + '-> ' + b.name END) WHERE x IS NOT NULL] AS details
 ORDER BY relType;
 
+// Relationship types used in the graph but not declared in the ontology.
+// Expected: no rows (otherwise the check above would silently skip them)
+MATCH (a:!Resource)-[r]->(b:!Resource)
+WITH DISTINCT type(r) AS relType
+WHERE NOT EXISTS { MATCH (p:Property) WHERE p.uri = 'http://example.org/lotr#' + relType }
+RETURN relType AS undeclared_type;
+
 // Optional: add a wrong relationship to see a violation, then remove it
 // MATCH (r:Artifact {name: 'One Ring'}), (s:Place {name: 'The Shire'})
 // CREATE (r)-[:LIVES_IN {test: true}]->(s);   // an Artifact is not a Character
