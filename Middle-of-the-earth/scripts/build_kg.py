@@ -3,11 +3,11 @@
 Runs, in order, against the Neo4j database given by the NEO4J_* settings
 (.env file at the project root, or environment variables / Colab secrets):
 
-  1. cypher/01_lpg.cypher               LPG: 18 nodes, 23 relationships
+  1. cypher/01_lpg.cypher               LPG: 83 nodes, 181 relationships
   2. ontology/load_ontology.py          RDFS ontology loaded with rdflib-neo4j
   3. cypher/02_instance_of.cypher       INSTANCE_OF links
   4. cypher/03_domain_range_check.cypher domain/range check (before inference)
-  5. cypher/04_inference.cypher         rule R1 -> COMPANION_OF {inferred: true}
+  5. cypher/04_inference.cypher         rules R1, R2, R3 -> COMPANION_OF, WITHIN, WAS_IN {inferred: true}
   6. cypher/03_domain_range_check.cypher domain/range check (after inference)
 
 Usage:
@@ -112,7 +112,7 @@ def main():
         run_file(driver, database, "02_instance_of.cypher")
         run_file(driver, database, "03_domain_range_check.cypher")
         run_file(driver, database, "04_inference.cypher")
-        print("\n(domain/range check again, now with the inferred COMPANION_OF relationships)")
+        print("\n(domain/range check again, now with the inferred relationships)")
         run_file(driver, database, "03_domain_range_check.cypher")
 
         total_n = driver.execute_query("MATCH (n) RETURN count(n) AS n", database_=database).records[0]["n"]

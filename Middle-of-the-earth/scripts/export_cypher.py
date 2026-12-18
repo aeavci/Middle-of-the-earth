@@ -2,7 +2,7 @@
 
 Writes export/lotr_kg_export.cypher: every node and relationship of the
 database as CREATE statements, in four sections (LPG, ontology loaded with
-rdflib-neo4j, INSTANCE_OF links, relationships created by the inference rule).
+rdflib-neo4j, INSTANCE_OF links, relationships created by the inference rules).
 Unlike apoc.export.cypher.all it needs no plugin (works on Aura) and keeps
 readable variable names. Running the file on an empty database rebuilds the
 same graph.
@@ -20,9 +20,9 @@ from neo4j import GraphDatabase
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "export" / "lotr_kg_export.cypher"
-LABEL_ORDER = ["Character", "Group", "Place", "Artifact", "Class", "Property"]
-KEY_ORDER = ["name", "label", "uri", "race", "alias", "title", "type", "size", "comment",
-             "order", "inferred", "rule", "via"]
+LABEL_ORDER = ["Character", "Group", "Place", "Artifact", "Event", "Class", "Property"]
+KEY_ORDER = ["name", "label", "uri", "race", "category", "alias", "title", "type", "size", "comment",
+             "journey", "order", "period", "inferred", "rule", "via"]
 
 
 def literal(v):
@@ -106,7 +106,7 @@ def main():
          [rel_line(r) for r in sort_rels(ontology)]),
         (f"5. INSTANCE_OF links (Task 2, cypher/02_instance_of.cypher): {len(instance_of)}",
          [rel_line(r) for r in sort_rels(instance_of)]),
-        (f"6. Inferred relationships (Task 2, rule R1 in cypher/04_inference.cypher, inferred: true): "
+        (f"6. Inferred relationships (Task 2, rules R1-R3 in cypher/04_inference.cypher, inferred: true): "
          f"{len(inferred)}", [rel_line(r) for r in sort_rels(inferred)]),
     ]
     out = [
