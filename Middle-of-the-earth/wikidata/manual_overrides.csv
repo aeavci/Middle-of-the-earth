@@ -1,0 +1,5 @@
+node,qid,reason
+Balrog,Q2249758,"Granularity: a plain search finds the species Balrogs (Q716204), but our node is one individual, the Balrog of Moria; searched as ""Durin's Bane"" -> Q2249758."
+Fangorn Forest,Q1417506,"Name clash: the search on ""Fangorn"" ranks Treebeard (Q754477) first, because Fangorn is also Treebeard's name; our node is the forest -> Q1417506."
+Scouring of the Shire,,"Type mismatch: the only match, Q7762658, is a chapter of The Return of the King, not the event; linking it would import facts about a chapter -> left unlinked."
+Three Hunters,,"No Wikidata item for this group (the search only finds paintings) -> left unlinked."

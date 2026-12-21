@@ -1,0 +1,308 @@
+{
+ "1": {
+  "type": "Entity information",
+  "question": "Who is Faramir?",
+  "before": {
+   "db_hits": 76,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 9,
+   "operators": [
+    "NodeIndexSeek"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "2": {
+  "type": "Entity information",
+  "question": "What is Andúril?",
+  "before": {
+   "db_hits": 26,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 13,
+   "operators": [
+    "NodeIndexSeek"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "3": {
+  "type": "Entity information",
+  "question": "What was the Battle of the Pelennor Fields?",
+  "before": {
+   "db_hits": 24,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 13,
+   "operators": [
+    "NodeIndexSeek"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "4": {
+  "type": "Relationship",
+  "question": "What is the relationship between Éowyn and Théoden?",
+  "before": {
+   "db_hits": 80,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 2,
+   "operators": [
+    "MultiNodeIndexSeek"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "5": {
+  "type": "Relationship",
+  "question": "How are Aragorn and Arwen related?",
+  "before": {
+   "db_hits": 268,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 4,
+   "operators": [
+    "MultiNodeIndexSeek"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "6": {
+  "type": "Relationship",
+  "question": "Was Éowyn ever in Gondor?",
+  "before": {
+   "db_hits": 76,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 14,
+   "operators": [
+    "NodeIndexSeek"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "7": {
+  "type": "Path-finding",
+  "question": "Which route leads from Rivendell to the Emyn Muil?",
+  "before": {
+   "db_hits": 104,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 51,
+   "operators": [
+    "NodeIndexSeek"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "8": {
+  "type": "Path-finding",
+  "question": "Which route leads from the Shire to Lothlórien?",
+  "before": {
+   "db_hits": 118,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 65,
+   "operators": [
+    "NodeIndexSeek"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "9": {
+  "type": "Path-finding",
+  "question": "Which route leads from the Dead Marshes to Mount Doom?",
+  "before": {
+   "db_hits": 84,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 31,
+   "operators": [
+    "NodeIndexSeek"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "10": {
+  "type": "Listing",
+  "question": "Who fought in the Battle of Helm's Deep?",
+  "before": {
+   "db_hits": 25,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 14,
+   "operators": [
+    "NodeIndexSeek"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "11": {
+  "type": "Listing",
+  "question": "Which places are within Mordor?",
+  "before": {
+   "db_hits": 70,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 17,
+   "operators": [
+    "NodeIndexSeek"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "12": {
+  "type": "Listing",
+  "question": "Which characters are Elves?",
+  "before": {
+   "db_hits": 67,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 67,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "13": {
+  "type": "Comparison",
+  "question": "Are there more Men or more Elves among the characters?",
+  "before": {
+   "db_hits": 63,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 63,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "14": {
+  "type": "Comparison",
+  "question": "Who was in more places, Aragorn or Théoden?",
+  "before": {
+   "db_hits": 108,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 45,
+   "operators": [
+    "NodeIndexSeek"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "15": {
+  "type": "Comparison",
+  "question": "Which battle had more fighters, Helm's Deep or the Pelennor Fields?",
+  "before": {
+   "db_hits": 23,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 16,
+   "operators": [
+    "NodeIndexSeek"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "16": {
+  "type": "Wikidata",
+  "question": "Which characters of the graph also appear in The Hobbit, according to Wikidata?",
+  "before": {
+   "db_hits": 69,
+   "operators": [
+    "NodeByLabelScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 60,
+   "operators": [
+    "NodeIndexSeek"
+   ],
+   "median_ms": 1.0
+  }
+ },
+ "16b": {
+  "type": "No label (LLM style)",
+  "question": "Who is Faramir? (query written without a label)",
+  "before": {
+   "db_hits": 239,
+   "operators": [
+    "AllNodesScan"
+   ],
+   "median_ms": 1.0
+  },
+  "after": {
+   "db_hits": 239,
+   "operators": [
+    "AllNodesScan"
+   ],
+   "median_ms": 1.0
+  }
+ }
+}

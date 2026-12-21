@@ -22,11 +22,12 @@ RETURN relType,
 ORDER BY relType;
 
 // Relationship types used in the graph but not declared in the ontology.
-// Expected: no rows (otherwise the check above would silently skip them)
+// Expected before enrichment: no rows. After enrichment, check the three external types separately.
 MATCH (a:!Resource)-[r]->(b:!Resource)
-WITH DISTINCT type(r) AS relType
-WHERE NOT EXISTS { MATCH (p:Property) WHERE p.uri = 'http://example.org/lotr#' + relType }
-RETURN relType AS undeclared_type;
+WITH DISTINCT type(r) AS relType, r
+WHERE NOT (coalesce(r.source, '') = 'wikidata' AND relType IN ['APPEARS_IN', 'ENEMY_OF', 'SIBLING_OF'])
+AND NOT EXISTS { MATCH (p:Property) WHERE p.uri = 'http://example.org/lotr#' + relType }
+RETURN DISTINCT relType AS undeclared_type;
 
 // Optional: add a wrong relationship to see a violation, then remove it
 // MATCH (r:Artifact {name: 'One Ring'}), (s:Place {name: 'The Shire'})

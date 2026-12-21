@@ -1,0 +1,84 @@
+node,label,qid,wikidata_label,wikidata_description,method,note
+Frodo Baggins,Character,Q177329,Frodo Baggins,fictional character from J.R.R. Tolkien's legendarium,auto-universe,ambiguous: Q63882922 (Frodo Baggins)
+Samwise Gamgee,Character,Q219473,Samwise Gamgee,Hobbit from the Tolkien universe,auto-universe,
+Merry Brandybuck,Character,Q219498,Meriadoc Brandybuck,fictional character from J.R.R. Tolkien's legendarium,auto-universe,
+Pippin Took,Character,Q219493,Peregrin Took,fictional character from J.R.R. Tolkien's legendarium,auto-universe,
+Bilbo Baggins,Character,Q185737,Bilbo Baggins,fictional character from J.R.R. Tolkien's legendarium,auto-universe,ambiguous: Q63882909 (Bilbo Baggins)
+Gandalf,Character,Q177499,Gandalf,fictional character from J.R.R. Tolkien's legendarium,auto-universe,
+Aragorn,Character,Q180322,Aragorn,fictional character from J.R.R. Tolkien's legendarium,auto-universe,ambiguous: Q2608783 (Aragorn I)
+Boromir,Character,Q219504,Boromir,fictional character,auto-universe,"ambiguous: Q11961984 (Boromir), Q3642707 (Boromir of Gondor), Q63882964 (Boromir)"
+Legolas,Character,Q213480,Legolas,fictional elf from Tolkien's legendarium,auto-universe,ambiguous: Q63882973 (Legolas Greenleaf)
+Gimli,Character,Q206818,Gimli,fictional character from J.R.R. Tolkien's legendarium,auto-universe,ambiguous: Q63882971 (Gimli)
+Sauron,Character,Q2281,Sauron,fictional character from J.R.R. Tolkien's legendarium,auto-universe,
+Elrond,Character,Q208426,Elrond,fictional character from J.R.R. Tolkien's legendarium,auto-universe,ambiguous: Q218562 (Rivendell)
+Arwen,Character,Q206018,Arwen,fictional character from J.R.R. Tolkien's legendarium,auto-universe,
+Galadriel,Character,Q204274,Galadriel,fictional character from J.R.R. Tolkien's legendarium,auto-universe,
+Celeborn,Character,Q719208,Celeborn,fictional character from J.R.R. Tolkien's legendarium,auto-universe,ambiguous: Q5760069 (Celeborn)
+Glorfindel,Character,Q753773,Glorfindel,fictional character from J.R.R. Tolkien's legendarium,auto-universe,ambiguous: Q63882953 (Glorfindel)
+Saruman,Character,Q216489,Saruman,fictional character from J.R.R. Tolkien's legendarium,auto-universe,
+Gollum,Character,Q15007,Gollum,fictional character from The Hobbit,auto-universe,
+Théoden,Character,Q308813,Théoden,fictional character from J.R.R. Tolkien's legendarium,auto-universe,
+Éomer,Character,Q216605,Éomer,fictional character from J.R.R. Tolkien's legendarium,auto-universe,
+Éowyn,Character,Q716565,Éowyn,fictional character from J.R.R. Tolkien's legendarium,auto-universe,
+Faramir,Character,Q223468,Faramir,fictional character from J.R.R. Tolkien's legendarium,auto-universe,"ambiguous: Q23797196 (Faramir), Q12297499 (Faramir Took), Q10411421 (Faramir's defense of Osgiliath)"
+Denethor,Character,Q718380,Denethor,fictional character from J.R.R. Tolkien's legendarium,auto-universe,"ambiguous: Q1828562 (Denethor of Ossiriand), Q2716121 (Denethor I)"
+Gríma Wormtongue,Character,Q748450,Gríma Wormtongue,Lord of the Rings character,auto-universe,
+Isildur,Character,Q206324,Isildur,fictional character from J.R.R. Tolkien's legendarium,auto-universe,"ambiguous: Q19852 (One Ring), Q3661298 (House of Isildur)"
+Elendil,Character,Q719736,Elendil,fictional character from J.R.R. Tolkien's legendarium,auto-universe,"ambiguous: Q2629612 (Tar-Elendil), Q3750696 (Elendilmir), Q5861632 (Faithful)"
+Arathorn II,Character,Q2068026,Arathorn II,fictional character from J.R.R. Tolkien's legendarium,auto-universe,
+Gilraen,Character,Q2487902,Gilraen,character in the fantasy universe of The Lord of the Rings,auto-universe,
+Eldarion,Character,Q1632303,Eldarion,fictional character from J.R.R. Tolkien's legendarium,auto-universe,
+Rosie Cotton,Character,Q7476340,Rose Cotton,fictional character,auto-universe,
+Treebeard,Character,Q754477,Treebeard,Ent from Middle-earth,auto-universe,"ambiguous: Q63882988 (Treebeard), Q13081639 (Treebeard's Hill)"
+Shelob,Character,Q1234661,Shelob,fictional character in The Lord of the Rings,auto-universe,ambiguous: Q2266196 (Cirith Ungol)
+Balrog,Character,Q2249758,Durin's Bane,Balrog of Moria,manual,"Granularity: a plain search finds the species Balrogs (Q716204), but our node is one individual, the Balrog of Moria; searched as ""Durin's Bane"" -> Q2249758."
+Lord of the Nazgûl,Character,Q559524,Witch-king of Angmar,fictional character from J.R.R. Tolkien's legendarium,auto-universe,
+Fellowship of the Ring,Group,Q2071479,Fellowship of the Ring,fictional group from J. R. R. Tolkien's The Lord of the Rings,auto-universe,
+Nazgûl,Group,Q308661,Nazgûl,character group from J. R. R. Tolkien's legendarium,auto-universe,
+Rohirrim,Group,Q1798461,Rohirrim,fictional people from J.R.R. Tolkien's legendarium,auto-universe,
+Ents,Group,Q6667893,Ent,tree-ish race from J. R. R. Tolkien's legendarium,auto-universe (alt. search),
+Uruk-hai,Group,Q7515806,Uruk-hai,Orcish race from J. R. R. Tolkien's legendarium,auto-universe,ambiguous: Q5839840 (Uruk-hai sword)
+Rangers of the North,Group,Q2292830,Rangers of the North,Human group from J. R. R. Tolkien's legendarium,auto-universe,
+Three Hunters,Group,,,,manual,No Wikidata item for this group (the search only finds paintings) -> left unlinked.
+Dead Men of Dunharrow,Group,Q2862943,Dead Men of Dunharrow,,auto-universe,
+Corsairs of Umbar,Group,Q5173143,Corsairs of Umbar,human people from J. R. R. Tolkien's legendarium,auto-universe,
+The Shire,Place,Q218728,The Shire,fictional region in Middle-earth,auto-universe,
+Rivendell,Place,Q218562,Rivendell,fictional city in Middle-earth,auto-universe,
+Moria,Place,Q46854,Moria,fictional country in Middle-earth,auto-universe (alt. search),ambiguous: Q3932040 (Dwarf kingdom of the Dwarrowdelf)
+Lothlórien,Place,Q308659,Lothlórien,fictional country in Middle-earth,auto-universe,
+Mordor,Place,Q202886,Mordor,fictional country in Middle-earth,auto-universe,
+Middle-earth,Place,Q79734,Middle-earth,fictional continent in Arda,auto-universe,ambiguous: Q1621322 (Middle-earth man)
+Gondor,Place,Q213586,Gondor,fictional country in Middle-earth,auto-universe,
+Rohan,Place,Q220110,Rohan,fictional country in Middle-earth,auto-universe,
+Arnor,Place,Q213223,Arnor,fictional country in Middle-earth,auto-universe,
+Ithilien,Place,Q1752756,Ithilien,fictional place in Middle-earth,auto-universe,
+Bree,Place,Q731638,Bree,fictional village in Middle-earth,auto-universe (alt. search),
+Edoras,Place,Q2069869,Edoras,fictional city in Middle-earth,auto-universe,
+Minas Tirith,Place,Q308657,Minas Tirith,fictional city in Middle-earth,auto-universe,"ambiguous: Q2294726 (Minas Tirith), Q5770908 (Minas Tirith citadel), Q97197492 (Siege of Gondor)"
+Grey Havens,Place,Q1800282,Grey Havens,fictional port settlement in Middle-earth,auto-universe,
+Bag End,Place,Q1089103,Bag-End,Middle-earth,auto-universe,
+Isengard,Place,Q717079,Isengard,large fortress in J. R. R. Tolkien's legendarium,auto-universe,
+Orthanc,Place,Q1781719,Orthanc,Middle-earth,auto-universe,
+Helm's Deep,Place,Q1641279,Helm's Deep,Middle-earth,auto-universe,
+Black Gate,Place,Q1995792,Morannon,fictional gate in Middle-earth,auto-universe,
+Cirith Ungol,Place,Q2266196,Cirith Ungol,fictional mountain pass,auto-universe,ambiguous: Q9088888 (Tower of Cirith Ungol)
+Fangorn Forest,Place,Q1417506,Fangorn,"forest located in the fictional world of Middle-earth, home of the Ents",manual,"Name clash: the search on ""Fangorn"" ranks Treebeard (Q754477) first, because Fangorn is also Treebeard's name; our node is the forest -> Q1417506."
+Weathertop,Place,Q901288,Weathertop,fictional hill in Middle-earth,auto-universe,
+Amon Hen,Place,Q2396866,Amon Hen,fictional place,auto-universe,
+Emyn Muil,Place,Q2339170,Emyn Muil,fictional mountain in J.R.R. Tolkien's Middle-earth,auto-universe,
+Dead Marshes,Place,Q513414,Dead Marshes,fictional marsh from Tolkien's legendarium,auto-universe,
+Mount Doom,Place,Q982944,Mount Doom,fictional volcano in Middle-earth,auto-universe,
+Undying Lands,Place,Q10380801,Undying Lands,,auto-universe,
+One Ring,Artifact,Q19852,One Ring,fictional object from J.R.R. Tolkien's legendarium,auto-universe,
+Sting,Artifact,Q20152,Sting,artefact from J. R. R. Tolkien's fantasy universe,auto-universe (alt. search),
+Narsil,Artifact,Q20149,Narsil,sword from The Lord of the Rings series,auto-universe,"ambiguous: Q14917772 (Andúril), Q746728 (Two Trees of Valinor)"
+Andúril,Artifact,Q14917772,Andúril,sword from The Lord of the Rings series,auto-universe,
+Phial of Galadriel,Artifact,Q3744329,Phial of Galadriel,fictional object,auto-universe,
+Palantír,Artifact,Q724417,Palantír,fictional object from J.R.R. Tolkien's legendarium,auto-universe,ambiguous: Q2339182 (Tar-Palantir)
+Ring of Barahir,Artifact,Q2472094,Ring of Barahir,fictional object from J.R.R. Tolkien's legendarium,auto-universe,
+War of the Ring,Event,Q1646073,War of the Ring,fictional war from J.R.R. Tolkien's legendarium,auto-universe,
+Council of Elrond,Event,Q2631743,the Council of Elrond,meeting in the Lord of the Rings,auto-universe (alt. search),
+Battle of Helm's Deep,Event,Q1764229,Battle of the Hornburg,fictional battle,auto-universe,
+Battle of the Pelennor Fields,Event,Q931519,Battle of the Pelennor Fields,fictional battle,auto-universe,
+Battle of the Morannon,Event,Q2070581,Battle of the Morannon,Fictional battle in The Lord of the Rings by J. R. R. Tolkien,auto-universe,
+Scouring of the Shire,Event,,,,manual,"Type mismatch: the only match, Q7762658, is a chapter of The Return of the King, not the event; linking it would import facts about a chapter -> left unlinked."

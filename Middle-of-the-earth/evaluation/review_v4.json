@@ -1,0 +1,23 @@
+{
+ "about": "Answer-level verdict on each v4 answer of results/test_results_v4.json (Colab, google/gemini-3.8-flash, 2026-12-21), checked against the gold answers of evaluation/test_set.json and the graph. Facts that go beyond the gold answer were checked on the graph. correct = right and complete; incomplete = true but leaves out part of the gold answer; wrong = states something false.",
+ "verdicts": {
+  "v4": {
+   "1": {"verdict": "correct", "note": "All of the gold answer, plus 10 more relationships (6 explicit, 4 Wikidata), each verified in the graph. The 4 Wikidata facts are introduced with 'According to Wikidata'."},
+   "2": {"verdict": "correct", "note": "All of the gold answer, plus alias and Wikidata description."},
+   "3": {"verdict": "correct", "note": "All of the gold answer, plus the 6 fighters."},
+   "4": {"verdict": "correct", "note": "Niece of Théoden (explicit); adds the inferred COMPANION_OF and says that it is inferred."},
+   "5": {"verdict": "correct", "note": "auto_check says partial only because the reference query also returns the column inferred = false."},
+   "6": {"verdict": "correct", "note": "Says that it is inferred and names the battle it follows from."},
+   "7": {"verdict": "correct", "note": "All 5 places in order; does not state the number of steps (4), which the question does not ask for."},
+   "8": {"verdict": "correct", "note": "All 6 places in order; does not state the number of steps (5), which the question does not ask for."},
+   "9": {"verdict": "correct", "note": "All 5 places in order; does not state the number of steps (4), which the question does not ask for."},
+   "10": {"verdict": "correct", "note": "All 4 fighters. Gemini did not reply 3 times (60 s limit); the 4th call succeeded."},
+   "11": {"verdict": "correct", "note": "All 3 places; says that they are inferred."},
+   "12": {"verdict": "correct", "note": "All 6 Elves."},
+   "13": {"verdict": "correct", "note": "12 Men, 6 Elves."},
+   "14": {"verdict": "correct", "note": "8 against 5; says that the numbers are inferred."},
+   "15": {"verdict": "correct", "note": "6 against 4."},
+   "16": {"verdict": "correct", "note": "All 5 characters; says 'According to Wikidata'. auto_check says partial only because the reference query also returns the Wikidata id."}
+  }
+ }
+}

@@ -20,44 +20,50 @@ def writefile(name, path):
 
 md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 cells = [
-    md("""# INF 528 - Assignment 4, Task 3: GraphRAG chatbot on the Lord of the Rings Knowledge Graph
+    md("""# INF 528 - Final project: GraphRAG chatbot on the Lord of the Rings Knowledge Graph
 
 **Flow:** user question → **LLM (Text2Cypher)** → **Neo4j** → **LLM (grounded answer)**
 
-The Knowledge Graph of Tasks 1-2 (LPG + RDFS ontology + inference rule R1) lives in Neo4j Aura.
-The LLM gets the graph schema (read from the database) and writes a Cypher query; the query is run
-on Neo4j; the rows go back to the LLM, which answers from them only. Every answer ends with its
-provenance (explicit or inferred relationship), computed by the code.
+The Knowledge Graph (LPG + ontology + inference rules R1-R3 + Wikidata facts) lives in Neo4j Aura.
+The LLM gets the part of the schema that is relevant to the question (schema pruning) and writes a
+Cypher query; the query is run on Neo4j; the rows go back to the LLM, which answers from them only.
+Every answer ends with its provenance, computed by the code: **explicit** (our own data),
+**inferred** (our rules) or **Wikidata** (external source).
 
 **Before running** (Colab → 🔑 *Secrets* panel on the left, switch on *Notebook access*):
 
 | Secret | Value |
 |---|---|
 | `NEO4J_URI` | `neo4j+s://xxxxxxxx.databases.neo4j.io` |
-| `NEO4J_USERNAME` | `neo4j` |
+| `NEO4J_USERNAME` | the username of the Aura credentials file |
 | `NEO4J_PASSWORD` | your Aura password |
+| `NEO4J_DATABASE` | the database name of the Aura credentials file |
 
 The default LLM is Gemini through Colab's built-in `google.colab.ai` module: no API key needed.
 Other providers (`gemini`, `anthropic`, `openai`) read their key from the Secrets panel
 (`GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`). No key is written in this notebook.
 
-Run the cells in order (*Runtime → Run all*)."""),
-    code('!pip -q install "neo4j>=5.28,<6"'),
+For a demo, run through section 4, then jump to section 8. Sections 5–7 run the full experiments and save results. Use a dedicated empty database for first setup."""),
+    code('!pip -q install "neo4j==5.28.8" "tiktoken==0.14.0"'),
     md("## 1. Code\nThese cells write the chatbot module, the test questions and the Cypher export "
        "(the same files as in the GitHub repository) to the Colab disk."),
     writefile("graphrag.py", HERE / "graphrag.py"),
+    writefile("pruning.py", HERE / "pruning.py"),
+    writefile("compare_schema.py", HERE / "compare_schema.py"),
+    writefile("test_set.json", ROOT / "evaluation" / "test_set.json"),
     writefile("test_questions.py", HERE / "test_questions.py"),
     writefile("lotr_kg_export.cypher", ROOT / "export" / "lotr_kg_export.cypher"),
+    writefile("06_snapshot_update.cypher", ROOT / "cypher" / "06_snapshot_update.cypher"),
     md("## 2. Settings"),
     code('''import os
 
 # LLM used for Text2Cypher and for the answers:
 #   "colab"     Gemini through Colab's built-in google.colab.ai (no API key)  <- default
 #   "gemini" / "anthropic" / "openai"   API key read from the Secrets panel
-#   "manual"    prints each prompt; paste the reply of any chat interface (ChatGPT, Claude, ...)
+#   "manual"    prints each prompt; paste the reply of any chat interface
 #   "reference" no LLM: uses the hand-written reference queries (tests the Neo4j side only)
 PROVIDER = os.environ.get("LLM_PROVIDER", "colab")
-MODEL = None          # None = default model of the provider. With "colab", see the list printed below.
+MODEL = "google/gemini-3.8-flash" if PROVIDER == "colab" else None   # colab: one of the models printed below
 
 try:
     from google.colab import userdata
@@ -94,34 +100,91 @@ driver.verify_connectivity()
 def graph_counts():
     q = """MATCH (n) WITH count(n) AS nodes
            OPTIONAL MATCH ()-[r]->() WITH nodes, count(r) AS rels
-           OPTIONAL MATCH ()-[c:COMPANION_OF {inferred: true}]->() RETURN nodes, rels, count(c) AS inferred"""
+           OPTIONAL MATCH ()-[c]->() WHERE c.inferred = true WITH nodes, rels, count(c) AS inferred
+           OPTIONAL MATCH ()-[w]->() WHERE w.source = 'wikidata'
+           RETURN nodes, rels, inferred, count(w) AS wikidata"""
     return driver.execute_query(q, database_=NEO4J_DATABASE).records[0].data()
 
 REBUILD_IF_EMPTY = True
+UPGRADE_PREVIOUS_EXPORT = False  # Only for the original project graph, after a backup.
 counts = graph_counts()
 if counts["nodes"] == 0 and REBUILD_IF_EMPTY:
     text = open("lotr_kg_export.cypher", encoding="utf-8").read()
     for stmt in re.sub(r"(?m)^\\s*//.*$", "", text).split(";"):
         if stmt.strip():
             driver.execute_query(stmt, database_=NEO4J_DATABASE)
+    driver.execute_query("CALL db.awaitIndexes(300)", database_=NEO4J_DATABASE)
     counts = graph_counts()
-print(counts, "(expected: 32 nodes, 92 relationships, 36 inferred)")'''),
-    md("## 4. The chatbot\nThe schema below is read from the database and given to the LLM in the "
-       "Text2Cypher prompt (prompts `v2` and `v3` also get the exact entity names, the meaning of each "
-       "relationship, rules and examples). The chatbot uses the latest prompt, `v3`."),
+print(counts, "(expected: 145 nodes, 637 relationships, 109 inferred, 172 from Wikidata)")
+assert counts == dict(nodes=145, rels=637, inferred=109, wikidata=172), "Use an empty, dedicated Neo4j database."
+check = driver.execute_query("MATCH (n) WHERE n.wikidata_id IS NOT NULL AND 'Q81738' IN n.wd_universe_qids RETURN count(n) AS n", database_=NEO4J_DATABASE)
+if check.records[0]["n"] == 0 and UPGRADE_PREVIOUS_EXPORT:
+    upgrade = open("06_snapshot_update.cypher", encoding="utf-8").read()
+    upgraded = driver.execute_query(upgrade, database_=NEO4J_DATABASE)
+    assert upgraded.records and upgraded.records[0]["updated_nodes"] == 81, "Earlier export did not match."
+elif check.records[0]["n"] != 81:
+    raise RuntimeError("Older graph detected. Load the current export into a separate empty database, or apply the migration in the README.")'''),
+    md("## 4. The chatbot\nPrompt `v4`. Below: the full schema, then the pruned schema of one question."),
     code('''from graphrag import GraphRAGBot, make_llm, show
 
 llm = make_llm(PROVIDER, MODEL, get_secret)
 bot = GraphRAGBot(driver, llm, database=NEO4J_DATABASE)
-print(bot.schema)
-print("\\nEntity names:\\n" + bot.entities)'''),
-    md("### Three representative questions\nOne explicit, one inferred, one mixed. Each turn shows the "
-       "generated Cypher, the raw Neo4j result and the grounded answer with its provenance."),
-    code('''for question in ["How can one get from the Shire to Mordor?",     # explicit (ROUTE_TO)
-                 "Who are Gimli's companions?",                   # inferred (COMPANION_OF, rule R1)
-                 "What is the relationship between Sam and Frodo?"]:  # explicit + inferred
+print(bot.info.full()["text"])
+example = bot.info.prune("Which route leads from the Shire to Lothlórien?")
+print("\\n--- Pruned schema:", example["reason"], "---\\n" + example["text"])'''),
+    md("### Three representative questions\nA 5-step route (explicit), an inferred relationship, and a question that "
+       "only Wikidata can answer. Each turn shows the generated Cypher, the raw result and the answer."),
+    code('''for question in ["Which route leads from the Shire to Lothlórien?",
+                 "Was Éowyn ever in Gondor?",
+                 "Which characters of the graph also appear in The Hobbit, according to Wikidata?"]:
     show(bot.ask(question))'''),
-    md("### Ask your own question\nEmpty input stops the loop."),
+    md("""## 5. Evaluation: 16 questions
+3 questions for each of the 5 types, plus the Wikidata question (`evaluation/test_set.json`).
+`auto_check` compares the rows with those of the reference query (*match / partial / miss*). It is only
+a helper: the accuracy of the report comes from reading each answer against the gold answer."""),
+    code('''from test_questions import run_tests, summary, save_results, make_meta
+from IPython.display import Markdown, display
+import time
+
+PAUSE = 2   # seconds between questions, to stay under the rate limit of the free tier
+results = globals().get("results", [])   # run the cell again to continue a run that stopped
+for i in range(10):
+    results = run_tests(bot, versions=("v4",), pause=PAUSE, done=results)
+    if len(results) == 16:
+        break
+    print("The LLM does not answer: next try in a minute")
+    time.sleep(60)
+save_results(results, make_meta(PROVIDER, MODEL), json_path="test_results_v4.json", md_path="test_results_v4.md")
+display(Markdown(open("test_results_v4.md", encoding="utf-8").read()))'''),
+    md("""## 6. Schema pruning: full schema against pruned schema
+Every question is asked with both schemas, `REPEATS` times. With `google.colab.ai` the token counts are
+estimates, because it does not report them. `graphrag.py` records API timeout/retry wait time separately
+(`lost_seconds`) and subtracts it from `total_seconds`."""),
+    code('''from compare_schema import run_comparison, save_comparison
+
+REPEATS = 3
+runs = globals().get("runs", [])   # run the cell again to continue a comparison that stopped
+for i in range(10):
+    runs = run_comparison(bot, repeats=REPEATS, pause=PAUSE, done=runs)
+    if len(runs) == 16 * 2 * REPEATS:
+        break
+    print("The LLM does not answer: next try in a minute")
+    time.sleep(60)
+save_comparison(runs, PROVIDER, MODEL)
+display(Markdown(open("schema_pruning.md", encoding="utf-8").read()))'''),
+    md("## 7. Download the results\nKeep fresh runs separate from the archived Colab measurements in `results/`."),
+    code('''import zipfile
+
+OUTPUTS = ["test_results_v4.json", "test_results_v4.md", "schema_pruning.json", "schema_pruning.md"]
+with zipfile.ZipFile("results_v4.zip", "w") as z:
+    for name in OUTPUTS:
+        z.write(name)
+try:
+    from google.colab import files
+    files.download("results_v4.zip")
+except ImportError:
+    print("Not in Colab: the files are in", os.getcwd())'''),
+    md("## 8. Ask your own question\nEmpty input stops the loop."),
     code('''while True:
     try:
         question = input("Your question (empty to stop): ").strip()
@@ -131,41 +194,6 @@ print("\\nEntity names:\\n" + bot.entities)'''),
     if not question:
         break
     show(bot.ask(question))'''),
-    md("""## 5. Test suite
-12 questions of 7 types (entity information, relationship, path-finding, listing, comparison,
-aggregation over the ontology, out-of-graph). Three prompt versions:
-
-* **v1** - baseline prompt: schema only, one attempt;
-* **v2** - improved prompt: schema + exact entity names + meaning of the relationships + rules + 2 examples,
-  `COMPANION_OF` made undirected by the code, and one retry with the error message;
-* **v3** - v2 + the fixes for the errors of the v1/v2 run: entity questions return properties *and*
-  relationships, comparisons return every compared value (no `LIMIT` hiding a tie), kinds of entities come
-  from the ontology, the LLM may answer `NONE`, and the code refuses relationship types that are not in the graph.
-
-v1 and v2 were run on 6 December 2026 (`results/test_results.json` in the repository), so this cell runs
-**v3 only** and writes `test_results_v3.json`. Set `TEST_VERSIONS = ("v1", "v2", "v3")` to run all three again.
-
-`auto_check` compares each result with a hand-written reference query (*match / partial / miss*).
-It is only a helper: check the answers yourself before reporting them."""),
-    code('''from test_questions import run_tests, summary, save_results, make_meta
-from IPython.display import Markdown, display
-
-TEST_VERSIONS = ("v3",)
-PAUSE = 2   # seconds between questions, to stay under the rate limit of the free tier
-suffix = "" if len(TEST_VERSIONS) == 3 else "_" + "_".join(TEST_VERSIONS)
-JSON_FILE, MD_FILE = f"test_results{suffix}.json", f"test_results{suffix}.md"
-results = run_tests(bot, versions=TEST_VERSIONS, pause=PAUSE)
-save_results(results, make_meta(PROVIDER, MODEL), json_path=JSON_FILE, md_path=MD_FILE)
-display(Markdown(summary(results)))'''),
-    code('''display(Markdown(open(MD_FILE, encoding="utf-8").read()))'''),
-    md("Download the two result files and add them to the repository (`results/`): "
-       "the `.json` file feeds the report and the slides, the `.md` file is a readable table."),
-    code('''try:
-    from google.colab import files
-    files.download(JSON_FILE)
-    files.download(MD_FILE)
-except ImportError:
-    print("Not in Colab: the files are in", os.getcwd())'''),
     code("driver.close()"),
 ]
 
