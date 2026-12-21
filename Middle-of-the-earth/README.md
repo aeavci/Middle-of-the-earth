@@ -58,8 +58,8 @@ The archived snapshot keeps the build reproducible. To refresh external data sep
 | [evaluation](evaluation/evaluation_v4.md) | Gold answers, answer review, error analysis and limitations. |
 | [results](results/) | Original Colab and Aura measurements, [new local index plans](results/index_recheck.md) and [validation notes](results/validation.md). |
 | [scripts](scripts/) | Build, export, import, profiling and graph visualization. |
-| [Report](report/report.pdf) and [slides](slides/LOTR_KG_final_presentation.pdf) | Five-page report plus references and appendices, presentation PDF and PowerPoint with speaker notes. |
+| [Report](report/report.pdf) and [slides](slides/LOTR_KG_final_presentation.pdf) | Five-page report plus references and appendices, and a 13-slide presentation PDF. |
 
 The original Colab run scored 16/16 against the gold answers. The test questions informed prompt development. In the separate schema benchmark, two full-schema runs omitted the Rohirrim. Pruning reduced estimated total tokens by 50% and median answer time from 14.5 to 10.9 seconds. The original Aura index comparison reduced database hits by 62%. A local repeat on the corrected export reduced hits by 58%. See the validation notes for the distinction between archived model outputs and replayed queries.
 
-To regenerate the report and slides on macOS with Google Chrome installed, run `python report/build_report.py`, `python slides/build_slides_v4.py` and `python slides/export_pdf.py`.
+To regenerate the report on macOS with Google Chrome installed, run `python report/build_report.py`.
