@@ -57,6 +57,16 @@ def main():
             real, expected = bot.info.run(query, **params), ExportGraph().run(query, **params)
             check(key(real) == key(expected), f"facts of Faramir and Éowyn: {len(real)}")
 
+        coverage = driver.execute_query("MATCH (n) WHERE n.wikidata_id IS NOT NULL "
+            "AND size(n.wd_instance_of) > 0 AND 'Q81738' IN n.wd_universe_qids RETURN count(n) AS n", database_=db)
+        check(coverage.records[0]["n"] == 81, "P31 and P1080 for all linked story nodes")
+        domain = (HERE.parent / "cypher" / "03_domain_range_check.cypher").read_text(encoding="utf-8")
+        queries = re.sub(r"(?m)^\s*//.*$", "", domain).split(";")
+        checks = driver.execute_query(queries[0], database_=db).records
+        check(len(checks) == 39 and sum(x["checked"] for x in checks) == 301 and
+              not any(x["violations"] for x in checks), "301 edges meet 39 domain and range declarations")
+        check(not driver.execute_query(queries[1], database_=db).records, "No unexpected undeclared types")
+
         print("\n2. Reference queries")
         for q in QUESTIONS:
             rows, gold = bot.run_query(q["reference"])[1], q["reference_rows"]

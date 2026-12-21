@@ -23,7 +23,7 @@ OUT = ROOT / "export" / "lotr_kg_export.cypher"
 LABEL_ORDER = ["Character", "Group", "Place", "Artifact", "Event", "Work", "Class", "Property"]
 KEY_ORDER = ["name", "label", "uri", "race", "category", "alias", "title", "type", "size", "comment",
              "journey", "order", "period", "inferred", "rule", "via",
-             "wikidata_id", "wd_description", "wd_aliases", "wd_instance_of", "wd_gender",
+             "wikidata_id", "wd_description", "wd_aliases", "wd_instance_of", "wd_gender", "wd_universe_qids",
              "source", "property", "property_label", "wikidata_confirmed", "wikidata_property"]
 
 
@@ -125,7 +125,7 @@ def main():
         f"// {len(nodes)} nodes, {len(rels)} relationships = LPG + ontology + INSTANCE_OF + inference"
         " + Wikidata enrichment.",
         "// Wikidata node properties (wikidata_id, wd_*) are on the LPG nodes; range indexes at the end.",
-        "// Run on an EMPTY database (MATCH (n) DETACH DELETE n first).",
+        "// Run only on an empty, dedicated database.",
         "// Statement 1 is the constraint created by rdflib-neo4j; statement 2 is a single CREATE",
         "// (the variables only exist inside one statement).",
         "",

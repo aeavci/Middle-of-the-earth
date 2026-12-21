@@ -3,12 +3,13 @@
 Input : wikidata/entity_links.csv (step 1)
 Output: wikidata/wikidata_raw.json  {"properties": {qid: {...}}, "relations": [...]}
 
-Two SPARQL queries on https://query.wikidata.org/sparql, each sent ONCE for all
+Three SPARQL queries on https://query.wikidata.org/sparql, each sent ONCE for all
 nodes thanks to a VALUES clause (same technique as HW2):
 
   Query 1 - properties of each node (attributes, become node properties in step 3)
       schema:description (en), skos:altLabel (English aliases, e.g. Mithrandir),
       P31 instance of, P21 sex or gender, P1441 present in work
+  Query 3 - P1080 narrative universe, stored by QID for all linked entities.
   Query 2 - relations BETWEEN two of our linked nodes (become relationships in step 3)
       any direct claim ?s wdt:Pxx ?o where both ?s and ?o are in our graph,
       e.g. Faramir -P22 father-> Denethor, Aragorn -P26 spouse-> Arwen.
@@ -76,6 +77,9 @@ WHERE {
 GROUP BY ?item ?description
 """
 
+QUERY_UNIVERSE = "SELECT ?item ?universe WHERE { VALUES ?item { %s } ?item wdt:P1080 ?universe . }"
+
+
 QUERY_RELATIONS = """
 SELECT ?s ?prop ?propLabel ?o WHERE {
   VALUES ?s { %s }
@@ -121,13 +125,20 @@ def main():
                           "target": node_of[o], "target_qid": o})
     print(f"query 2: {len(relations)} relations between linked nodes")
 
+    # Separate query avoids multiplying multivalued OPTIONAL bindings.
+    for row in sparql(QUERY_UNIVERSE % values):
+        p = properties[qid(value(row, "item"))]
+        p["universe_qids"] = sorted(set(p.get("universe_qids", [])) | {qid(value(row, "universe"))})
+    for p in properties.values():
+        p.setdefault("universe_qids", [])
+
     (DIR / "wikidata_raw.json").write_text(
         json.dumps({"properties": properties, "relations": relations}, indent=2, ensure_ascii=False),
         encoding="utf-8")
 
     # Check of the requirement: at least 2 retrieved facts per linked node
     def facts(p):
-        n = sum(bool(p[k]) for k in ("description", "aliases", "instance_of", "gender", "present_in_work"))
+        n = sum(bool(p[k]) for k in ("description", "aliases", "instance_of", "gender", "present_in_work", "universe_qids"))
         return n + sum(1 for r in relations if node_of.get(r["source_qid"]) == p["node"])
     low = [p["node"] for p in properties.values() if facts(p) < 2]
     missing = [node_of[q] for q in node_of if q not in properties]

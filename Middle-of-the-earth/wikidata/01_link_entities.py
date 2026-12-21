@@ -198,7 +198,7 @@ def main():
 
     # 4. Write the outputs
     with (OUT_DIR / "entity_links.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     (OUT_DIR / "candidates.json").write_text(json.dumps(dump, indent=2, ensure_ascii=False),

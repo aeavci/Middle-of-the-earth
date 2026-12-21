@@ -43,8 +43,8 @@ The default LLM is Gemini through Colab's built-in `google.colab.ai` module: no 
 Other providers (`gemini`, `anthropic`, `openai`) read their key from the Secrets panel
 (`GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`). No key is written in this notebook.
 
-Run the cells in order (*Runtime → Run all*)."""),
-    code('!pip -q install "neo4j>=5.28,<6"'),
+For a demo, run through section 4, then jump to section 8. Sections 5–7 run the full experiments and save results. Use a dedicated empty database for first setup."""),
+    code('!pip -q install "neo4j==5.28.8" "tiktoken==0.14.0"'),
     md("## 1. Code\nThese cells write the chatbot module, the test questions and the Cypher export "
        "(the same files as in the GitHub repository) to the Colab disk."),
     writefile("graphrag.py", HERE / "graphrag.py"),
@@ -53,13 +53,14 @@ Run the cells in order (*Runtime → Run all*)."""),
     writefile("test_set.json", ROOT / "evaluation" / "test_set.json"),
     writefile("test_questions.py", HERE / "test_questions.py"),
     writefile("lotr_kg_export.cypher", ROOT / "export" / "lotr_kg_export.cypher"),
+    writefile("06_snapshot_update.cypher", ROOT / "cypher" / "06_snapshot_update.cypher"),
     md("## 2. Settings"),
     code('''import os
 
 # LLM used for Text2Cypher and for the answers:
 #   "colab"     Gemini through Colab's built-in google.colab.ai (no API key)  <- default
 #   "gemini" / "anthropic" / "openai"   API key read from the Secrets panel
-#   "manual"    prints each prompt; paste the reply of any chat interface (ChatGPT, Claude, ...)
+#   "manual"    prints each prompt; paste the reply of any chat interface
 #   "reference" no LLM: uses the hand-written reference queries (tests the Neo4j side only)
 PROVIDER = os.environ.get("LLM_PROVIDER", "colab")
 MODEL = "google/gemini-3.8-flash" if PROVIDER == "colab" else None   # colab: one of the models printed below
@@ -105,15 +106,24 @@ def graph_counts():
     return driver.execute_query(q, database_=NEO4J_DATABASE).records[0].data()
 
 REBUILD_IF_EMPTY = True
+UPGRADE_PREVIOUS_EXPORT = False  # Only for the original project graph, after a backup.
 counts = graph_counts()
 if counts["nodes"] == 0 and REBUILD_IF_EMPTY:
     text = open("lotr_kg_export.cypher", encoding="utf-8").read()
     for stmt in re.sub(r"(?m)^\\s*//.*$", "", text).split(";"):
         if stmt.strip():
             driver.execute_query(stmt, database_=NEO4J_DATABASE)
+    driver.execute_query("CALL db.awaitIndexes(300)", database_=NEO4J_DATABASE)
     counts = graph_counts()
 print(counts, "(expected: 145 nodes, 637 relationships, 109 inferred, 172 from Wikidata)")
-assert (counts["nodes"], counts["rels"]) == (145, 637), "Not the final graph: empty the database and run this cell again"'''),
+assert counts == dict(nodes=145, rels=637, inferred=109, wikidata=172), "Use an empty, dedicated Neo4j database."
+check = driver.execute_query("MATCH (n) WHERE n.wikidata_id IS NOT NULL AND 'Q81738' IN n.wd_universe_qids RETURN count(n) AS n", database_=NEO4J_DATABASE)
+if check.records[0]["n"] == 0 and UPGRADE_PREVIOUS_EXPORT:
+    upgrade = open("06_snapshot_update.cypher", encoding="utf-8").read()
+    upgraded = driver.execute_query(upgrade, database_=NEO4J_DATABASE)
+    assert upgraded.records and upgraded.records[0]["updated_nodes"] == 81, "Earlier export did not match."
+elif check.records[0]["n"] != 81:
+    raise RuntimeError("Older graph detected. Load the current export into a separate empty database, or apply the migration in the README.")'''),
     md("## 4. The chatbot\nPrompt `v4`. Below: the full schema, then the pruned schema of one question."),
     code('''from graphrag import GraphRAGBot, make_llm, show
 
@@ -148,7 +158,8 @@ save_results(results, make_meta(PROVIDER, MODEL), json_path="test_results_v4.jso
 display(Markdown(open("test_results_v4.md", encoding="utf-8").read()))'''),
     md("""## 6. Schema pruning: full schema against pruned schema
 Every question is asked with both schemas, `REPEATS` times. With `google.colab.ai` the token counts are
-estimates, because it does not report them."""),
+estimates, because it does not report them. `graphrag.py` records API timeout/retry wait time separately
+(`lost_seconds`) and subtracts it from `total_seconds`."""),
     code('''from compare_schema import run_comparison, save_comparison
 
 REPEATS = 3
@@ -161,7 +172,7 @@ for i in range(10):
     time.sleep(60)
 save_comparison(runs, PROVIDER, MODEL)
 display(Markdown(open("schema_pruning.md", encoding="utf-8").read()))'''),
-    md("## 7. Download the results\nPut the four files of `results_v4.zip` in `results/` of the repository."),
+    md("## 7. Download the results\nKeep fresh runs separate from the archived Colab measurements in `results/`."),
     code('''import zipfile
 
 OUTPUTS = ["test_results_v4.json", "test_results_v4.md", "schema_pruning.json", "schema_pruning.md"]

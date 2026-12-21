@@ -109,6 +109,12 @@ def main():
 
     print("1. Entity linking")
     check(len(info.labels) == 88 and len(info.patterns) == 46, "88 names (83 + 5 books), 46 relationship types")
+    linked = [n for n in graph.nodes.values() if n.get("wikidata_id")]
+    check(len(linked) == 81 and all(n.get("wd_instance_of") and
+          "Q81738" in n.get("wd_universe_qids", []) for n in linked),
+          "81 linked nodes have P31 and P1080")
+    check(all(b.get("category") == "Weapon" for a, t, p, b in graph.rels if t == "WIELDS"),
+          "Only weapons are WIELDS targets")
     for text, expected in [
         ("Who is Strider?", ["Aragorn"]), ("Is Sam Frodo's gardener?", ["Samwise Gamgee", "Frodo Baggins"]),
         ("From the Shire to Lothlorien", ["The Shire", "Lothlórien"]),
@@ -221,6 +227,12 @@ def main():
 
     check(g.undirect_symmetric("(a)<-[r:COMPANION_OF {inferred: true}]-(b)")[0] == "(a)-[r:COMPANION_OF {inferred: true}]-(b)",
           "v2 / v3 repair unchanged")
+
+    limited = "MATCH (c:Character)-[:FOUGHT_IN]->(:Event {name: 'Battle of the Morannon'}) RETURN c.name AS fighter"
+    widened, fixed = g.include_fighting_groups("Who fought in the Battle of the Morannon?", limited)
+    check(fixed and "Character|Group" in widened, "Unqualified fighter list includes groups")
+    check(not g.include_fighting_groups("Which characters fought in the battle?", limited)[1],
+          "Keep a character-only question restricted to characters")
 
     print("\n6. Whole flow")
     q16 = questions[15]

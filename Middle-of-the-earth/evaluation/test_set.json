@@ -1,6 +1,6 @@
 {
  "description": "Test set of the final project: questions, gold-standard answers, and the reference Cypher query that checks each answer on the graph.",
- "graph": "83 LPG nodes, 181 explicit relationships, 109 inferred relationships (rules R1-R3)",
+ "graph": "145 nodes (83 LPG, 57 ontology, 5 Work), 637 relationships (356 explicit, 109 inferred R1-R3, 172 Wikidata)",
  "questions": [
   {
    "id": 1,
@@ -289,22 +289,27 @@
    "reference_cypher": "MATCH (c:Character)-[r:APPEARS_IN {source: 'wikidata'}]->(:Work {name: 'The Hobbit'}) RETURN c.name AS character, c.wikidata_id AS qid ORDER BY character",
    "reference_rows": [
     {
-     "character": "Bilbo Baggins"
+     "character": "Bilbo Baggins",
+     "qid": "Q185737"
     },
     {
-     "character": "Elrond"
+     "character": "Elrond",
+     "qid": "Q208426"
     },
     {
-     "character": "Gandalf"
+     "character": "Gandalf",
+     "qid": "Q177499"
     },
     {
-     "character": "Gollum"
+     "character": "Gollum",
+     "qid": "Q15007"
     },
     {
-     "character": "Sauron"
+     "character": "Sauron",
+     "qid": "Q2281"
     }
    ],
-   "note": "Answerable only from Wikidata: APPEARS_IN and Work nodes exist only with source: \"wikidata\" (wikidata/03_integrate.py). The answer must say that the information comes from Wikidata. reference_rows taken from wikidata/wikidata_raw.json; check them on the graph."
+   "note": "Answerable only from Wikidata: APPEARS_IN and Work nodes exist only with source: \"wikidata\" (wikidata/03_integrate.py). The answer must say that the information comes from Wikidata."
   }
  ]
 }

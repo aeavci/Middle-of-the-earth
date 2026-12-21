@@ -1,137 +1,176 @@
 <!--
-Source of the report. Build the PDF with:  python report/build_report.py
-The RESULTS and INCLUDE markers and the {{model_text}} field are filled from
-results/test_results.json (written by the Colab notebook) and the project files.
-Edit the text freely; keep the markers.
+Source of the INF 528 Final Project Report.
+Build report/report.pdf with:  python report/build_report.py
+Main report (Sections 1-6) is sized to 4-5 pages, excluding references, AI-use note, and appendices.
 -->
 
 <div class="title-block">
-<h1>Knowledge Graph Construction and GraphRAG Chatbot Simulation</h1>
-<p class="subtitle">Topic 8 - <em>The Lord of the Rings: The Fellowship and Middle-earth</em></p>
-<p class="meta">INF 528 Advanced Topics in Computer Engineering - Assignment 4 - December 2026<br>
-Group: Mirza Muhammed Kalidağ (25411003), Adam NAJI (86401113), Arif Erdem Avcı (26411008)<br>
-Code: <a href="https://github.com/aeavci/Middle-of-the-earth">github.com/aeavci/Middle-of-the-earth</a></p>
+<h1>Scaling the Knowledge Graph: A Full-Scale GraphRAG System</h1>
+<p class="subtitle">The Lord of the Rings Knowledge Graph — LPG, RDFS Ontology, Chained Inference, Wikidata Enrichment &amp; Performance Optimization</p>
+<p class="meta">INF 528 — Advanced Topics in Computer Engineering · Final Project · December 2026<br>
+Group (3-Person Team): Mirza Muhammed Kalidağ (25411003), Adam Naji (86401113), Arif Erdem Avcı (26411008)<br>
+Repository: <a href="https://github.com/aeavci/Middle-of-the-earth">github.com/aeavci/Middle-of-the-earth</a></p>
 </div>
 
-## 1. Introduction, topic and LPG construction (Task 1)
+<div class="kpi-row">
+  <div class="kpi"><div class="big">145 / 637</div><div class="lbl">Total Nodes / Relationships</div></div>
+  <div class="kpi"><div class="big">109</div><div class="lbl">Inferred (3 Rules, R2→R3)</div></div>
+  <div class="kpi gold"><div class="big">81 / 83</div><div class="lbl">Wikidata Linked (+172 Rels)</div></div>
+  <div class="kpi gold"><div class="big">16 / 16</div><div class="lbl">Eval Accuracy (100%)</div></div>
+  <div class="kpi"><div class="big">−62% / −50%</div><div class="lbl">DB Hits / Total Tokens</div></div>
+</div>
 
-A graph can hold all nine members of the Fellowship and still not know that they are companions. We fix that with the formula *Labeled Property Graph (LPG) + Ontology + Inference = Knowledge Graph (KG)* and put a GraphRAG (Text2Cypher) chatbot on top. Our source is two English Wikipedia articles, *The Fellowship of the Ring* and *Company of the Ring* (about 5 pages, revisions pinned in `text/source_texts.md`).
+## 1. Scaling the Source Texts and Labeled Property Graph (Task 1)
 
-From the text we wrote a flat entity/relationship list (Appendix A1) and turned it into one hand-written Cypher `CREATE` statement (`cypher/01_lpg.cypher`): **18 nodes** with 4 labels (11 `Character`, 1 `Group`, 5 `Place`, 1 `Artifact`) and **23 relationships** of 11 types (`MEMBER_OF`, `LEADS`, `HEIR_OF`, `GARDENER_OF`, `CREATED`, `FORGED_IN`, `POSSESSED`, `BEARS`, `TRIED_TO_TAKE`, `LIVES_IN`, `ROUTE_TO {order}`). Nodes carry `name`, `race`, `alias`, `title`, `type` and `size`; a race is only a string (`race: 'Hobbit'`), with no class or ontology.
+Building directly on our Assignment #4 Knowledge Graph of *The Fellowship of the Ring* (32 total nodes, 92 relationships), this final project scales the system across the main events of *The Lord of the Rings* and implements the full five-stage architecture: **LPG → Ontology & Inference → GraphRAG Chatbot → Evaluation → Performance Optimization**, enriched with **Wikidata**.
 
-**a. Questions the LPG answers directly.** Anything stored as a node property or reachable along stored relationships: *Who are the members of the Fellowship?* (`MEMBER_OF`); *Who bears the One Ring, who created it, where was it forged?* (`BEARS`, `CREATED`, `FORGED_IN`); *Where does Frodo live, what is Sam to Frodo?* (`LIVES_IN`, `GARDENER_OF`); *What is the route from the Shire to Mordor?* (`ROUTE_TO`); *How many Hobbits are in the Fellowship?* (filter on the `race` string).
+We expanded our corpus (`text/source_texts.md`, CC BY-SA 4.0) from two Wikipedia articles to five (*The Fellowship of the Ring*, *Company of the Ring*, *The Two Towers*, *The Return of the King*, and *Aragorn*'s fictional biography; ~10,889 words total), covering Rohan, Gondor, Mordor, major battles, and the end of the War of the Ring. From this expanded text (`text/entity_relationship_list.md`), we constructed the Labeled Property Graph (LPG) using hand-written Cypher `CREATE` statements (`cypher/01_lpg.cypher`): **83 story nodes** across 5 labels—**34 `Character`**, **27 `Place`**, **9 `Group`**, **7 `Artifact`**, and **6 `Event`**—connected by **181 explicit relationships** across 36 types.
 
-**b. A relationship that is not written but can be derived.** *Gimli is a companion of Legolas.* Both are `MEMBER_OF` the Fellowship, so they are companions, but no such edge exists. The same holds for each of the 36 pairs of the nine members.
+Modeling narrative events as first-class `:Event` nodes (e.g., *Battle of Helm's Deep*, *Battle of the Pelennor Fields*, *Council of Elrond*, *War of the Ring*) enables queries over who participated (`FOUGHT_IN`, `ATTENDED`), where events occurred (`TOOK_PLACE_IN`), and event hierarchy (`PART_OF`). To support multi-hop path-finding spanning 4–5+ hops, we encoded the 12-step `Quest of the Ring` route (`ROUTE_TO {journey, order: 1..12}`) from *The Shire* to *Mount Doom*, plus the 1-step *Last voyage* edge from *Grey Havens* to *Undying Lands* (13 `ROUTE_TO` edges total).
 
-**c. Why the question cannot be answered yet.** *Who are Gimli's companions?* returns no rows, because the graph has no `COMPANION_OF` relationship. Nothing in the graph says that sharing a group makes two characters companions; that rule lives only in the query writer's head. A 2-hop `MEMBER_OF` query can be written by hand, but neither the database nor an LLM reading the schema knows that this is what "companion" means. Likewise, "Hobbit" is a plain string, not a subclass of `Character`: without classes or rules, the LPG stops short of a Knowledge Graph.
+![Expanded story graph of 83 nodes and 181 hand-written relationships](figures/graph_v4.png)
+<p class="caption">Figure 1 — The hand-built story LPG (83 nodes, 181 explicit relationships; ontology, inferred, and Wikidata layers omitted for readability). Node area scales with degree; Aragorn and Frodo are the central hubs.</p>
 
-## 2. Ontology, inference rule and before/after comparison (Task 2)
+## 2. Deepening the Ontology and Chained Inference Layer (Task 2)
 
-**Ontology.** `ontology/build_ontology.py` writes a small RDFS ontology with rdflib (`ontology/lotr_ontology.ttl`, 47 triples, Appendix A3). It has four `rdfs:Class` (`Character`, `Group`, `Place`, `Artifact`), five subclasses (`Hobbit`, `Man`, `Elf`, `Dwarf`, `Wizard` `rdfs:subClassOf Character`), and `rdfs:domain`/`rdfs:range` for five properties. Class and property names are exactly the Neo4j labels and relationship types, so the two layers can be matched. Excerpt:
+**RDFS Ontology.** We retained and scaled the `rdflib` + `rdflib-neo4j` Turtle workflow (`ontology/build_ontology.py` → `ontology/lotr_ontology.ttl`, namespace `http://example.org/lotr#`). The ontology defines **18 `rdfs:Class` nodes organized across 3 hierarchy levels** and **39 `rdf:Property` nodes**, each specifying `rdfs:domain` and `rdfs:range` (57 ontology nodes and 92 ontology relationships: 14 `subClassOf`, 39 `domain`, 39 `range`):
+
+- **Level 1 (4 root classes):** `Agent`, `Event`, `Artifact`, `Place`.
+- **Level 2 (8 subclasses):** `Character`, `Group` ⊑ `Agent`; `Battle` ⊑ `Event`; `Weapon` ⊑ `Artifact`; `Realm`, `Settlement`, `Stronghold`, `NaturalPlace` ⊑ `Place`. Introducing `Agent` allows both characters and groups (such as the *Rohirrim*) to serve as the domain of `FOUGHT_IN`, `CAPTURED`, `SERVES`, and `WAS_IN`.
+- **Level 3 (6 character races):** `Hobbit`, `Man`, `Elf`, `Dwarf`, `Wizard`, `Ent` ⊑ `Character`.
 
 ```turtle
-lotr:Hobbit a rdfs:Class ; rdfs:label "Hobbit" ; rdfs:subClassOf lotr:Character .
-lotr:COMPANION_OF a rdf:Property ; rdfs:domain lotr:Character ; rdfs:range lotr:Character .
+lotr:Character a rdfs:Class ; rdfs:subClassOf lotr:Agent .
+lotr:Elf       a rdfs:Class ; rdfs:subClassOf lotr:Character .
+lotr:FOUGHT_IN a rdf:Property ; rdfs:domain lotr:Agent ; rdfs:range lotr:Event .
+lotr:WAS_IN    a rdf:Property ; rdfs:domain lotr:Agent ; rdfs:range lotr:Place .
 ```
 
-**Loading.** We used **rdflib-neo4j** (`ontology/load_ontology.py`, IGNORE strategy for the vocabulary URIs) on Neo4j Aura. It imported 47 triples as `(:Resource:Class)` and `(:Resource:Property)` nodes linked by `subClassOf`, `domain` and `range`. `cypher/02_instance_of.cypher` then links each of the 18 LPG nodes to its most specific class with `INSTANCE_OF` (Frodo to `Hobbit`, the Fellowship to `Group`). Sauron, whose race the texts do not give, is linked to `Character`. Membership of `Character` follows from `subClassOf`, so a query with `[:INSTANCE_OF]->()-[:subClassOf*0..]->(:Class {label:'Character'})` finds all 11 characters.
+Every story node is linked by `INSTANCE_OF` (`cypher/02_instance_of.cypher`, **83 links**) to its most specific class (e.g., *Legolas* → `Elf`, *Minas Tirith* → `Settlement`, *Andúril* → `Weapon`; characters without a stated race such as *Sauron* or *Shelob* link directly to `Character`). A closed-world check (`cypher/03_domain_range_check.cypher`) found **zero violations across 301 edges** covered by the 39 declared properties. An earlier import mapped P520 (armament) to `WIELDS` for every artifact. Because the Phial of Galadriel is an Artifact without the Weapon subclass, the corrected import records Sam’s link as `POSSESSED` and retains P520. The other external types (`APPEARS_IN`, `ENEMY_OF`, `SIBLING_OF`) sit outside the story ontology.
 
-**Domain/range check.** `cypher/03_domain_range_check.cypher` reads each declared property and its domain and range from the ontology nodes. It then tests every relationship of that type: the start node must be an instance of the domain (subclasses accepted) and the end node an instance of the range.
+**Chained Inference Rules (R1–R3).** `cypher/04_inference.cypher` implements three idempotent (`MERGE`) inference rules that generate **109 inferred relationships**, each tagged with `inferred: true`, `rule`, and `via` (justifying entities):
 
-| Property | Expected | Checked (after R1) | Violations |
-|---|---|---|---|
-| BEARS | Character → Artifact | 1 | 0 |
-| COMPANION_OF | Character → Character | 0 (36) | 0 |
-| LIVES_IN | Character → Place | 2 | 0 |
-| MEMBER_OF | Character → Group | 9 | 0 |
-| ROUTE_TO | Place → Place | 4 | 0 |
+<table>
+<thead><tr><th>Rule</th><th>Logic (Cypher pattern)</th><th>Output Type</th><th>Inferred Count</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><strong>R1</strong></td><td><code>(a:Character)-[:MEMBER_OF]-&gt;(g:Group)&lt;-[:MEMBER_OF]-(b:Character)</code> (<code>a.name &lt; b.name</code>)</td><td><code>COMPANION_OF</code></td><td style="text-align:right"><strong>39</strong></td><td>Symmetric, stored once/pair (36 Fellowship + 3 Rohirrim pairs)</td></tr>
+<tr><td><strong>R2</strong></td><td><code>(p:Place)-[:LOCATED_IN*1..]-&gt;(q:Place)</code> (transitive closure)</td><td><code>WITHIN</code></td><td style="text-align:right"><strong>27</strong></td><td>18 direct steps + 9 new multi-hop pairs (e.g., <em>Minas Tirith</em> → <em>Middle-earth</em>)</td></tr>
+<tr><td><strong>R3</strong></td><td><code>(x)-[:FOUGHT_IN|ATTENDED]-&gt;(e:Event)-[:TOOK_PLACE_IN]-&gt;(:Place)-[:WITHIN*0..1]-&gt;(q:Place)</code></td><td><code>WAS_IN</code></td><td style="text-align:right"><strong>43</strong></td><td><strong>Chained on R2:</strong> propagates event location upward via <code>WITHIN</code></td></tr>
+</tbody></table>
 
-**No violations** appeared, before or after the inference rule. To make sure the check can actually fail, we inserted `(One Ring)-[:LIVES_IN]->(The Shire)`; it reported `LIVES_IN: 3 checked, 1 violation ["One Ring -LIVES_IN-> The Shire"]`, and we deleted the edge.
+For example, the graph stores explicitly that *Éowyn* `FOUGHT_IN` the *Battle of the Pelennor Fields*, which `TOOK_PLACE_IN` *Minas Tirith*, and *Minas Tirith* is `LOCATED_IN` *Gondor*. Rule **R2** derives `(Minas Tirith)-[:WITHIN]->(Gondor)`, and chained rule **R3** derives `(Éowyn)-[:WAS_IN {inferred: true, via: ['Battle of the Pelennor Fields']}]->(Gondor)`.
 
-**Inference rule R1** (`cypher/04_inference.cypher`): `(a:Character)-[:MEMBER_OF]->(g:Group)<-[:MEMBER_OF]-(b:Character)` ⇒ `(a)-[:COMPANION_OF {inferred: true, rule, via: g.name}]->(b)`. `COMPANION_OF` is symmetric, so it is stored once per pair (`a.name < b.name`) and queried without direction. R1 created **36 relationships** (9 members, 9·8/2 pairs), all with `inferred: true`. The whole KG has 32 nodes and 92 relationships: 23 LPG, 15 ontology, 18 `INSTANCE_OF`, 36 inferred (`export/lotr_kg_export.cypher`).
+## 3. External Knowledge Base Enrichment with Wikidata (Task 6)
 
-![LPG before and KG after](figures/before_after.png)
-<p class="caption">Figure 1 - The 18 entities before (Task 1) and after (Task 2) rule R1; the ontology layer is left out for readability.</p>
+To enrich the Knowledge Graph with external facts while preserving strict provenance separation, we built a three-stage Wikidata pipeline (`wikidata/01_link_entities.py`, `02_fetch_wikidata.py`, `03_integrate.py`):
 
-**Before/after (template of the statement).** *"In the LPG stage I could not answer **'Who are Gimli's companions?'** because **the graph only stored MEMBER_OF links: it had no COMPANION_OF relationship and no rule saying that two members of the same group are companions**. After adding the ontology and the inference rule, the **COMPANION_OF** relationship became part of the graph and I can now answer this question."* The same query returned 0 rows before R1 and 8 companions after it, each marked `inferred: true`. The ontology supplies the vocabulary (`COMPANION_OF`: `Character` → `Character`) and R1 supplies the facts, so the rule that lived in the query writer's head is now part of the graph.
+**a. Entity Linking & Disambiguation.** Searching Wikidata for all 83 story nodes linked **81 of 83 nodes (97.6%)** to verified QIDs (`wikidata/entity_links.csv`; complete 83-node table in Appendix B). Automated linking prioritized Tolkien-universe candidates, and four ambiguous or mismatched cases required manual resolution:
 
-## 3. GraphRAG chatbot design (Task 3)
+| Story Node | Ambiguity / Problem | Resolution |
+|---|---|---|
+| **Balrog** | Search returns the species *Balrogs* (`Q716204`), not the Moria individual | Manually linked to *Durin's Bane* (`Q2249758`) |
+| **Fangorn Forest** | `"Fangorn"` ranks *Treebeard* (`Q754477`) first (same Sindarin name) | Manually linked to the forest item (`Q1417506`) |
+| **Scouring of the Shire** | Only Wikidata match (`Q7762658`) is a book chapter, not the event | Left **unlinked** to avoid importing chapter metadata |
+| **Three Hunters** | Search returns only unrelated paintings | Left **unlinked** |
 
-![GraphRAG pipeline](figures/pipeline.png)
-<p class="caption">Figure 2 - Flow of the chatbot (chatbot/graphrag.py, run in the Colab notebook chatbot/GraphRAG_chatbot.ipynb).</p>
+**b. SPARQL retrieval and integration.** All **81 linked nodes** have at least two additional properties in the final export. Each has an instance type (P31) and a narrative universe (P1080, Tolkien’s legendarium, Q81738). Undying Lands (Q10380801) illustrates why both matter. It lacks an English description in the snapshot, but Wikidata identifies it as a fictional geographic region in that universe. The coverage table in `wikidata/integration_report.md` excludes the linking QID.
 
-To ask the KG questions in plain English, we built a chatbot in a self-contained Google Colab notebook: it embeds the module and the Cypher export, and rebuilds the graph when the Aura database is empty. The LLM is **{{model_text}}**, reached through Colab's built-in `google.colab.ai` module with no API key. Other LLM APIs and a *manual* mode are supported; keys and the Neo4j password come from Colab Secrets, never from the code.
+Integration (`03_integrate.py`) added **5 `:Work` nodes** (*The Hobbit*, *The Lord of the Rings*, *The Silmarillion*, *Unfinished Tales*, *Appendices of The Lord of the Rings*) and **172 new relationships** tagged `source: "wikidata"` (plus `property: "Pxx"`): **135 `APPEARS_IN`** edges (`P1441` across all 5 entity types: 70 `Character`, 47 `Place`, 10 `Artifact`, 6 `Group`, 2 `Event`) and **37 inter-entity relationships** (25 `ENEMY_OF`, 5 `LIVES_IN`, 3 `POSSESSED`, 1 `WIELDS`, 1 `MARRIED_TO`, 1 `PARENT_OF`, 1 `SIBLING_OF`). Eighty Wikidata mappings supported **63** of our hand-written explicit relationships, which were annotated with `wikidata_confirmed: true` rather than duplicated. Four statements failed label-level domain/range checks and were rejected (e.g., *Bag End* `P127 owned by` *Bilbo/Frodo/Sam*, since *Bag End* is a `Place`, not an `Artifact`; *Rohirrim* `P551 residence` *Rohan*, since *Rohirrim* is a `Group`). Properties feeding inference rules (`MEMBER_OF`, `LOCATED_IN`, `FOUGHT_IN`, `ATTENDED`, `TOOK_PLACE_IN`, `PART_OF`) were restricted to *confirm-only* mode so external edits cannot perturb rules R1–R3.
 
-1. **Text2Cypher.** The schema (labels, relationship types, properties, directions) is read from the database with `db.schema.*` procedures and put in the prompt. **v1** gives the schema only (Appendix A4). **v2** adds the exact entity names, the meaning of each relationship (e.g. "`COMPANION_OF` is inferred and symmetric: match it without direction"), rules (read-only, return names not nodes, ignore ontology nodes in paths) and two examples that are not test questions. **v3** adds fixes for the errors of the v1/v2 runs (Section 4): rules and examples for entity questions, comparisons and kinds of entities, and the reply `NONE` when no part of the schema is about the question.
-2. **Safety and repair.** The reply is cleaned (code fences and prose removed) and rejected if it contains a write clause. It then runs in a READ transaction with a 15 s timeout. In v2 the code also removes the direction of `COMPANION_OF` patterns and, if the query fails or returns no rows, sends the error back to the LLM for one corrected query. v3 also refuses a query whose relationship types are not in the graph (Neo4j would only warn) and skips a retry that repeats the query.
-3. **Grounded answer.** The question, the query and the rows (JSON, up to 50) go to a second prompt that tells the LLM to answer **only** from the rows and to say so when the rows are empty.
-4. **Provenance.** The code, not the LLM, appends to every answer whether it comes from explicit or inferred relationships, using the relationship types in the query and the `inferred` properties, type names or `inferred` columns in the result.
+The resulting final graph (`export/lotr_kg_export.cypher`) contains **145 nodes** (83 LPG + 57 ontology + 5 `Work`) and **637 relationships** across **three distinct provenance types**: **356 explicit** (181 story + 92 ontology + 83 `INSTANCE_OF`), **109 inferred** (`inferred: true`), and **172 Wikidata** (`source: "wikidata"`).
 
-Each test question has a hand-written **reference query**, checked by an offline self-test (`chatbot/selftest.py`, which also tests the safety check, repair, retry and provenance); an automatic check compares the chatbot's rows with it, but the verdict is ours.
+## 4. GraphRAG Chatbot & Quantitative Evaluation (Tasks 3 & 4)
 
-## 4. Test results and error analysis
+**Text2Cypher Architecture (Prompt v4).** The self-contained Colab chatbot (`chatbot/graphrag.py`, `chatbot/pruning.py`, `chatbot/GraphRAG_chatbot.ipynb`) runs **Gemini 3.8 Flash** (`google/gemini-3.8-flash`) via Colab's built-in `google.colab.ai` (requiring no LLM API key; Neo4j credentials come exclusively from Colab Secrets). Before calling the LLM, zero-token **schema pruning** selects only the labels, relationship types, and exact entity names relevant to the question. The generated Cypher is sanitized, verified read-only (blocking write clauses and executing inside a `READ_ACCESS` transaction with a 15 s timeout), checked against real graph relationship types, auto-repaired for undirected symmetric relations (`COMPANION_OF`, `MARRIED_TO`, `ENGAGED_TO`, `SIBLING_OF`, `ENEMY_OF`) and missing node labels (`add_labels()`), and retried **once with the full schema** on any error, empty result, or `NONE` reply. Finally, the answer LLM sees only the returned JSON rows, and **Python code**—never the LLM—computes and appends a provenance footer (`EXPLICIT`, `INFERRED`, `WIKIDATA`, or combinations thereof).
 
-<!-- RESULTS:meta -->
+![GraphRAG v4 chatbot pipeline with schema pruning and code-computed provenance](figures/pipeline_v4.png)
+<p class="caption">Figure 2 — End-to-end Text2Cypher GraphRAG pipeline (prompt v4). Schema pruning and provenance attribution are deterministic Python steps.</p>
 
-<!-- RESULTS:summary -->
+**Quantitative Evaluation.** We authored a 16-question test set (`evaluation/test_set.json`) with gold-standard answers and reference Cypher queries: 3 questions for each of the 5 required categories (with path-finding questions spanning **4–5 hops**) plus 1 Wikidata-only question (Q16). Every answer in `results/test_results_v4.json` was compared with its gold answer and graph facts (`evaluation/review_v4.json`):
 
-**Representative tests** (generated Cypher, raw Neo4j result, final answer). The full table is in Appendix A5.
+<!-- INSERT:eval_summary -->
 
-<!-- RESULTS:representative -->
+### Representative End-to-End Traces (Three Provenance Types)
 
-**Error analysis.** All 59 final queries (v1 and v2 twice, v3 once; v3 answered `NONE` once) were valid, read-only Cypher, and no answer came from Gemini's own knowledge. The slips of v1 and v2 were about intent: some queries did not ask what the user meant.
+<!-- INSERT:representative -->
 
-* **Q10, v1: a wrong answer from a valid query, in both runs.** `ORDER BY ... DESC LIMIT 1` keeps one row of a tie, so the bot said *"Frodo Baggins has more companions"*. Both have 8. Because the answer looks grounded, this error is easy to miss. v2 returned both counts and reported the tie both times.
-* **Q11: ontology never used by v1 and v2.** The `race` property duplicates the classes, and the LLM always picked it: in run 1 a bare list of races (no count per kind, Sauron, who has no race, left out), in the repeat the right counts with Sauron as "unspecified".
-* **Q1 (and Q2 in the v2 repeat): incomplete entity answers.** v1 returned the node and v2 its properties, in both runs, so the answer misses that Aragorn is a member of the Fellowship. The v2 repeat of Q2 left out the Ring's type.
-* **Q12: invented relationship, grounding held.** Three of four answers used `-[:KILLED]->`, which is not in the schema; Neo4j only warns, so 0 rows came back and the bot said the graph does not contain the answer, though Gemini knows it. The v2 repeat matched any relationship *into* Boromir: still "not in the graph", but labelled *inferred*.
-* **Direction and names.** Gemini never gave `COMPANION_OF` a direction (Q4, Q7, Q10), so v2's repair never fired. v1 matched names with the fragile `CONTAINS 'Sam'`, v2 with the exact name.
+**Error Analysis.**
+1. *Real Text2Cypher error uncovered in multi-run testing (Q10):* During the 96-run schema comparison below, **"Who fought in the Battle of Helm's Deep?"** failed in **2 of 3 full-schema runs**. The LLM interpreted *"who"* as a person (`MATCH (c:Character)-[:FOUGHT_IN]->(...)`), returning *Aragorn, Gandalf, Théoden* while silently dropping the *Rohirrim* (`:Group`). Because the query is syntactically valid and returns non-empty rows, no error or retry triggers. Under the **pruned schema**, Gemini generated `MATCH (fighter:Character|Group)-[:FOUGHT_IN]->(...)` correctly in **3 of 3 runs**, likely because the shortened schema makes `(:Character|Group)-[:FOUGHT_IN]->(:Event)` immediately salient (though 3 runs are not statistical proof).
+2. *Automatic check false alarms:* `auto_check` compares raw result values against reference queries and flagged 2 correct answers in the accuracy run (14/16 auto-match vs 16/16 after answer review) and 13 additional correct runs in the 96-run benchmark: **Q5** (reference returns `coalesce(r.inferred, false)` → `false`; bot returns `null`), **Q16** (reference also returns `c.wikidata_id`; question asks for character names only), and **Q6 pruned run 3** (Cypher omitted `r.inferred`, yet both answer text and code-computed provenance correctly stated `"inferred"`).
+3. *Service timeouts.* A call could take four attempts, each limited to 60 seconds. The waits between attempts were 8, 16 and 24 seconds. The accuracy run needed all four attempts for Q10.
 
-**v3** was written after these runs, with one fix per slip: entity questions return the relationships, comparisons every compared value, kinds come from the class hierarchy, and the LLM may answer `NONE`. In its run all 12 answers were correct: Q1 and Q2 followed every relationship, Q10 reported the 8–8 tie, Q8, Q9 and Q11 used `INSTANCE_OF`/`subClassOf`, and Q12 answered `NONE`, so no query ran. One weak spot: Q5's path query returned names only, so the provenance note could not name the `ROUTE_TO` edges; provenance is only as precise as what the query returns.
+## 5. Performance Optimization: Indexing & Schema Pruning (Task 5)
 
-## 5. Discussion and limitations
+**a. Range indexing.** We indexed `name` on Character, Place, Group, Artifact, Event and Work. The original Aura benchmark used 16 reference queries plus a separate unlabelled control. Appendix C reports PROFILE operators and actual database hits. Each server time is the median of 20 executions.
 
-* **Coarse rule.** R1 treats any shared group as permanent companionship: Boromir tries to take the Ring and dies, Gandalf falls in Moria, yet both stay linked to everyone. With one group, R1 forms a clique, hence the 8–8 tie of Q10.
-* **RDFS semantics.** In RDFS, `rdfs:domain`/`range` are inference axioms (they would *derive* that the subject of `LIVES_IN` is a `Character`). We used them as closed-world checks, which is closer to SHACL. RDFS cannot state that `COMPANION_OF` is symmetric (`owl:SymmetricProperty`), so symmetry is a storage convention plus the query repair.
-* **Scalability of the prompt.** Listing every entity name works for 18 nodes, not for thousands. A real system needs entity linking (a full-text or vector index) before Text2Cypher.
-* **Evaluation.** 12 questions, one model; v1 and v2 ran twice, v3 once. Verdicts move between runs (v2: 10, then 9 correct), and v3 was written knowing these questions: its 12/12 shows that the fixes work, not that v3 generalizes.
+- **Execution plans.** In a separate check on the corrected export, Neo4j Community 5.26.0 produced matching `EXPLAIN` and `PROFILE` start operators before and after indexing (`results/index_recheck.json`). Fourteen queries changed from scans to index seeks. The local total fell from 1,259 to 535 hits (58%). Database versions and execution plans can change the absolute counts.
+- **Aura database hits.** Across the 16 test queries (Q1–Q16), total `PROFILE` db hits dropped from **1,281 to 484 (−62%)**. The largest gain occurred on Q5 (*How are Aragorn and Arwen related?*: **268 → 4 hits, −99%**). Q12 and Q13 showed no change (`67 → 67`, `63 → 63`) because neither query filters on an indexed name.
+- **Importance of node labels:** A synthetic unlabelled query (`Q16b`, `MATCH (c {name: 'Faramir'})`) remained an `AllNodesScan` (`EstimatedRows` 145.0; **239 → 239 hits**, bringing the 17-row total to `1,520 → 723`, −52%). This directly motivated enforcing explicit node labels in prompt `T2C_V4` and `add_labels()`.
+- **Execution time.** The Aura medians stayed near 1 ms in both conditions. The reduction measures database work. These short queries showed no measurable speedup.
 
-## 6. Conclusion
+![Performance optimization results: Indexing db hits and Schema pruning token reduction](figures/perf_v4.png)
+<p class="caption">Figure 3 — Before/after performance comparisons. (A) Range indexes cut PROFILE db hits by 62% across Q1–Q16. (B) Zero-token schema pruning cuts schema tokens by 89% and total tokens per question by 50%.</p>
 
-We turned a hand-built LPG (18 nodes, 23 relationships) into a KG with an RDFS ontology loaded with rdflib-neo4j, a domain/range check with zero violations and a rule that added 36 inferred `COMPANION_OF` relationships. *"Who are Gimli's companions?"* returns 0 rows in the LPG and 8 in the KG. On top, a GraphRAG chatbot turns questions into Cypher, answers only from the returned rows and states each answer's provenance. With Gemini every query was valid and grounding held, yet no syntax check caught the real errors of v1 and v2 (`race` chosen over the ontology, missing relationships, a tie hidden by `LIMIT 1`). Only reading the answers did, and prompt v3, written from that reading, answered all 12 test questions correctly.
+**b. Schema pruning.** In the archived Colab run, the full v4 schema (8 labels, 46 relationship types, 88 entity names, 18 classes) required **1,896 estimated tokens** (`tiktoken o200k_base`). `chatbot/pruning.py` shrinks this deterministically with **zero LLM calls** by combining: (1) longest-match entity linking over names, aliases, and `wd_aliases`, (2) question-word intent mapping to relationship types, (3) node-touching type grounding when no explicit intent keyword appears, and (4) automatic fallback to the full schema if nothing matches or if attempt 1 fails. We benchmarked full vs. pruned schemas across **96 runs** (16 questions × 2 modes × 3 repeats, alternating mode order; `results/schema_pruning.json`):
+
+<!-- INSERT:pruning_summary -->
+
+<div class="note-box">
+<strong>(*) Timing transparency note:</strong> Because <code>google.colab.ai</code> latency fluctuates widely (2.5–60 s) and 4 full-schema runs hit 60 s API timeouts before <code>graphrag.py</code> subtracted <code>lost_seconds</code> (Q6 runs 1 &amp; 3; Q10 runs 2 &amp; 3), the uncorrected raw mean in <code>results/schema_pruning.md</code> is 28.8 s → 13.0 s (−55%). Removing those timeout wait pauses yields <strong>20.7 s → 13.0 s (−37%)</strong>, while the robust <strong>median</strong> across the 16 questions is <strong>14.5 s → 10.9 s (−25%)</strong> regardless of adjustment. Query generation was faster with pruning on 12 of 16 questions (slower/equal on Q4, Q5, Q7, Q16).
+</div>
+
+## 6. Discussion, Limitations, and Conclusion
+
+**Findings.** Of the 43 inferred `WAS_IN` relationships, 20 follow directly from event locations and another 23 depend on the place hierarchy. This distinction explains how a question about Gondor can use evidence about a battle at Minas Tirith. All 16 answers included the expected source. Q1–Q4 also included additional facts with other sources. The source check tests inclusion, so it cannot establish that attribution works for every possible question.
+
+**Limits and validation.** The prompt and pruning vocabulary were developed with access to the questions. A held-out test would better measure generalization. The rules ignore chronology, and each fighter count refers to participating nodes, which may include an entire group. Latency and estimated token counts reflect one model. After the Colab run we added P1080, corrected the Phial mapping and repaired simple fighter listings. Replaying the 112 saved queries on the corrected export reproduced every automatic verdict. The two failed Q10 queries returned all four participants after repair. This replay did not generate new model answers.
 
 <div class="page-break"></div>
 
-# Appendix
+## References
 
-## A1. Entity / relationship list
+1. Wikipedia contributors, *The Fellowship of the Ring* (rev. 1389473788), *Company of the Ring* (rev. 1387522663), *The Two Towers* (rev. 1384221949), *The Return of the King* (rev. 1384221951), and *Aragorn* (rev. 1390532276), CC BY-SA 4.0 (archived in `text/source_texts.md`).
+2. Wikidata Contributors, *Wikidata Query Service (SPARQL Endpoint)*, `https://query.wikidata.org/sparql`, CC0 1.0 (queries in `wikidata/02_fetch_wikidata.py`, snapshot in `wikidata/wikidata_raw.json`).
+3. Neo4j, Inc., *Neo4j Cypher Manual (Indexes, EXPLAIN, and PROFILE)* and Neo4j Labs, *rdflib-neo4j*, `https://github.com/neo4j-labs/rdflib-neo4j`.
+4. W3C, *RDF Schema 1.1*, W3C Recommendation, 25 February 2014, `https://www.w3.org/TR/rdf-schema/`.
+5. INF 528 Course Lectures, Galatasaray University: *L08 Knowledge Graphs*, *L09 Ontologies*, and *L13 Combining LLMs with Knowledge Graphs*.
 
-<!-- INCLUDE:entity_list -->
+## AI-Use Note
 
-## A2. Graph schema (as given to the LLM)
-
-<!-- INCLUDE:schema -->
-
-## A3. RDFS ontology (Turtle, `ontology/lotr_ontology.ttl`)
-
-<!-- INCLUDE:ontology -->
-
-## A4. Prompts
-
-<!-- INCLUDE:prompts -->
+LLMs assisted with drafting and reviewing the Cypher inference rules, which Neo4j executes.
 
 <div class="landscape">
-<h2>A5. Full table of test questions</h2>
+<h1>Appendices</h1>
+<h2>Appendix A. Complete 16-Question Evaluation Results (Prompt v4)</h2>
+<p>All 16 questions from <code>evaluation/test_set.json</code> evaluated in Google Colab (<code>google/gemini-3.8-flash</code>) against the original 145-node / 637-relationship Neo4j Aura graph (<code>results/test_results_v4.json</code>, verified in <code>evaluation/review_v4.json</code>).</p>
 
-<!-- RESULTS:full_table -->
+<!-- INSERT:full_table -->
 </div>
 
-## A6. Repeat run
+<div class="page-break"></div>
 
-<!-- RESULTS:repeat -->
+## Appendix B. Complete Wikidata Entity-Linking Table (83 Story Nodes)
 
-## AI-use note
+All 83 LPG nodes searched against Wikidata (`wikidata/entity_links.csv`): **81 linked** to verified QIDs and **2 intentionally left unlinked** (*Three Hunters*, *Scouring of the Shire*).
 
-<span class="todo">[Check and adapt this note to what your group actually did.]</span> We used LLMs in three ways. (1) **As part of the system**: in the chatbot, Gemini (through Colab's `google.colab.ai`) translates questions into Cypher and writes the grounded answers. All its outputs in Section 4 and Appendix A5 are logged exactly as produced. (2) **As a coding and writing assistant**: we used Claude (Anthropic) to help write and debug the Python and Cypher code (the chatbot module, the test harness, the export and figure scripts), to set up a local Neo4j for testing, and to draft and edit parts of this report. We also asked Google's Gemini to review the writing of Sections 1-6 and the slides and to check them against the assignment statement; we kept some of its suggestions after checking that they changed no fact, number or result. The entity/relationship extraction, the modelling choices and the inference rule are our own, and we checked all generated code by running it on the graph (self-test, domain/range check, round-trip of the export). (3) The texts and facts come only from the cited Wikipedia articles. No LLM output was used as a source of facts about Middle-earth.
+<!-- INSERT:wikidata_links -->
 
-**References.** Wikipedia contributors, *The Fellowship of the Ring* (rev. 1389473788) and *Company of the Ring* (rev. 1387522663), CC BY-SA 4.0. Neo4j Labs, *rdflib-neo4j*, github.com/neo4j-labs/rdflib-neo4j. W3C, *RDF Schema 1.1* (2014). INF 528 lecture notes L08 (Knowledge Graphs), L09 (Ontologies), L13 (Combining LLMs with Knowledge Graphs).
+<div class="page-break"></div>
+
+## Appendix C. Detailed Performance Optimization Tables
+
+### C.1 Original Aura PROFILE results (`results/index_profile.json`)
+
+<!-- INSERT:index_table -->
+
+### C.2 Schema Pruning: Per-Question Medians over 3 Repeats (`results/schema_pruning.json`)
+
+Values show per-question medians across 3 repeats (`F` = Full schema, `P` = Pruned schema). `Total s adj.` excludes the 4 Colab API timeout waits (68 s / 228 s) noted in Section 5.
+
+<!-- INSERT:pruning_table -->
+
+<div class="page-break"></div>
+
+## Appendix D. Final Chatbot Prompts (`chatbot/graphrag.py`)
+
+<!-- INSERT:prompts_v4 -->

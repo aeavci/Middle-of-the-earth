@@ -78,7 +78,7 @@ def run_comparison(bot, questions=None, repeats=3, pause=2.0, done=None):
                     "schema_tokens": sizes[q["id"]][mode]["schema_tokens"],
                     "prompt_tokens": first["input_tokens"], "query_seconds": first["seconds"],
                     "total_tokens": usage["input_tokens"] + usage["output_tokens"],
-                    "total_seconds": usage["total_seconds"], "attempts": len(res["attempts"]),
+                    "total_seconds": usage["total_seconds"], "lost_seconds": usage.get("lost_seconds", 0), "attempts": len(res["attempts"]),
                     "token_count": first["token_count"], "schema": res["schema"]["reason"],
                     "cypher": res["cypher"], "check": auto_check(res["rows"], reference)["verdict"],
                     "answer": res["final_answer"]})
@@ -128,6 +128,8 @@ def comparison_table(runs):
 
 def save_comparison(runs, provider, model=None, folder="."):
     methods = sorted({r["token_count"] for r in runs})
+    if not runs:
+        raise ValueError("No completed benchmark questions. Check model access and retry the cell.")
     repeats = max(r["repeat"] for r in runs)
     meta = {"provider": provider, "model": model, "date": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
             "repeats": repeats, "token_count": methods}

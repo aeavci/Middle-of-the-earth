@@ -6,6 +6,7 @@ from the database (see GRAPH below). The graph picture comes from scripts/make_g
 Usage: python slides/build_slides_v4.py     then export the .pptx to PDF
 """
 import json
+from datetime import datetime, timezone
 import statistics as st
 from pathlib import Path
 
@@ -243,6 +244,10 @@ class Deck:
     def __init__(self):
         self.prs = Presentation()
         self.prs.slide_width, self.prs.slide_height = Inches(13.333), Inches(7.5)
+        props = self.prs.core_properties
+        props.comments = ""
+        props.last_modified_by = ""
+        props.created = props.modified = datetime.now(timezone.utc)
         self.prs.core_properties.title = "The Lord of the Rings: a full-scale GraphRAG system"
         self.prs.core_properties.author = "Mirza Muhammed Kalidağ, Adam Naji, Arif Erdem Avcı"
         self.layout = self.prs.slide_layouts[5]   # "Title Only"
@@ -304,17 +309,22 @@ def build():
 
     # 2. Scale
     s = d.slide("Same architecture, seven times the relationships",
-                "[Part A speaker · 40 s] The architecture is the one from Assignment 4, with two new steps at the end: "
+                "[Part A speaker · 30 s] We expanded the Assignment 4 pipeline with more systematic "
                 "evaluation and performance. What changed is the size. We went from 32 to 145 nodes and from 92 to 637 "
-                "relationships, and from one inference rule to three. Every number is above what the project asks for.")
-    rows = [("Nodes", GRAPH["nodes"], 32, "60"), ("Relationships", GRAPH["rels"], 92, "100"),
-            ("Inferred by rules", GRAPH["inferred"], 36, "15"), ("Test questions", len(answers), 12, "15")]
-    for i, (lab, big, was, need) in enumerate(rows):
+                "relationships, and from one inference rule to three. That is 4.5 times as many nodes and nearly seven "
+                "times as many relationships, enriched with Wikidata facts.")
+    rows = [("Nodes", GRAPH["nodes"], "Assignment 4: 32 (4.5×)", "83 LPG · 57 ontology · 5 works"),
+            ("Relationships", GRAPH["rels"], "Assignment 4: 92 (6.9×)", "356 explicit · 109 inf. · 172 WD"),
+            ("Inferred by rules", GRAPH["inferred"], "Assignment 4: 36 (3.0×)", "3 rules, 2 chained (R2 → R3)"),
+            ("Test questions", len(answers), "Assignment 4: 12 (+4)", "5 question types + Wikidata")]
+    for i, (lab, big, prev, detail) in enumerate(rows):
         x = 0.6 + i * 3.1
         card(s, x, 1.65, 2.8, 2.95)
-        text(s, x + 0.25, 1.85, 2.4, 0.4, lab, size=16, bold=True, color=MOSS)
-        text(s, x + 0.25, 2.3, 2.4, 1.1, str(big), size=60, bold=True, color=FOREST, anchor=MSO_ANCHOR.MIDDLE)
-        text(s, x + 0.25, 3.55, 2.4, 0.8, [f"Assignment 4: {was}", f"Required: {need}"], size=14, color=MUTED, after=3)
+        text(s, x + 0.22, 1.85, 2.38, 0.4, lab, size=16, bold=True, color=MOSS)
+        text(s, x + 0.22, 2.3, 2.38, 1.1, str(big), size=60, bold=True, color=FOREST, anchor=MSO_ANCHOR.MIDDLE)
+        text(s, x + 0.22, 3.55, 2.42, 0.85,
+             [[(prev, {"size": 13.5, "color": MUTED})], [(detail, {"size": 12.5, "color": MUTED})]],
+             size=13, color=MUTED, after=4)
     steps = ["LPG", "Ontology and inference", "GraphRAG chatbot", "Evaluation", "Performance"]
     for i, lab in enumerate(steps):
         x = 0.6 + i * 2.48
@@ -322,12 +332,12 @@ def build():
         box(s, x, 5.3, 2.18, 0.8, lab, fill=GOLD if new else FOREST, color=WHITE, bold=True, size=14)
         if i < 4:
             line(s, x + 2.2, 5.7, x + 2.46, 5.7)
-    text(s, 0.6, 6.3, 12, 0.35, "Gold: new in the final project. Wikidata is new too, and feeds the graph.", size=14,
+    text(s, 0.6, 6.3, 12, 0.35, "Gold highlights the evaluation and performance experiments. Wikidata enriches the graph.", size=14,
          color=MUTED)
 
     # 3. LPG
     s = d.slide("The story graph: 83 nodes, 181 hand-written facts",
-                "[Part A speaker · 45 s] This is the part we wrote by hand with CREATE statements. It now covers the "
+                "[Part A speaker · 35 s] This is the part we wrote by hand with CREATE statements. It now covers the "
                 "whole story: 34 characters, 27 places, the groups, the artifacts, and events such as the Battle of the "
                 "Pelennor Fields. Aragorn and Frodo are the best connected. With the events in the graph we can ask who "
                 "fought where, and with a 12-step route from the Shire to Mount Doom we can ask real path questions.")
@@ -341,13 +351,12 @@ def build():
 
     # 4. Ontology
     s = d.slide("The ontology: 18 classes on three levels",
-                "[Part A speaker · 40 s] The ontology is still RDFS in a Turtle file. It has 18 classes on up to three "
+                "[Part A speaker · 35 s] The ontology is still RDFS in a Turtle file. It has 18 classes on up to three "
                 "levels, for example Agent, Character, Elf, and a domain and a range for each of the 39 properties. "
                 "Every story node is linked to its most specific class, so Legolas is an instance of Elf. The chatbot "
-                "uses this for questions like 'Which characters are Elves?'. The domain and range check finds no problem in our "
-                "own facts, and one in the Wikidata facts: there, Sam 'wields' the Phial of Galadriel, which is a light "
-                "and not a weapon.\n\n[If asked why it is in the graph: the import checked the node labels, and Weapon "
-                "is a class of the ontology, not a label.]")
+                "uses this for questions like 'Which characters are Elves?'. All 301 edges covered by the ontology now pass. "
+                "Our first import treated the Phial as a weapon. The revised mapping records that Sam possessed it "
+                "and preserves the original Wikidata property P520.")
     def tree(x, w, root, kids, y=1.6):
         box(s, x + (w - 1.75) / 2, y, 1.75, 0.55, root, fill=FOREST, color=WHITE, bold=True, size=15)
         kw = 1.45
@@ -372,7 +381,7 @@ def build():
     text(s, 8.0, 3.95, 4.7, 0.5, "Arrows: rdfs:subClassOf", size=14, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
     for i, (big, lab) in enumerate([("39", "properties, each with a domain and a range"),
                                     ("83", "INSTANCE_OF links to the most specific class"),
-                                    ("1", "range violation, in a Wikidata fact: Sam “wields” the Phial")]):
+                                    ("0", "range violations across 301 checked edges")]):
         x = 0.6 + i * 4.1
         card(s, x, 5.05, 3.85, 1.5)
         text(s, x + 0.2, 5.05, 1.1, 1.5, big, size=36, bold=True, color=FOREST, anchor=MSO_ANCHOR.MIDDLE,
@@ -381,7 +390,7 @@ def build():
 
     # 5. Rules
     s = d.slide("Chained rules find facts nobody wrote down",
-                "[Part A speaker · 60 s] We have three rules. R1: members of the same group are companions. R2: being "
+                "[Part A speaker · 50 s] We have three rules. R1: members of the same group are companions. R2: being "
                 "located in a place is transitive. R3 is chained on R2: if you took part in an event, you were at its "
                 "place, and in every place that contains it. For example, we wrote that Éowyn fought at the Pelennor "
                 "Fields, and that this battle took place in Minas Tirith. R2 says that Minas Tirith is within Gondor. So "
@@ -417,16 +426,16 @@ def build():
 
     # 6. Wikidata
     s = d.slide("Wikidata: 81 of 83 nodes linked",
-                "[Part B speaker · 70 s] Next, we connected the graph to Wikidata. We searched a Wikidata item for every "
+                "[Part B speaker · 60 s] Next, we connected the graph to Wikidata. We searched a Wikidata item for every "
                 "story node, and found one for 81 of the 83. With SPARQL we then fetched descriptions, aliases and "
-                "relationships. Two things came out. Eighty Wikidata statements agree with 63 relationships that we had "
-                "written ourselves. And 172 relationships are new; most of them say in which book a character appears. "
-                "The hard part was names. A search for Balrog finds the species, but our Balrog is one individual, "
-                "Durin's Bane. The Scouring of the Shire is only a chapter in Wikidata, not an event, so we left it "
-                "unlinked.\n\n[If asked: 4 facts were rejected by our domain and range check, e.g. Bag End 'owned by' "
-                "Bilbo, because Bag End is a place and not an artifact.]")
+                "relationships. Every linked node has a type and a narrative universe, including the Undying Lands. "
+                "We mapped 80 Wikidata statements to 63 existing relationships. We added 172 new edges, including 135 work appearances for "
+                "characters, places, artifacts, groups and events. The hard part was names. A search for Balrog finds the "
+                "species, but our Balrog is one individual, Durin's Bane. The Scouring of the Shire is only a chapter in "
+                "Wikidata, not an event, so we left it unlinked.\n\n[If asked: 4 facts were rejected by our domain and "
+                "range check, e.g. Bag End 'owned by' Bilbo, because Bag End is a place and not an artifact.]")
     for i, (big, lab) in enumerate([("81 / 83", "story nodes with a Wikidata ID"),
-                                    ("63", "of our facts confirmed"),
+                                    ("63", "existing edges supported"),
                                     (str(GRAPH["wikidata"]), "new relationships, tagged source: \"wikidata\"")]):
         y = 1.5 + i * 1.78
         card(s, 0.6, y, 4.0, 1.55)
@@ -441,12 +450,13 @@ def build():
         ["Scouring of the Shire", "Only a book chapter exists", "Not linked"],
         ["Three Hunters", "Only paintings are found", "Not linked"]], row_h=0.62)
     card(s, 5.0, 5.45, 7.7, 1.16)
-    text(s, 5.25, 5.45, 7.2, 1.16, [[("135 of the 172 ", B), ("say in which work a character appears. The other 37 are "
-         "enemies, homes, family and possessions.", {})]], size=15, anchor=MSO_ANCHOR.MIDDLE, after=0)
+    text(s, 5.25, 5.45, 7.2, 1.16, [[("135 of the 172 ", B), ("say in which work an entity appears (70 characters, "
+         "47 places, 10 artifacts, 6 groups, 2 events). The other 37 are enemies, homes, family, possessions and weapons.", {})]],
+         size=14, anchor=MSO_ANCHOR.MIDDLE, after=0)
 
     # 7. Pipeline
     s = d.slide("The chatbot now picks its schema before it asks",
-                "[Part C speaker · 50 s] The chatbot keeps the Text2Cypher architecture. New is the second step: before "
+                "[Part C speaker · 40 s] The chatbot keeps the Text2Cypher architecture. New is the second step: before "
                 "the LLM writes a query, our code looks at the question and keeps only the part of the schema it needs. "
                 "Then Gemini writes the Cypher, we run it read-only, and Gemini writes the answer from the rows only. "
                 "Finally our code, not the LLM, adds where the facts come from. If a query fails or finds nothing, the "
@@ -511,19 +521,19 @@ def build():
         if r["type"] not in types:
             types.append(r["type"])
     s = d.slide(f"{correct} of {len(answers)} test questions answered correctly",
-                "[Part C speaker · 45 s] We wrote 16 questions with gold answers: three for each of the five types and one "
-                "that only Wikidata can answer. The chatbot answered all 16 correctly, and the provenance was right in "
+                "[Part C speaker · 35 s] We wrote 16 questions with gold answers: three for each of the five types and one "
+                "that only Wikidata can answer. The chatbot answered all 16 correctly and included the expected source in "
                 "all 16. But please read this number with care. We wrote the prompt knowing these questions, and each "
                 "question was asked once. When we asked them again for the schema comparison, we did find an error. "
                 "That's the next slide.")
     card(s, 0.6, 1.55, 4.0, 3.05)
     text(s, 0.7, 1.75, 3.8, 1.5, f"{correct / len(answers):.0%}", size=72, bold=True, color=FOREST,
          align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, after=0)
-    text(s, 0.85, 3.4, 3.5, 1.0, "accuracy; the expected provenance is also right in all 16 answers", size=15, color=MUTED,
+    text(s, 0.85, 3.4, 3.5, 1.0, "accuracy on the test set. All 16 answers included the expected source.", size=15, color=MUTED,
          align=PP_ALIGN.CENTER)
     card(s, 0.6, 4.85, 4.0, 1.8, fill=WARM)
     text(s, 0.85, 4.85, 3.5, 1.8, [[("Read it with care", {"bold": True, "color": RUST, "size": 16})],
-                                   "The prompt was written knowing the questions, and each one was asked once."],
+                                   "We knew the questions when writing the prompt. Each ran once."],
          size=15, anchor=MSO_ANCHOR.MIDDLE, after=4)
     example = {"Entity information": 1, "Relationship": 6, "Path-finding": 9, "Listing": 11, "Comparison": 14,
                "Wikidata": 16}
@@ -536,15 +546,13 @@ def build():
     table(s, 5.0, 1.55, [2.15, 1.05, 4.5], rows, row_h=0.728, size=14)
 
     # 10. Error analysis
-    s = d.slide("The error we found: “who” is not always a person",
-                "[Part C speaker · 60 s] The question was 'Who fought in the Battle of Helm's Deep?'. With the full "
+    s = d.slide("A character filter left out the Rohirrim",
+                "[Part C speaker · 45 s] The question was 'Who fought in the Battle of Helm's Deep?'. With the full "
                 "schema, Gemini got it wrong in two of three runs. It searched for characters only, but the Rohirrim are "
                 "a group, so they are missing from the answer. This kind of error is dangerous because nothing fails: the "
                 "query is valid, it returns rows, and the answer repeats them faithfully. With the pruned schema it was "
-                "right three times out of three. We think the short schema makes it easier to see that groups can fight "
-                "too, but three runs don't prove that.\n\n[If asked about our automatic check: it flagged a few correct "
-                "answers as 'partial' because the reference query returns an extra column, so we read every flagged "
-                "answer ourselves.]")
+                "right three times out of three. We added a check for simple questions asking who fought in a battle. "
+                "When we replayed both failed queries, each returned the Rohirrim as well as the three people.")
     text(s, 0.6, 1.4, 12, 0.45, "“Who fought in the Battle of Helm's Deep?”", size=20, italic=True, color=INK, font=HEAD)
     for x, h, col, fillc, src, ans, note in [
             (0.6, "Full schema: wrong in 2 of 3 runs", RUST, WARM,
@@ -560,7 +568,7 @@ def build():
              after=4)
     for i, (h, t) in enumerate([("Cause", "Wrong Cypher: the LLM read “who” as “which character”."),
                                 ("Why it's dangerous", "The query is valid and returns rows, so nothing warns the user."),
-                                ("What helps", "A short schema: Character|Group is easier to see. 3 runs are no proof.")]):
+                                ("What helps", "The new check included groups in both failed queries on replay.")]):
         x = 0.6 + i * 4.1
         text(s, x, 5.4, 3.85, 1.4, [[(h, {"bold": True, "color": FOREST, "size": 16})], t], size=15, after=4)
 
@@ -569,21 +577,17 @@ def build():
     rec = index_values(index)
     before, after = [rec[q][0] for q in qs], [rec[q][1] for q in qs]
     drop = 1 - sum(after) / sum(before)
-    s = d.slide(f"Indexes cut the database work by {drop:.0%}",
-                "[Part B speaker · 50 s] Performance, part one: indexes. We created range indexes on the name of every "
-                f"label and compared the plans with PROFILE. Over the 16 test queries the database hits fall from "
-                f"{sum(before):,} to {sum(after):,}. The best case is question 5, from 268 hits to 4. Questions 12 and 13 "
-                "don't improve, because they list a whole class instead of looking up a name. The time stays at about one "
-                "millisecond, because our graph is still small; the gain would show on a larger one. And an index only "
-                "helps when the query has a label, so the prompt tells the LLM to always write one.\n\n[If asked about 1,520 to "
-                "723 (-52%): that total in results/index_profile.md also counts Q16b, an extra query without a label, "
-                "which no index can help.]")
+    s = d.slide(f"Indexes cut Aura database hits by {drop:.0%}",
+                "[Part B speaker · 45 s] The six indexes cover name lookups on story and work nodes. The chart shows the "
+                "Aura benchmark. In a separate local check after the Wikidata changes, EXPLAIN and PROFILE agreed on "
+                "the starting operators for each query. Fourteen queries switched to index seeks. Total database hits "
+                "fell from 1,259 to 535 locally. Q12 and Q13 do not filter on a name. Q16b is a separate control.")
     bar_chart(s, 0.5, 1.4, 8.3, 5.35, [f"Q{q}" for q in qs], [("Without index", before, "B9C4BE"), ("With index", after, FOREST)],
-              "Database hits per test query (PROFILE)", gap=35, label_size=9)
+              "Aura PROFILE database hits per query", gap=35, label_size=9)
     stat(s, 9.1, 1.55, 3.6, f"{sum(before):,} → {sum(after):,}", "database hits, 16 queries", size=26, h=1.35)
     bullets(s, 9.1, 3.2, 3.6, 3.6, [
         [("Best: Q5, ", B), (f"{rec['5'][0]} → {rec['5'][1]} hits", {})],
-        [("No gain: Q12 and Q13 ", B), ("list a class and look up no name", {})],
+        [("No gain: Q12 and Q13 ", B), ("do not filter by name", {})],
         [("Time: about 1 ms ", B), ("before and after, as the graph is small", {})],
         [("A label is needed: ", B), ("without it, the index is not used", {})]], size=15, after=9)
 
@@ -591,7 +595,7 @@ def build():
     def pc(key, k=0):
         return p["pruned", key][k] / p["full", key][k] - 1
     s = d.slide(f"Schema pruning halves the tokens per question",
-                f"[Part C speaker · 60 s] Part two: schema pruning. We ran every question three times with the full schema "
+                f"[Part C speaker · 50 s] Part two: schema pruning. We ran every question three times with the full schema "
                 f"and three times with the pruned one, {p['n']} runs in total. The schema shrinks by "
                 f"{-pc('schema_tokens'):.0%}, and all the tokens of a question by {-pc('total_tokens'):.0%}. A typical "
                 f"question is also about {-pc('total_seconds', 1):.0%} faster. We use the median here because Gemini's "
@@ -604,7 +608,7 @@ def build():
     bar_chart(s, 0.5, 1.4, 7.4, 5.0, ["Schema", "Query prompt", "Whole question"],
               [("Full schema", [round(p["full", k][0]) for k in keys], "B9C4BE"),
                ("Pruned schema", [round(p["pruned", k][0]) for k in keys], FOREST)],
-              "Tokens per question (estimated, mean of 16)", gap=55)
+              "Colab benchmark, estimated tokens per question", gap=55)
     text(s, 0.6, 6.5, 7.3, 0.35, f"16 questions × 2 schemas × 3 runs = {p['n']} runs", size=13, color=MUTED)
     stat(s, 8.3, 1.55, 4.4, f"{pc('schema_tokens'):.0%}".replace("-", "−"), "schema tokens", h=1.5)
     stat(s, 8.3, 3.25, 4.4, f"{p['full', 'total_seconds'][1]:.1f} s → {p['pruned', 'total_seconds'][1]:.1f} s",
@@ -613,16 +617,15 @@ def build():
 
     # 13. Conclusion
     s = d.slide("What we learned",
-                "[Any speaker · 45 s] To sum up. The rules find facts that nobody wrote. Wikidata adds facts that we did "
-                "not have, and the chatbot always says which is which. And a smaller schema is cheaper and did not cost "
-                "us accuracy. There are limits: we tested 16 questions that we knew, with one model, and our rules ignore "
-                "time. The next step would be new questions, written by someone who hasn't seen the prompt. Thank you. "
-                "We're happy to take questions.", dark=True)
+                "[Any speaker · 40 s] Of the 43 inferred locations, 23 depend on the place hierarchy. "
+                "The answers included the expected sources in all 16 cases. A smaller schema also reduced token use. "
+                "We knew the questions beforehand, so we need a new test set to see how well the results generalize. "
+                "Thank you. We are happy to take questions.", dark=True)
     ring(s, 12.95, 6.95, 3.4, width=8, alpha=55)
     for i, (h, t) in enumerate([
             ("Rules create knowledge", "109 relationships from 3 rules, two of them chained"),
-            ("Provenance keeps it honest", "Explicit, inferred and Wikidata facts are never mixed up"),
-            ("Less schema is enough", "Half the tokens, and no loss of accuracy in 48 runs")]):
+            ("Source labels", "All 16 answers included the expected source"),
+            ("Schema pruning", "Half the tokens, and no loss of accuracy in 48 runs")]):
         y = 1.6 + i * 1.35
         circle(s, 0.6, y + 0.08, 0.6, str(i + 1))
         text(s, 1.5, y, 5.4, 1.2, [[(h, {"bold": True, "font": HEAD, "size": 20, "color": WHITE})], t], size=15,

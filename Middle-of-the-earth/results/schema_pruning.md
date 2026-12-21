@@ -24,3 +24,8 @@ The pruned mode needed a second attempt, with the full schema, in 0 of 48 runs; 
 | 15 | Comparison | 1896 -> 377 (-80%) | 3087 -> 1568 (-49%) | 36.08 -> 16.59 (-54%) | 3515 -> 1998 (-43%) | 39.12 -> 20.90 (-47%) | 3/3 | 3/3 |
 | 16 | Wikidata | 1896 -> 214 (-89%) | 3087 -> 1406 (-54%) | 5.18 -> 5.75 (+11%) | 3511 -> 1830 (-48%) | 8.63 -> 8.92 (+3%) | 0/3 | 0/3 |
 | **mean** | | 1896 -> 213 (-89%) | 3082 -> 1399 (-55%) | 15.46 -> 8.82 (-43%) | 3772 -> 1883 (-50%) | 28.78 -> 13.05 (-55%) | 40/48 | 41/48 |
+
+## Notes on timing and answer accuracy
+
+- **Timeout-adjusted timing:** Four full-schema runs hit Colab's 60 s API timeout with retry pauses (Q6 runs 1 and 3: 68 s and 228 s; Q10 runs 2 and 3: 228 s and 68 s), inflating the raw `total s` mean above (`28.78 s -> 13.05 s`, `-55%`). Removing those failed-call wait pauses yields a corrected mean of **`20.71 s -> 13.05 s` (`-37%`)**. Across the 16 per-question medians, the **median** answer time is **`14.55 s -> 10.92 s` (`-25%`)** (and median query time is **`9.05 s -> 6.87 s` (`-24%`)**), both completely unaffected by those 4 timeouts.
+- **Answer accuracy across all 96 runs:** **46/48** correct for full schema vs **48/48** correct for pruned schema. The only 2 real errors are Q10 full-schema runs 1 and 3 (which matched `:Character` only and missed `:Group` `Rohirrim`). The other 13 `partial` auto-check flags (Q5 ×6, Q16 ×6, Q6 pruned run 3) are false alarms caused by extra columns in the reference queries; all 13 answers and provenance notes are correct.

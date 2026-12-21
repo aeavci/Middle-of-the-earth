@@ -119,7 +119,7 @@ TRAVEL_WORDS = re.compile(r"\b(path|way|travel(s|led)?|get|go|goes|went|walk(s|e
 RELATION_WORDS = re.compile(r"\b(relat(ed|ion|ions|ionships?)|know each other|to each other)\b", re.I)
 CONNECT_WORDS = re.compile(r"\b(connect(ed|ion|ions|s)?|link(ed|s)?|path)\b", re.I)
 CLASS_WORDS = re.compile(r"\b(kinds?|types?|class(es)?|races?|species|categor(y|ies))\b", re.I)
-WIKIDATA_WORDS = re.compile(r"\b(wikidata|qids?|alias(es)?|also (known|called)|other names?|nicknames?|gender)\b", re.I)
+WIKIDATA_WORDS = re.compile(r"\b(wikidata|universe|qids?|alias(es)?|also (known|called)|other names?|nicknames?|gender)\b", re.I)
 PLURALS = {"elves": "Elf", "men": "Man", "dwarves": "Dwarf", "natural places": "NaturalPlace"}
 # classes that are also node labels: 'which characters' needs the label, not the ontology
 LABEL_CLASSES = {"Character", "Group", "Place", "Artifact", "Event", "Agent"}

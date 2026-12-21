@@ -1,10 +1,10 @@
 # Test set and gold-standard answers
 
-15 questions, 3 per question type, plus one open slot for the Wikidata question (16).
-Each gold answer was checked on the graph with the reference Cypher query given below (Neo4j Aura, graph of 83 LPG nodes, 181 explicit and 109 inferred relationships).
+16 questions: 3 per question type (15 core questions) plus 1 Wikidata-only question (Q16).
+Each gold answer was verified on the original Aura snapshot and the corrected local export (145 nodes, 637 relationships: 356 explicit, 109 inferred, 172 Wikidata) using the reference Cypher queries below.
 `test_set.json` holds the same content with the rows returned by every reference query.
 
-Provenance: explicit 12, inferred 3. Path-finding questions need 4 or 5 hops.
+Provenance: explicit 12, inferred 3, wikidata 1. Path-finding questions span 4 or 5 hops.
 
 | # | Type | Question | Gold answer | Provenance |
 |---|---|---|---|---|

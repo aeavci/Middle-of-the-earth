@@ -3,10 +3,10 @@
 The 16 questions, gold answers and reference queries are in evaluation/test_set.json (written by
 part A and B). The chatbot's rows are compared with those of the reference query automatically
 (graphrag.auto_check). This only helps the error analysis: the final verdict on each answer
-(correct / incomplete / wrong) is decided by a person, against the gold answer.
+(correct / incomplete / wrong) comes from the answer review against the gold set.
 
 The 12 questions of Assignment 4 were written for the old graph (32 nodes). They are in the git
-history of this file; their results stay in results/test_results*.json.
+history of this project.
 """
 import datetime
 import json

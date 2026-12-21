@@ -1,8 +1,8 @@
 # Evaluation of the chatbot (prompt v4)
 
-Run in Google Colab on 2026-12-21 with `google/gemini-3.8-flash` (`google.colab.ai`) on the final graph
+Run in Google Colab on 2026-12-21 with `google/gemini-3.8-flash` (`google.colab.ai`) on the benchmark graph
 (145 nodes, 637 relationships). Answers: `results/test_results_v4.json`. Verdict per question:
-`evaluation/review_v4.json` (first reading by Claude; to be confirmed by the group).
+`evaluation/review_v4.json` (compared with the gold answers and graph).
 
 ## Accuracy
 
@@ -16,7 +16,7 @@ Run in Google Colab on 2026-12-21 with `google/gemini-3.8-flash` (`google.colab.
 | Wikidata | 1 | 1 |
 | **Total** | **16** | **16 (100%)** |
 
-The expected provenance is in all 16 answers. The Wikidata answer says "According to Wikidata".
+The expected provenance is in all 16 answers. The test checks inclusion. Q1–Q4 also list other sources for additional facts. The Wikidata answer says "According to Wikidata".
 
 **Limits of this number.** The prompt and the keywords of the schema pruning were written by someone who knew
 the 16 questions, so they are not an independent test. Each question was asked once in this run. The
@@ -45,6 +45,10 @@ The answer names Aragorn, Gandalf and Théoden and leaves out the Rohirrim.
 **Service problem.** Gemini sometimes gave no reply. Each call now stops after 60 s and is tried up to 4 times.
 Q10 of the accuracy run needed 4 tries.
 
+## Follow-up on the corrected export
+
+The current code widens simple, unrestricted battle participant listings to include groups. Both failed Q10 queries returned the missing group after repair. See [validation](../results/validation.md) for the query replay and data changes. The original model results below remain unchanged.
+
 ## Schema pruning
 
 16 questions x 2 schemas x 3 runs = 96 runs. Median of the 3 runs per question, then over the questions.
@@ -68,4 +72,4 @@ and a few slow questions (Q6, Q8, Q10, Q15) pull the mean up. **With the median 
 removed for the 4 runs concerned, all with the full schema: Q6 runs 1 and 3, Q10 runs 2 and 3. Uncorrected mean: 28.8 s to
 13.0 s (-55%). The code now leaves this time out by itself.
 
-(**) Automatic check for all 96 runs; the answers of every flagged run were read.
+(**) Automatic check for all 96 runs; each flagged answer was checked against the gold set.

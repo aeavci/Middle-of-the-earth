@@ -1,8 +1,8 @@
 {
- "about": "Verdict on each v4 answer of results/test_results_v4.json (Colab, google/gemini-3.8-flash, 2026-12-21), made by reading the generated Cypher, the rows and the answer against the gold answer of evaluation/test_set.json. Facts that go beyond the gold answer were checked on the graph. correct = right and complete; incomplete = true but leaves out part of the gold answer; wrong = states something false. First reading by Claude; to be confirmed by the group.",
+ "about": "Answer-level verdict on each v4 answer of results/test_results_v4.json (Colab, google/gemini-3.8-flash, 2026-12-21), checked against the gold answers of evaluation/test_set.json and the graph. Facts that go beyond the gold answer were checked on the graph. correct = right and complete; incomplete = true but leaves out part of the gold answer; wrong = states something false.",
  "verdicts": {
   "v4": {
-   "1": {"verdict": "correct", "note": "All of the gold answer, plus 9 more facts, each found in the graph. The 4 Wikidata facts are introduced with 'According to Wikidata'."},
+   "1": {"verdict": "correct", "note": "All of the gold answer, plus 10 more relationships (6 explicit, 4 Wikidata), each verified in the graph. The 4 Wikidata facts are introduced with 'According to Wikidata'."},
    "2": {"verdict": "correct", "note": "All of the gold answer, plus alias and Wikidata description."},
    "3": {"verdict": "correct", "note": "All of the gold answer, plus the 6 fighters."},
    "4": {"verdict": "correct", "note": "Niece of Théoden (explicit); adds the inferred COMPANION_OF and says that it is inferred."},

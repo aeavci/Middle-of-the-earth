@@ -1,7 +1,7 @@
-# Index profiling: before / after range indexes on name
+# Aura benchmark before and after range indexes on name
 
-Median server time over 20 runs (result_available_after + result_consumed_after).
-db hits = sum of the db hits of every operator in the PROFILE plan.
+Median server time over 20 runs (`result_available_after + result_consumed_after`).
+The archived table records PROFILE start operators and db hits summed over the plan. For separate EXPLAIN and PROFILE columns on the corrected export, see [the local repeat](index_recheck.md).
 
 | Q | Type | db hits before | db hits after | change | start operator before | start operator after | ms before | ms after |
 |---|---|---|---|---|---|---|---|---|
@@ -21,5 +21,10 @@ db hits = sum of the db hits of every operator in the PROFILE plan.
 | 14 | Comparison | 108 | 45 | -58% | NodeByLabelScan | NodeIndexSeek | 1.0 | 1.0 |
 | 15 | Comparison | 23 | 16 | -30% | NodeByLabelScan | NodeIndexSeek | 1.0 | 1.0 |
 | 16 | Wikidata | 69 | 60 | -13% | NodeByLabelScan | NodeIndexSeek | 1.0 | 1.0 |
+| **16 test queries (Q1–Q16)** | | **1281** | **484** | **-62%** | | | | |
 | 16b | No label (LLM style) | 239 | 239 | +0% | AllNodesScan | AllNodesScan | 1.0 | 1.0 |
-| **total** | | **1520** | **723** | **-52%** | | | | |
+| **all 17 rows (incl. Q16b)** | | **1520** | **723** | **-52%** | | | | |
+
+## EXPLAIN verification (post-index plans)
+
+Running `EXPLAIN` on Neo4j Aura confirms the planner selects index seeks for all 14 name-lookup test queries (`NodeIndexSeek` with `EstimatedRows` 0.14–8.78, or `MultiNodeIndexSeek` with `EstimatedRows` 1.0 on Q4 and Q5), keeps `NodeByLabelScan` on full-class scans (Q12: 18 `:Class` nodes; Q13: 34 `:Character` nodes), and falls back to `AllNodesScan` (`EstimatedRows` 145.0) when the node label is omitted (Q16b).

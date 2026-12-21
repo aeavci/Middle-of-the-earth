@@ -5,13 +5,14 @@ Benchmark = the 16 reference queries of evaluation/test_set.json (all 5 question
 sometimes writes it, to show when an index cannot help.
 
 For each query and each phase (before = our indexes dropped, after = cypher/05_indexes.cypher):
+  - EXPLAIN once:  logical plan operators without executing the query
   - PROFILE once:  total db hits (sum over the plan) and the operators that find the
                    start nodes (NodeByLabelScan / AllNodesScan / NodeIndexSeek ...)
   - run N times:   server time (result_available_after + result_consumed_after, ms),
                    median reported. On a graph this small, times are close to noise:
                    db hits are the stable, meaningful measure.
 
-Output: results/index_profile.md and results/index_profile.json
+Output: results/index_recheck.md and results/index_recheck.json
 Run:    python scripts/profile_indexes.py            (N = 20)
 """
 import json
@@ -66,12 +67,16 @@ def main():
     names = re.findall(r"CREATE RANGE INDEX (\w+)", index_text)
 
     results = {}
+    if N_RUNS < 1:
+        raise ValueError("Choose at least one timing run")
     with GraphDatabase.driver(uri, auth=auth) as driver:
         driver.verify_connectivity()
 
         def run(cypher):
             return driver.execute_query(cypher, database_=db)
 
+        if run("MATCH (n) RETURN count(n) AS n").records[0]["n"] != 145:
+            raise ValueError("Benchmark only the dedicated project database")
         for phase in ("before", "after"):
             if phase == "before":
                 for name in names:
@@ -82,6 +87,7 @@ def main():
                 run("CALL db.awaitIndexes(300)")
             print(f"\n=== {phase} indexes ===")
             for t in queries:
+                explain_ops = plan_stats(run("EXPLAIN " + t["reference_cypher"]).summary.plan)[1]
                 summary = run("PROFILE " + t["reference_cypher"]).summary
                 hits, ops = plan_stats(summary.profile)
                 times = []
@@ -89,30 +95,34 @@ def main():
                     s = run(t["reference_cypher"]).summary
                     times.append((s.result_available_after or 0) + (s.result_consumed_after or 0))
                 results.setdefault(str(t["id"]), {"type": t["type"], "question": t["question"]})[phase] = {
-                    "db_hits": hits, "operators": ops, "median_ms": statistics.median(times)}
+                    "db_hits": hits, "operators": ops, "explain_operators": explain_ops,
+                    "median_ms": statistics.median(times)}
                 print(f"  Q{t['id']:>3}  db hits {hits:6}  {', '.join(ops):45}  {statistics.median(times):.1f} ms")
 
     # Report
     rows = ["# Index profiling: before / after range indexes on name", "",
             f"Median server time over {N_RUNS} runs (result_available_after + result_consumed_after).",
-            "db hits = sum of the db hits of every operator in the PROFILE plan.", "",
-            "| Q | Type | db hits before | db hits after | change | start operator before | start operator after | ms before | ms after |",
-            "|---|---|---|---|---|---|---|---|---|"]
+            "EXPLAIN lists the planned starts. PROFILE supplies measured db hits and actual starts.", "",
+            "| Q | Type | db hits before | db hits after | change | EXPLAIN before | EXPLAIN after | PROFILE before | PROFILE after | ms before | ms after |",
+            "|---|---|---|---|---|---|---|---|---|---|---|"]
     tot_b = tot_a = 0
     for qid, r in results.items():
+        if qid == "16b":
+            rows.append(f"| **Q1–Q16** | | **{tot_b}** | **{tot_a}** | **{100*(tot_a/tot_b-1):+.0f}%** | | | | | | |")
         b, a = r["before"], r["after"]
         tot_b, tot_a = tot_b + b["db_hits"], tot_a + a["db_hits"]
         change = f"{(a['db_hits'] - b['db_hits']) / b['db_hits'] * 100:+.0f}%" if b["db_hits"] else "-"
         rows.append(f"| {qid} | {r['type']} | {b['db_hits']} | {a['db_hits']} | {change} | "
+                    f"{', '.join(b['explain_operators'])} | {', '.join(a['explain_operators'])} | "
                     f"{', '.join(b['operators'])} | {', '.join(a['operators'])} | "
                     f"{b['median_ms']:.1f} | {a['median_ms']:.1f} |")
-    rows.append(f"| **total** | | **{tot_b}** | **{tot_a}** | "
-                f"**{(tot_a - tot_b) / tot_b * 100:+.0f}%** | | | | |")
-    (ROOT / "results" / "index_profile.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
-    (ROOT / "results" / "index_profile.json").write_text(json.dumps(results, indent=1, ensure_ascii=False),
+    rows.append(f"| **All 17** | | **{tot_b}** | **{tot_a}** | "
+                f"**{(tot_a - tot_b) / tot_b * 100:+.0f}%** | | | | | | |")
+    (ROOT / "results" / "index_recheck.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    (ROOT / "results" / "index_recheck.json").write_text(json.dumps(results, indent=1, ensure_ascii=False),
                                                        encoding="utf-8")
     print(f"\nTotal db hits: before {tot_b}, after {tot_a}")
-    print("written: results/index_profile.md, results/index_profile.json")
+    print("written: results/index_recheck.md, results/index_recheck.json")
 
 
 if __name__ == "__main__":

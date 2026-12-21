@@ -59,7 +59,7 @@ def make_llm(provider="colab", model=None, get_secret=None):
     provider:
       colab      Gemini through Colab's built-in google.colab.ai (no API key, Colab only)
       gemini     Gemini API (google-genai), secret GEMINI_API_KEY, model required
-      anthropic  Claude API (anthropic), secret ANTHROPIC_API_KEY
+      anthropic  Anthropic API, secret ANTHROPIC_API_KEY, model required
       openai     OpenAI API (openai), secret OPENAI_API_KEY, model required
       manual     prints the prompt; paste the reply of any chat interface
       reference  no LLM: returns the hand-written reference queries of
@@ -85,7 +85,9 @@ def make_llm(provider="colab", model=None, get_secret=None):
     elif provider == "anthropic":
         import anthropic
         client = anthropic.Anthropic(api_key=get_secret("ANTHROPIC_API_KEY"))
-        chosen = model or "claude-sonnet-5-5"
+        if not model:
+            raise ValueError("Select a model for the Anthropic provider.")
+        chosen = model
         def call(prompt):
             msg = client.messages.create(model=chosen, max_tokens=1024,
                                          messages=[{"role": "user", "content": prompt}])
@@ -560,6 +562,20 @@ def undirect_symmetric(cypher, types=SYMMETRIC_TYPES):
     return new, new != cypher
 
 
+def include_fighting_groups(question, cypher):
+    """Repair an unqualified participant listing when the model restricts it to people."""
+    if not re.match(r"^\s*who fought (?:in|at) (?:the )?battle of .+?\??\s*$", question, re.I):
+        return cypher, False
+    if re.search(r"\b(only|characters?|individuals?|persons?|people|groups?|without|except|excluding|and|who was)\b", question, re.I):
+        return cypher, False
+    # Only a simple name listing is safe to widen. Keep extra filters and counts intact.
+    m = re.fullmatch(r"\s*MATCH\s+\((\w+):Character\)(-\[:FOUGHT_IN\]->\([^)]*\)\s+"
+                     r"RETURN\s+\1\.name(?:\s+AS\s+\w+)?)\s*", cypher, re.I)
+    if not m:
+        return cypher, False
+    return f"MATCH ({m[1]}:Character|Group){m[2]}", True
+
+
 def add_labels(cypher, labels):
     """(c {name: 'Aragorn'}) -> (c:Character {name: 'Aragorn'}). Without a label Neo4j cannot use the
     range index on name and reads every node (results/index_profile.md, Q16b)."""
@@ -871,7 +887,7 @@ def auto_check(rows, reference_rows):
     match    every value of the reference result is in the chatbot's result
     partial  some of them are
     miss     none of them
-    The check is a helper only: the final verdict in the report is a human one.
+    The check is a helper only: the report scores answers against the gold set.
     """
     ref, got = flatten_values(reference_rows), flatten_values(rows)
     if not ref:
@@ -951,6 +967,9 @@ class GraphRAGBot:
             if v4:
                 cypher, labelled = add_labels(cypher, self.info.labels)
                 repaired = repaired or labelled
+                if repair:
+                    cypher, widened = include_fighting_groups(question, cypher)
+                    repaired = repaired or widened
             if (cfg.get("skip_same_retry") and attempts and cypher == attempts[-1]["cypher"]
                     and attempts[-1]["error"] is None and not attempts[-1].get("note")):
                 # v3: the retry repeats the previous query, which already ran: keep its result

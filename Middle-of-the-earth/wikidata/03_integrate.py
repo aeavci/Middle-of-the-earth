@@ -12,7 +12,7 @@ Three provenance types after this step:
   external  relationships imported from Wikidata    (source: "wikidata", property: "Pxx")
 
 What is written:
-  1. Node properties   wikidata_id, wd_description, wd_aliases, wd_instance_of, wd_gender
+  1. Node properties   wikidata_id, wd_description, wd_aliases, wd_instance_of, wd_gender, wd_universe_qids
   2. Work nodes        (:Work {source: "wikidata"}) for the main Tolkien books, and
                        (node)-[:APPEARS_IN {source: "wikidata", property: "P1441"}]->(work)
   3. Relationships     a Wikidata relation between two of our nodes is mapped (MAPPING below):
@@ -99,21 +99,30 @@ def main():
         driver.verify_connectivity()
         q = lambda cypher, **p: driver.execute_query(cypher, p, database_=db).records
 
+        expected = {r["qid"]: r["node"] for r in links if r["qid"]}
+        if {k: p["node"] for k, p in raw["properties"].items()} != expected:
+            raise ValueError("Linking table and SPARQL snapshot disagree")
+        if q("MATCH (n) WHERE NOT n:Work RETURN count(n) AS n")[0]["n"] != 140:
+            raise ValueError("Use a dedicated project database after building the story graph and ontology")
+        weapons = {r["name"] for r in q("MATCH (n:Artifact)-[:INSTANCE_OF]->(:Class)"
+                   "-[:subClassOf*0..]->(:Class {label: 'Weapon'}) RETURN n.name AS name")}
+
         # 0. Undo a previous run
         q("MATCH ()-[r {source: 'wikidata'}]->() DELETE r")
         q("MATCH (w:Work) DETACH DELETE w")
         q("MATCH ()-[r]->() WHERE r.wikidata_confirmed IS NOT NULL "
           "REMOVE r.wikidata_confirmed, r.wikidata_property")
         q("MATCH (n) WHERE n.wikidata_id IS NOT NULL REMOVE n.wikidata_id, n.wd_description, "
-          "n.wd_aliases, n.wd_instance_of, n.wd_gender")
+          "n.wd_aliases, n.wd_instance_of, n.wd_gender, n.wd_universe_qids")
 
         # 1. Node properties
         missing = []
         for qid, p in raw["properties"].items():
             rec = q(f"MATCH {NODE} SET n.wikidata_id = $qid, n.wd_description = $d, "
-                    "n.wd_aliases = $a, n.wd_instance_of = $i, n.wd_gender = $g RETURN labels(n) AS l",
+                    "n.wd_aliases = $a, n.wd_instance_of = $i, n.wd_gender = $g, n.wd_universe_qids = $u RETURN labels(n) AS l",
                     name=p["node"], qid=qid, d=p["description"] or None, a=p["aliases"] or None,
-                    i=p["instance_of"] or None, g=(p["gender"][0] if p["gender"] else None))
+                    i=p["instance_of"] or None, u=p.get("universe_qids") or None,
+                    g=(p["gender"][0] if p["gender"] else None))
             if not rec:
                 missing.append(p["node"])
         labels = {r["name"]: r["l"] for r in q(
@@ -145,7 +154,10 @@ def main():
             a, b = (rel["target"], rel["source"]) if flip else (rel["source"], rel["target"])
             if sym and a > b:
                 a, b = b, a                       # one relationship per pair
-            key = (rtype, a, b)
+            key = (rtype, a, b)  # Deduplicate before normalizing non-weapon equipment.
+            # P520 covers equipment. Reserve WIELDS for instances of Weapon.
+            if prop == "P520" and b not in weapons:
+                rtype = "POSSESSED"
             if key in seen:                       # e.g. P22 father and P40 child give the same fact
                 continue
             seen.add(key)
@@ -157,10 +169,12 @@ def main():
                           "WHERE r.inferred IS NULL AND r.source IS NULL "
                           "SET r.wikidata_confirmed = true, "
                           "r.wikidata_property = coalesce(r.wikidata_property, []) + $prop "
-                          "RETURN count(r) AS n", a=a, b=b, prop=prop)[0]["n"]
+                          "RETURN type(r) AS actual, startNode(r).name AS first_name, endNode(r).name AS last_name", a=a, b=b, prop=prop)
             if confirmed:
-                stats[("confirmed", rtype)] += 1
-                detail.append(f"| confirmed | {a} | {rtype} | {b} | {prop} {rel['property_label']} |")
+                for record in confirmed:
+                    actual = record["actual"]
+                    stats[("confirmed", actual)] += 1
+                    detail.append(f"| confirmed | {record['first_name']} | {actual} | {record['last_name']} | {prop} {rel['property_label']} |")
             elif mode == "confirm":
                 stats[("new in Wikidata, not added (rule input)", rtype)] += 1
             elif not (labels_ok(labels.get(a, []), src_ok) and labels_ok(labels.get(b, []), dst_ok)):
@@ -178,6 +192,13 @@ def main():
         for (status, t), n in sorted(stats.items()):
             print(f"   {status:42} {t:45} {n}")
 
+        coverage = q("MATCH (n) WHERE n.wikidata_id IS NOT NULL "
+                     "OPTIONAL MATCH (n)-[r {source:'wikidata'}]-() "
+                     "RETURN n.name AS name, n.wikidata_id AS qid, "
+                     "size([key IN keys(n) WHERE key STARTS WITH 'wd_' AND n[key] <> []]) AS fields, "
+                     "count(DISTINCT r) AS edges ORDER BY n.name")
+        if len(coverage) != len(expected) or any(r["fields"] + r["edges"] < 2 for r in coverage):
+            raise ValueError("Incomplete enrichment. Check per-node fields and source-tagged edges.")
         totals = q("MATCH ()-[r]->() RETURN CASE WHEN r.source = 'wikidata' THEN 'external (wikidata)' "
                    "WHEN r.inferred THEN 'inferred' ELSE 'explicit (incl. ontology)' END AS provenance, "
                    "count(*) AS n ORDER BY provenance")
@@ -196,6 +217,13 @@ def main():
     lines += [f"| {s} | {t} | {n} |" for (s, t), n in sorted(stats.items())]
     lines += ["", "## Detail", "", "| Status | From | Type | To | Wikidata property |", "|---|---|---|---|---|"]
     lines += sorted(detail)
+    lines += ["", "## Enrichment by linked node", "",
+              "Fields count populated wd_ properties, excluding the linking QID. Edges count incident relationships "
+              "with source wikidata. Confirmations use the stored graph type. A mapped Wikidata property may "
+              "support a broader or narrower concept than the stored type.", "",
+              "| Node | QID | Fields | Edges | Total |", "|---|---|---:|---:|---:|"]
+    lines += [f"| {r['name']} | {r['qid']} | {r['fields']} | {r['edges']} | {r['fields'] + r['edges']} |"
+              for r in coverage]
     (DIR / "integration_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\nwritten: wikidata/integration_report.md")
 
