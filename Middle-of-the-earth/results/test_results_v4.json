@@ -1,0 +1,1767 @@
+{
+  "meta": {
+    "provider": "colab",
+    "model": "google/gemini-3.8-flash",
+    "date": "2026-12-21 14:25"
+  },
+  "results": [
+    {
+      "question": "Who is Faramir?",
+      "version": "v4",
+      "cypher": "MATCH (x:Character {name: 'Faramir'}) OPTIONAL MATCH (x)-[r]-(y) WHERE NOT y:Resource AND NOT y:Work RETURN properties(x) AS properties, collect({from: startNode(r).name, relation: type(r), to: endNode(r).name, inferred: r.inferred, source: r.source}) AS relationships",
+      "attempts": [
+        {
+          "cypher": "MATCH (x:Character {name: 'Faramir'}) OPTIONAL MATCH (x)-[r]-(y) WHERE NOT y:Resource AND NOT y:Work RETURN properties(x) AS properties, collect({from: startNode(r).name, relation: type(r), to: endNode(r).name, inferred: r.inferred, source: r.source}) AS relationships",
+          "llm_cypher": "MATCH (x:Character {name: 'Faramir'}) OPTIONAL MATCH (x)-[r]-(y) WHERE NOT y:Resource AND NOT y:Work RETURN properties(x) AS properties, collect({from: startNode(r).name, relation: type(r), to: endNode(r).name, inferred: r.inferred, source: r.source}) AS relationships",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1470,
+            "output_tokens": 77,
+            "seconds": 3.523,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 839,
+            "output_tokens": 98,
+            "seconds": 9.261,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 13.395,
+        "llm_seconds": 12.784,
+        "input_tokens": 2309,
+        "output_tokens": 175
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "types that touch the named nodes",
+        "types": [
+          "CAPTURED",
+          "ENEMY_OF",
+          "ENGAGED_TO",
+          "HEALED",
+          "LIVES_IN",
+          "MARRIED_TO",
+          "PARENT_OF",
+          "RULES",
+          "SIBLING_OF",
+          "SUCCEEDED_BY"
+        ],
+        "names": [
+          "Faramir"
+        ]
+      },
+      "error": null,
+      "rows": [
+        {
+          "properties": {
+            "wd_description": "fictional character from J.R.R. Tolkien's legendarium",
+            "race": "Man",
+            "wd_instance_of": [
+              "Middle-earth man",
+              "film character",
+              "literary character"
+            ],
+            "name": "Faramir",
+            "wd_gender": "male",
+            "wikidata_id": "Q223468",
+            "title": "Steward of Gondor and Prince of Ithilien"
+          },
+          "relationships": [
+            {
+              "from": "Faramir",
+              "inferred": null,
+              "relation": "CAPTURED",
+              "source": null,
+              "to": "Frodo Baggins"
+            },
+            {
+              "from": "Faramir",
+              "inferred": null,
+              "relation": "CAPTURED",
+              "source": null,
+              "to": "Samwise Gamgee"
+            },
+            {
+              "from": "Éowyn",
+              "inferred": null,
+              "relation": "ENGAGED_TO",
+              "source": null,
+              "to": "Faramir"
+            },
+            {
+              "from": "Aragorn",
+              "inferred": null,
+              "relation": "HEALED",
+              "source": null,
+              "to": "Faramir"
+            },
+            {
+              "from": "Faramir",
+              "inferred": null,
+              "relation": "LIVES_IN",
+              "source": "wikidata",
+              "to": "Ithilien"
+            },
+            {
+              "from": "Faramir",
+              "inferred": null,
+              "relation": "MARRIED_TO",
+              "source": "wikidata",
+              "to": "Éowyn"
+            },
+            {
+              "from": "Denethor",
+              "inferred": null,
+              "relation": "PARENT_OF",
+              "source": null,
+              "to": "Faramir"
+            },
+            {
+              "from": "Faramir",
+              "inferred": null,
+              "relation": "RULES",
+              "source": null,
+              "to": "Ithilien"
+            },
+            {
+              "from": "Denethor",
+              "inferred": null,
+              "relation": "SUCCEEDED_BY",
+              "source": null,
+              "to": "Faramir"
+            },
+            {
+              "from": "Faramir",
+              "inferred": null,
+              "relation": "ENEMY_OF",
+              "source": "wikidata",
+              "to": "Sauron"
+            },
+            {
+              "from": "Boromir",
+              "inferred": null,
+              "relation": "SIBLING_OF",
+              "source": "wikidata",
+              "to": "Faramir"
+            }
+          ]
+        }
+      ],
+      "answer": "Faramir is a Man who holds the title of Steward of Gondor and Prince of Ithilien, rules Ithilien, and is the child and successor of Denethor. He captured Frodo Baggins and Samwise Gamgee, was healed by Aragorn, and was engaged to Éowyn. According to Wikidata, he is a sibling of Boromir, lives in Ithilien, is married to Éowyn, and is an enemy of Sauron.",
+      "provenance": {
+        "kind": "explicit + wikidata",
+        "explicit_types": [
+          "CAPTURED",
+          "ENGAGED_TO",
+          "HEALED",
+          "PARENT_OF",
+          "RULES",
+          "SUCCEEDED_BY"
+        ],
+        "inferred_types": [],
+        "wikidata_types": [
+          "ENEMY_OF",
+          "LIVES_IN",
+          "MARRIED_TO",
+          "SIBLING_OF"
+        ],
+        "text": "Provenance: EXPLICIT + WIKIDATA. From our own graph (explicit): CAPTURED, ENGAGED_TO, HEALED, PARENT_OF, RULES, SUCCEEDED_BY. According to Wikidata (external source): Boromir SIBLING_OF Faramir; Faramir ENEMY_OF Sauron; Faramir LIVES_IN Ithilien; Faramir MARRIED_TO Éowyn. Wikidata also confirms: Denethor PARENT_OF Faramir."
+      },
+      "final_answer": "Faramir is a Man who holds the title of Steward of Gondor and Prince of Ithilien, rules Ithilien, and is the child and successor of Denethor. He captured Frodo Baggins and Samwise Gamgee, was healed by Aragorn, and was engaged to Éowyn. According to Wikidata, he is a sibling of Boromir, lives in Ithilien, is married to Éowyn, and is an enemy of Sauron.\nProvenance: EXPLICIT + WIKIDATA. From our own graph (explicit): CAPTURED, ENGAGED_TO, HEALED, PARENT_OF, RULES, SUCCEEDED_BY. According to Wikidata (external source): Boromir SIBLING_OF Faramir; Faramir ENEMY_OF Sauron; Faramir LIVES_IN Ithilien; Faramir MARRIED_TO Éowyn. Wikidata also confirms: Denethor PARENT_OF Faramir.",
+      "id": 1,
+      "type": "Entity information",
+      "gold_answer": "A Man, son of Denethor. He is Steward of Gondor and Prince of Ithilien.",
+      "expected_provenance": "explicit",
+      "provenance_ok": true,
+      "reference": "MATCH (c:Character {name: 'Faramir'}) OPTIONAL MATCH (p:Character)-[:PARENT_OF]->(c) RETURN c.race AS race, c.title AS title, p.name AS parent",
+      "reference_rows": [
+        {
+          "race": "Man",
+          "title": "Steward of Gondor and Prince of Ithilien",
+          "parent": "Denethor"
+        }
+      ],
+      "seconds": 13.4,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "What is Andúril?",
+      "version": "v4",
+      "cypher": "MATCH (x:Artifact {name: 'Andúril'}) OPTIONAL MATCH (x)-[r]-(y) WHERE NOT y:Resource AND NOT y:Work RETURN properties(x) AS properties, collect({from: startNode(r).name, relation: type(r), to: endNode(r).name, inferred: r.inferred, source: r.source}) AS relationships",
+      "attempts": [
+        {
+          "cypher": "MATCH (x:Artifact {name: 'Andúril'}) OPTIONAL MATCH (x)-[r]-(y) WHERE NOT y:Resource AND NOT y:Work RETURN properties(x) AS properties, collect({from: startNode(r).name, relation: type(r), to: endNode(r).name, inferred: r.inferred, source: r.source}) AS relationships",
+          "llm_cypher": "MATCH (x:Artifact {name: 'Andúril'}) OPTIONAL MATCH (x)-[r]-(y) WHERE NOT y:Resource AND NOT y:Work RETURN properties(x) AS properties, collect({from: startNode(r).name, relation: type(r), to: endNode(r).name, inferred: r.inferred, source: r.source}) AS relationships",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1304,
+            "output_tokens": 77,
+            "seconds": 4.502,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 466,
+            "output_tokens": 59,
+            "seconds": 4.62,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 9.675,
+        "llm_seconds": 9.122,
+        "input_tokens": 1770,
+        "output_tokens": 136
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "types that touch the named nodes",
+        "types": [
+          "REFORGED_INTO",
+          "WIELDS"
+        ],
+        "names": [
+          "Andúril"
+        ]
+      },
+      "error": null,
+      "rows": [
+        {
+          "properties": {
+            "wd_description": "sword from The Lord of the Rings series",
+            "wd_instance_of": [
+              "fictional sword"
+            ],
+            "wd_aliases": [
+              "Flame of the West",
+              "Sword Reforged"
+            ],
+            "name": "Andúril",
+            "wikidata_id": "Q14917772",
+            "alias": "Flame of the West",
+            "category": "Weapon",
+            "type": "sword"
+          },
+          "relationships": [
+            {
+              "from": "Narsil",
+              "inferred": null,
+              "relation": "REFORGED_INTO",
+              "source": null,
+              "to": "Andúril"
+            },
+            {
+              "from": "Aragorn",
+              "inferred": null,
+              "relation": "WIELDS",
+              "source": null,
+              "to": "Andúril"
+            }
+          ]
+        }
+      ],
+      "answer": "Andúril is a sword and weapon wielded by Aragorn, reforged from Narsil, and known by the alias \"Flame of the West.\" According to Wikidata, it is a fictional sword from The Lord of the Rings series with the alias \"Sword Reforged.\"",
+      "provenance": {
+        "kind": "explicit + wikidata",
+        "explicit_types": [
+          "REFORGED_INTO",
+          "WIELDS"
+        ],
+        "inferred_types": [],
+        "wikidata_types": [],
+        "text": "Provenance: EXPLICIT + WIKIDATA. From our own graph (explicit): REFORGED_INTO, WIELDS. According to Wikidata (external source): node properties. Wikidata also confirms: Aragorn WIELDS Andúril."
+      },
+      "final_answer": "Andúril is a sword and weapon wielded by Aragorn, reforged from Narsil, and known by the alias \"Flame of the West.\" According to Wikidata, it is a fictional sword from The Lord of the Rings series with the alias \"Sword Reforged.\"\nProvenance: EXPLICIT + WIKIDATA. From our own graph (explicit): REFORGED_INTO, WIELDS. According to Wikidata (external source): node properties. Wikidata also confirms: Aragorn WIELDS Andúril.",
+      "id": 2,
+      "type": "Entity information",
+      "gold_answer": "A sword wielded by Aragorn. It was reforged from Narsil.",
+      "expected_provenance": "explicit",
+      "provenance_ok": true,
+      "reference": "MATCH (a:Artifact {name: 'Andúril'}) OPTIONAL MATCH (c:Character)-[:WIELDS]->(a) OPTIONAL MATCH (n:Artifact)-[:REFORGED_INTO]->(a) RETURN a.type AS type, c.name AS wielded_by, n.name AS reforged_from",
+      "reference_rows": [
+        {
+          "type": "sword",
+          "wielded_by": "Aragorn",
+          "reforged_from": "Narsil"
+        }
+      ],
+      "seconds": 9.7,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "What was the Battle of the Pelennor Fields?",
+      "version": "v4",
+      "cypher": "MATCH (x:Event {name: 'Battle of the Pelennor Fields'}) OPTIONAL MATCH (x)-[r]-(y) WHERE NOT y:Resource AND NOT y:Work RETURN properties(x) AS properties, collect({from: startNode(r).name, relation: type(r), to: endNode(r).name, inferred: r.inferred, source: r.source}) AS relationships",
+      "attempts": [
+        {
+          "cypher": "MATCH (x:Event {name: 'Battle of the Pelennor Fields'}) OPTIONAL MATCH (x)-[r]-(y) WHERE NOT y:Resource AND NOT y:Work RETURN properties(x) AS properties, collect({from: startNode(r).name, relation: type(r), to: endNode(r).name, inferred: r.inferred, source: r.source}) AS relationships",
+          "llm_cypher": "MATCH (x:Event {name: 'Battle of the Pelennor Fields'}) OPTIONAL MATCH (x)-[r]-(y) WHERE NOT y:Resource AND NOT y:Work RETURN properties(x) AS properties, collect({from: startNode(r).name, relation: type(r), to: endNode(r).name, inferred: r.inferred, source: r.source}) AS relationships",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1345,
+            "output_tokens": 81,
+            "seconds": 3.749,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 706,
+            "output_tokens": 78,
+            "seconds": 5.511,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 9.808,
+        "llm_seconds": 9.26,
+        "input_tokens": 2051,
+        "output_tokens": 159
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "types that touch the named nodes",
+        "types": [
+          "FOUGHT_IN",
+          "PART_OF",
+          "TOOK_PLACE_IN"
+        ],
+        "names": [
+          "Battle of the Pelennor Fields"
+        ]
+      },
+      "error": null,
+      "rows": [
+        {
+          "properties": {
+            "wd_description": "fictional battle",
+            "wd_instance_of": [
+              "fictional battle"
+            ],
+            "wd_aliases": [
+              "Battle of Pelennor Fields"
+            ],
+            "name": "Battle of the Pelennor Fields",
+            "wikidata_id": "Q931519",
+            "category": "Battle",
+            "type": "battle"
+          },
+          "relationships": [
+            {
+              "from": "Merry Brandybuck",
+              "inferred": null,
+              "relation": "FOUGHT_IN",
+              "source": null,
+              "to": "Battle of the Pelennor Fields"
+            },
+            {
+              "from": "Aragorn",
+              "inferred": null,
+              "relation": "FOUGHT_IN",
+              "source": null,
+              "to": "Battle of the Pelennor Fields"
+            },
+            {
+              "from": "Théoden",
+              "inferred": null,
+              "relation": "FOUGHT_IN",
+              "source": null,
+              "to": "Battle of the Pelennor Fields"
+            },
+            {
+              "from": "Éowyn",
+              "inferred": null,
+              "relation": "FOUGHT_IN",
+              "source": null,
+              "to": "Battle of the Pelennor Fields"
+            },
+            {
+              "from": "Lord of the Nazgûl",
+              "inferred": null,
+              "relation": "FOUGHT_IN",
+              "source": null,
+              "to": "Battle of the Pelennor Fields"
+            },
+            {
+              "from": "Rohirrim",
+              "inferred": null,
+              "relation": "FOUGHT_IN",
+              "source": null,
+              "to": "Battle of the Pelennor Fields"
+            },
+            {
+              "from": "Battle of the Pelennor Fields",
+              "inferred": null,
+              "relation": "PART_OF",
+              "source": null,
+              "to": "War of the Ring"
+            },
+            {
+              "from": "Battle of the Pelennor Fields",
+              "inferred": null,
+              "relation": "TOOK_PLACE_IN",
+              "source": null,
+              "to": "Minas Tirith"
+            }
+          ]
+        }
+      ],
+      "answer": "The Battle of the Pelennor Fields was a battle that was part of the War of the Ring and took place in Minas Tirith. According to Wikidata, it is described as a fictional battle. Those who fought in the battle include Aragorn, Théoden, Éowyn, Merry Brandybuck, the Lord of the Nazgûl, and the Rohirrim.",
+      "provenance": {
+        "kind": "explicit + wikidata",
+        "explicit_types": [
+          "FOUGHT_IN",
+          "PART_OF",
+          "TOOK_PLACE_IN"
+        ],
+        "inferred_types": [],
+        "wikidata_types": [],
+        "text": "Provenance: EXPLICIT + WIKIDATA. From our own graph (explicit): FOUGHT_IN, PART_OF, TOOK_PLACE_IN. According to Wikidata (external source): node properties. Wikidata also confirms: Battle of the Pelennor Fields PART_OF War of the Ring."
+      },
+      "final_answer": "The Battle of the Pelennor Fields was a battle that was part of the War of the Ring and took place in Minas Tirith. According to Wikidata, it is described as a fictional battle. Those who fought in the battle include Aragorn, Théoden, Éowyn, Merry Brandybuck, the Lord of the Nazgûl, and the Rohirrim.\nProvenance: EXPLICIT + WIKIDATA. From our own graph (explicit): FOUGHT_IN, PART_OF, TOOK_PLACE_IN. According to Wikidata (external source): node properties. Wikidata also confirms: Battle of the Pelennor Fields PART_OF War of the Ring.",
+      "id": 3,
+      "type": "Entity information",
+      "gold_answer": "A battle of the War of the Ring. It took place in Minas Tirith.",
+      "expected_provenance": "explicit",
+      "provenance_ok": true,
+      "reference": "MATCH (e:Event {name: 'Battle of the Pelennor Fields'}) OPTIONAL MATCH (e)-[:TOOK_PLACE_IN]->(p:Place) OPTIONAL MATCH (e)-[:PART_OF]->(w:Event) RETURN e.category AS category, p.name AS place, w.name AS part_of",
+      "reference_rows": [
+        {
+          "category": "Battle",
+          "place": "Minas Tirith",
+          "part_of": "War of the Ring"
+        }
+      ],
+      "seconds": 9.8,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "What is the relationship between Éowyn and Théoden?",
+      "version": "v4",
+      "cypher": "MATCH (a:Character {name: 'Éowyn'})-[r]-(b:Character {name: 'Théoden'}) RETURN startNode(r).name AS from, type(r) AS relation, endNode(r).name AS to, r.inferred AS inferred, r.source AS source",
+      "attempts": [
+        {
+          "cypher": "MATCH (a:Character {name: 'Éowyn'})-[r]-(b:Character {name: 'Théoden'}) RETURN startNode(r).name AS from, type(r) AS relation, endNode(r).name AS to, r.inferred AS inferred, r.source AS source",
+          "llm_cypher": "MATCH (a:Character {name: 'Éowyn'})-[r]-(b:Character {name: 'Théoden'}) RETURN startNode(r).name AS from, type(r) AS relation, endNode(r).name AS to, r.inferred AS inferred, r.source AS source",
+          "repaired": false,
+          "error": null,
+          "rows": 2
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1679,
+            "output_tokens": 61,
+            "seconds": 4.529,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 384,
+            "output_tokens": 26,
+            "seconds": 3.65,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 8.562,
+        "llm_seconds": 8.179,
+        "input_tokens": 2063,
+        "output_tokens": 87
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "relation between Character",
+        "types": [
+          "BEFRIENDED",
+          "CAPTURED",
+          "COMPANION_OF",
+          "DESCENDANT_OF",
+          "ENEMY_OF",
+          "ENGAGED_TO",
+          "GARDENER_OF",
+          "HEALED",
+          "HEIR_OF",
+          "HELPED",
+          "KILLED",
+          "MARRIED_TO",
+          "NIECE_OF",
+          "PARENT_OF",
+          "SERVES",
+          "SIBLING_OF",
+          "SISTER_OF",
+          "SUCCEEDED_BY",
+          "WOUNDED"
+        ],
+        "names": [
+          "Éowyn",
+          "Théoden"
+        ]
+      },
+      "error": null,
+      "rows": [
+        {
+          "from": "Éowyn",
+          "relation": "NIECE_OF",
+          "to": "Théoden",
+          "inferred": null,
+          "source": null
+        },
+        {
+          "from": "Théoden",
+          "relation": "COMPANION_OF",
+          "to": "Éowyn",
+          "inferred": true,
+          "source": null
+        }
+      ],
+      "answer": "Éowyn is the niece of Théoden. Additionally, it is inferred that Théoden is a companion of Éowyn.",
+      "provenance": {
+        "kind": "explicit + inferred",
+        "explicit_types": [
+          "NIECE_OF"
+        ],
+        "inferred_types": [
+          "COMPANION_OF"
+        ],
+        "wikidata_types": [],
+        "text": "Provenance: EXPLICIT + INFERRED. From our own graph (explicit): NIECE_OF. Inferred by our rules: COMPANION_OF (R1: same Group => COMPANION_OF)."
+      },
+      "final_answer": "Éowyn is the niece of Théoden. Additionally, it is inferred that Théoden is a companion of Éowyn.\nProvenance: EXPLICIT + INFERRED. From our own graph (explicit): NIECE_OF. Inferred by our rules: COMPANION_OF (R1: same Group => COMPANION_OF).",
+      "id": 4,
+      "type": "Relationship",
+      "gold_answer": "Éowyn is the niece of Théoden.",
+      "expected_provenance": "explicit",
+      "provenance_ok": true,
+      "reference": "MATCH (:Character {name: 'Éowyn'})-[r]->(:Character {name: 'Théoden'}) WHERE r.inferred IS NULL RETURN type(r) AS relation",
+      "reference_rows": [
+        {
+          "relation": "NIECE_OF"
+        }
+      ],
+      "seconds": 8.6,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "How are Aragorn and Arwen related?",
+      "version": "v4",
+      "cypher": "MATCH (a:Character {name: 'Aragorn'})-[r]-(b:Character {name: 'Arwen'}) RETURN startNode(r).name AS from, type(r) AS relation, endNode(r).name AS to, r.inferred AS inferred, r.source AS source",
+      "attempts": [
+        {
+          "cypher": "MATCH (a:Character {name: 'Aragorn'})-[r]-(b:Character {name: 'Arwen'}) RETURN startNode(r).name AS from, type(r) AS relation, endNode(r).name AS to, r.inferred AS inferred, r.source AS source",
+          "llm_cypher": "MATCH (a:Character {name: 'Aragorn'})-[r]-(b:Character {name: 'Arwen'}) RETURN startNode(r).name AS from, type(r) AS relation, endNode(r).name AS to, r.inferred AS inferred, r.source AS source",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1688,
+            "output_tokens": 60,
+            "seconds": 2.815,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 324,
+            "output_tokens": 12,
+            "seconds": 2.838,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 6.013,
+        "llm_seconds": 5.653,
+        "input_tokens": 2012,
+        "output_tokens": 72
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "relation between Character",
+        "types": [
+          "BEFRIENDED",
+          "CAPTURED",
+          "COMPANION_OF",
+          "DESCENDANT_OF",
+          "ENEMY_OF",
+          "ENGAGED_TO",
+          "GARDENER_OF",
+          "HEALED",
+          "HEIR_OF",
+          "HELPED",
+          "KILLED",
+          "MARRIED_TO",
+          "NIECE_OF",
+          "PARENT_OF",
+          "SERVES",
+          "SIBLING_OF",
+          "SISTER_OF",
+          "SUCCEEDED_BY",
+          "WOUNDED"
+        ],
+        "names": [
+          "Aragorn",
+          "Arwen"
+        ]
+      },
+      "error": null,
+      "rows": [
+        {
+          "from": "Aragorn",
+          "relation": "MARRIED_TO",
+          "to": "Arwen",
+          "inferred": null,
+          "source": null
+        }
+      ],
+      "answer": "Aragorn and Arwen are married to each other.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "MARRIED_TO"
+        ],
+        "inferred_types": [],
+        "wikidata_types": [],
+        "text": "Provenance: EXPLICIT. From our own graph (explicit): MARRIED_TO. Wikidata also confirms: Aragorn MARRIED_TO Arwen."
+      },
+      "final_answer": "Aragorn and Arwen are married to each other.\nProvenance: EXPLICIT. From our own graph (explicit): MARRIED_TO. Wikidata also confirms: Aragorn MARRIED_TO Arwen.",
+      "id": 5,
+      "type": "Relationship",
+      "gold_answer": "Aragorn is married to Arwen.",
+      "expected_provenance": "explicit",
+      "provenance_ok": true,
+      "reference": "MATCH (a:Character {name: 'Aragorn'})-[r]-(b:Character {name: 'Arwen'}) RETURN type(r) AS relation, startNode(r).name AS from, coalesce(r.inferred, false) AS inferred",
+      "reference_rows": [
+        {
+          "relation": "MARRIED_TO",
+          "from": "Aragorn",
+          "inferred": false
+        }
+      ],
+      "seconds": 6.0,
+      "auto_check": {
+        "verdict": "partial",
+        "coverage": 0.67,
+        "missing": [
+          "false"
+        ]
+      }
+    },
+    {
+      "question": "Was Éowyn ever in Gondor?",
+      "version": "v4",
+      "cypher": "MATCH (c:Character {name: 'Éowyn'})-[r:WAS_IN]->(p:Place {name: 'Gondor'}) RETURN c.name AS character, type(r) AS relation, p.name AS place, r.via AS via, r.inferred AS inferred, r.source AS source",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character {name: 'Éowyn'})-[r:WAS_IN]->(p:Place {name: 'Gondor'}) RETURN c.name AS character, type(r) AS relation, p.name AS place, r.via AS via, r.inferred AS inferred, r.source AS source",
+          "llm_cypher": "MATCH (c:Character {name: 'Éowyn'})-[r:WAS_IN]->(p:Place {name: 'Gondor'}) RETURN c.name AS character, type(r) AS relation, p.name AS place, r.via AS via, r.inferred AS inferred, r.source AS source",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1316,
+            "output_tokens": 65,
+            "seconds": 24.582,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 358,
+            "output_tokens": 23,
+            "seconds": 3.673,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 28.788,
+        "llm_seconds": 28.255,
+        "input_tokens": 1674,
+        "output_tokens": 88
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "words of the question",
+        "types": [
+          "WAS_IN"
+        ],
+        "names": [
+          "Éowyn",
+          "Gondor"
+        ]
+      },
+      "error": null,
+      "rows": [
+        {
+          "character": "Éowyn",
+          "relation": "WAS_IN",
+          "place": "Gondor",
+          "via": [
+            "Battle of the Pelennor Fields"
+          ],
+          "inferred": true,
+          "source": null
+        }
+      ],
+      "answer": "Yes, it is inferred that Éowyn was in Gondor via the Battle of the Pelennor Fields.",
+      "provenance": {
+        "kind": "inferred",
+        "explicit_types": [],
+        "inferred_types": [
+          "WAS_IN"
+        ],
+        "wikidata_types": [],
+        "text": "Provenance: INFERRED. Inferred by our rules: WAS_IN (R3: took part in Event + TOOK_PLACE_IN + WITHIN (R2) => WAS_IN)."
+      },
+      "final_answer": "Yes, it is inferred that Éowyn was in Gondor via the Battle of the Pelennor Fields.\nProvenance: INFERRED. Inferred by our rules: WAS_IN (R3: took part in Event + TOOK_PLACE_IN + WITHIN (R2) => WAS_IN).",
+      "id": 6,
+      "type": "Relationship",
+      "gold_answer": "Yes. She fought in the Battle of the Pelennor Fields, which took place in Gondor (inferred).",
+      "expected_provenance": "inferred",
+      "provenance_ok": true,
+      "reference": "MATCH (:Character {name: 'Éowyn'})-[r:WAS_IN]->(:Place {name: 'Gondor'}) RETURN count(r) > 0 AS was_in_gondor, collect(r.via) AS because_of",
+      "reference_rows": [
+        {
+          "was_in_gondor": true,
+          "because_of": [
+            [
+              "Battle of the Pelennor Fields"
+            ]
+          ]
+        }
+      ],
+      "seconds": 28.8,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Which route leads from Rivendell to the Emyn Muil?",
+      "version": "v4",
+      "cypher": "MATCH p = (:Place {name: 'Rivendell'})-[:ROUTE_TO*]->(:Place {name: 'Emyn Muil'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS steps",
+      "attempts": [
+        {
+          "cypher": "MATCH p = (:Place {name: 'Rivendell'})-[:ROUTE_TO*]->(:Place {name: 'Emyn Muil'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS steps",
+          "llm_cypher": "MATCH p = (:Place {name: 'Rivendell'})-[:ROUTE_TO*]->(:Place {name: 'Emyn Muil'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS steps",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1331,
+            "output_tokens": 51,
+            "seconds": 4.636,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 322,
+            "output_tokens": 37,
+            "seconds": 3.743,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 8.743,
+        "llm_seconds": 8.379,
+        "input_tokens": 1653,
+        "output_tokens": 88
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "route",
+        "types": [
+          "ROUTE_TO",
+          "WITHIN"
+        ],
+        "names": [
+          "Rivendell",
+          "Emyn Muil"
+        ]
+      },
+      "error": null,
+      "rows": [
+        {
+          "route": [
+            "Rivendell",
+            "Moria",
+            "Lothlórien",
+            "Amon Hen",
+            "Emyn Muil"
+          ],
+          "steps": 4
+        }
+      ],
+      "answer": "The route from Rivendell to the Emyn Muil passes through Rivendell, Moria, Lothlórien, Amon Hen, and Emyn Muil.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "ROUTE_TO"
+        ],
+        "inferred_types": [],
+        "wikidata_types": [],
+        "text": "Provenance: EXPLICIT. From our own graph (explicit): ROUTE_TO."
+      },
+      "final_answer": "The route from Rivendell to the Emyn Muil passes through Rivendell, Moria, Lothlórien, Amon Hen, and Emyn Muil.\nProvenance: EXPLICIT. From our own graph (explicit): ROUTE_TO.",
+      "id": 7,
+      "type": "Path-finding",
+      "gold_answer": "Rivendell -> Moria -> Lothlórien -> Amon Hen -> Emyn Muil (4 steps).",
+      "expected_provenance": "explicit",
+      "provenance_ok": true,
+      "reference": "MATCH p = (:Place {name: 'Rivendell'})-[:ROUTE_TO*]->(:Place {name: 'Emyn Muil'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS hops",
+      "reference_rows": [
+        {
+          "route": [
+            "Rivendell",
+            "Moria",
+            "Lothlórien",
+            "Amon Hen",
+            "Emyn Muil"
+          ],
+          "hops": 4
+        }
+      ],
+      "seconds": 8.7,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Which route leads from the Shire to Lothlórien?",
+      "version": "v4",
+      "cypher": "MATCH p = (:Place {name: 'The Shire'})-[:ROUTE_TO*]->(:Place {name: 'Lothlórien'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS steps",
+      "attempts": [
+        {
+          "cypher": "MATCH p = (:Place {name: 'The Shire'})-[:ROUTE_TO*]->(:Place {name: 'Lothlórien'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS steps",
+          "llm_cypher": "MATCH p = (:Place {name: 'The Shire'})-[:ROUTE_TO*]->(:Place {name: 'Lothlórien'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS steps",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1340,
+            "output_tokens": 51,
+            "seconds": 11.704,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 326,
+            "output_tokens": 38,
+            "seconds": 2.748,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 14.808,
+        "llm_seconds": 14.452,
+        "input_tokens": 1666,
+        "output_tokens": 89
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "route",
+        "types": [
+          "ROUTE_TO",
+          "WITHIN"
+        ],
+        "names": [
+          "The Shire",
+          "Lothlórien"
+        ]
+      },
+      "error": null,
+      "rows": [
+        {
+          "route": [
+            "The Shire",
+            "Bree",
+            "Weathertop",
+            "Rivendell",
+            "Moria",
+            "Lothlórien"
+          ],
+          "steps": 5
+        }
+      ],
+      "answer": "The route from the Shire to Lothlórien leads in order through Bree, Weathertop, Rivendell, and Moria before reaching Lothlórien.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "ROUTE_TO"
+        ],
+        "inferred_types": [],
+        "wikidata_types": [],
+        "text": "Provenance: EXPLICIT. From our own graph (explicit): ROUTE_TO."
+      },
+      "final_answer": "The route from the Shire to Lothlórien leads in order through Bree, Weathertop, Rivendell, and Moria before reaching Lothlórien.\nProvenance: EXPLICIT. From our own graph (explicit): ROUTE_TO.",
+      "id": 8,
+      "type": "Path-finding",
+      "gold_answer": "The Shire -> Bree -> Weathertop -> Rivendell -> Moria -> Lothlórien (5 steps).",
+      "expected_provenance": "explicit",
+      "provenance_ok": true,
+      "reference": "MATCH p = (:Place {name: 'The Shire'})-[:ROUTE_TO*]->(:Place {name: 'Lothlórien'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS hops",
+      "reference_rows": [
+        {
+          "route": [
+            "The Shire",
+            "Bree",
+            "Weathertop",
+            "Rivendell",
+            "Moria",
+            "Lothlórien"
+          ],
+          "hops": 5
+        }
+      ],
+      "seconds": 14.8,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Which route leads from the Dead Marshes to Mount Doom?",
+      "version": "v4",
+      "cypher": "MATCH p = (:Place {name: 'Dead Marshes'})-[:ROUTE_TO*]->(:Place {name: 'Mount Doom'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS steps",
+      "attempts": [
+        {
+          "cypher": "MATCH p = (:Place {name: 'Dead Marshes'})-[:ROUTE_TO*]->(:Place {name: 'Mount Doom'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS steps",
+          "llm_cypher": "MATCH p = (:Place {name: 'Dead Marshes'})-[:ROUTE_TO*]->(:Place {name: 'Mount Doom'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS steps",
+          "repaired": false,
+          "error": null,
+          "rows": 1
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1330,
+            "output_tokens": 48,
+            "seconds": 3.302,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 313,
+            "output_tokens": 31,
+            "seconds": 2.563,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 6.06,
+        "llm_seconds": 5.865,
+        "input_tokens": 1643,
+        "output_tokens": 79
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "route",
+        "types": [
+          "ROUTE_TO",
+          "WITHIN"
+        ],
+        "names": [
+          "Dead Marshes",
+          "Mount Doom"
+        ]
+      },
+      "error": null,
+      "rows": [
+        {
+          "route": [
+            "Dead Marshes",
+            "Black Gate",
+            "Ithilien",
+            "Cirith Ungol",
+            "Mount Doom"
+          ],
+          "steps": 4
+        }
+      ],
+      "answer": "The route from the Dead Marshes to Mount Doom passes in order through the Black Gate, Ithilien, and Cirith Ungol before reaching Mount Doom.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "ROUTE_TO"
+        ],
+        "inferred_types": [],
+        "wikidata_types": [],
+        "text": "Provenance: EXPLICIT. From our own graph (explicit): ROUTE_TO."
+      },
+      "final_answer": "The route from the Dead Marshes to Mount Doom passes in order through the Black Gate, Ithilien, and Cirith Ungol before reaching Mount Doom.\nProvenance: EXPLICIT. From our own graph (explicit): ROUTE_TO.",
+      "id": 9,
+      "type": "Path-finding",
+      "gold_answer": "Dead Marshes -> Black Gate -> Ithilien -> Cirith Ungol -> Mount Doom (4 steps).",
+      "expected_provenance": "explicit",
+      "provenance_ok": true,
+      "reference": "MATCH p = (:Place {name: 'Dead Marshes'})-[:ROUTE_TO*]->(:Place {name: 'Mount Doom'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS hops",
+      "reference_rows": [
+        {
+          "route": [
+            "Dead Marshes",
+            "Black Gate",
+            "Ithilien",
+            "Cirith Ungol",
+            "Mount Doom"
+          ],
+          "hops": 4
+        }
+      ],
+      "seconds": 6.1,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Who fought in the Battle of Helm's Deep?",
+      "version": "v4",
+      "cypher": "MATCH (fighter:Character|Group)-[:FOUGHT_IN]->(e:Event {name: 'Battle of Helm\\'s Deep'}) RETURN fighter.name AS fighter",
+      "attempts": [
+        {
+          "cypher": "MATCH (fighter:Character|Group)-[:FOUGHT_IN]->(e:Event {name: 'Battle of Helm\\'s Deep'}) RETURN fighter.name AS fighter",
+          "llm_cypher": "MATCH (fighter:Character|Group)-[:FOUGHT_IN]->(e:Event {name: 'Battle of Helm\\'s Deep'}) RETURN fighter.name AS fighter",
+          "repaired": false,
+          "error": null,
+          "rows": 4
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1296,
+            "output_tokens": 33,
+            "seconds": 44.673,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 296,
+            "output_tokens": 24,
+            "seconds": 3.525,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 276.59,
+        "llm_seconds": 48.198,
+        "input_tokens": 1592,
+        "output_tokens": 57
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "words of the question",
+        "types": [
+          "FOUGHT_IN"
+        ],
+        "names": [
+          "Battle of Helm's Deep"
+        ]
+      },
+      "error": null,
+      "rows": [
+        {
+          "fighter": "Gandalf"
+        },
+        {
+          "fighter": "Aragorn"
+        },
+        {
+          "fighter": "Théoden"
+        },
+        {
+          "fighter": "Rohirrim"
+        }
+      ],
+      "answer": "Gandalf, Aragorn, Théoden, and the Rohirrim fought in the Battle of Helm's Deep.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "FOUGHT_IN"
+        ],
+        "inferred_types": [],
+        "wikidata_types": [],
+        "text": "Provenance: EXPLICIT. From our own graph (explicit): FOUGHT_IN."
+      },
+      "final_answer": "Gandalf, Aragorn, Théoden, and the Rohirrim fought in the Battle of Helm's Deep.\nProvenance: EXPLICIT. From our own graph (explicit): FOUGHT_IN.",
+      "id": 10,
+      "type": "Listing",
+      "gold_answer": "Aragorn, Gandalf, Théoden and the Rohirrim.",
+      "expected_provenance": "explicit",
+      "provenance_ok": true,
+      "reference": "MATCH (x)-[:FOUGHT_IN]->(:Event {name: 'Battle of Helm\\'s Deep'}) RETURN x.name AS fighter ORDER BY fighter",
+      "reference_rows": [
+        {
+          "fighter": "Aragorn"
+        },
+        {
+          "fighter": "Gandalf"
+        },
+        {
+          "fighter": "Rohirrim"
+        },
+        {
+          "fighter": "Théoden"
+        }
+      ],
+      "seconds": 276.6,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Which places are within Mordor?",
+      "version": "v4",
+      "cypher": "MATCH (p:Place)-[:WITHIN]->(:Place {name: 'Mordor'}) RETURN p.name AS place ORDER BY place",
+      "attempts": [
+        {
+          "cypher": "MATCH (p:Place)-[:WITHIN]->(:Place {name: 'Mordor'}) RETURN p.name AS place ORDER BY place",
+          "llm_cypher": "MATCH (p:Place)-[:WITHIN]->(:Place {name: 'Mordor'}) RETURN p.name AS place ORDER BY place",
+          "repaired": false,
+          "error": null,
+          "rows": 3
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1303,
+            "output_tokens": 28,
+            "seconds": 7.218,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 290,
+            "output_tokens": 23,
+            "seconds": 3.493,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 11.066,
+        "llm_seconds": 10.711,
+        "input_tokens": 1593,
+        "output_tokens": 51
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "words of the question",
+        "types": [
+          "LOCATED_IN",
+          "WITHIN"
+        ],
+        "names": [
+          "Mordor"
+        ]
+      },
+      "error": null,
+      "rows": [
+        {
+          "place": "Black Gate"
+        },
+        {
+          "place": "Cirith Ungol"
+        },
+        {
+          "place": "Mount Doom"
+        }
+      ],
+      "answer": "It is inferred that the places within Mordor are the Black Gate, Cirith Ungol, and Mount Doom.",
+      "provenance": {
+        "kind": "inferred",
+        "explicit_types": [],
+        "inferred_types": [
+          "WITHIN"
+        ],
+        "wikidata_types": [],
+        "text": "Provenance: INFERRED. Inferred by our rules: WITHIN (R2: LOCATED_IN transitive => WITHIN)."
+      },
+      "final_answer": "It is inferred that the places within Mordor are the Black Gate, Cirith Ungol, and Mount Doom.\nProvenance: INFERRED. Inferred by our rules: WITHIN (R2: LOCATED_IN transitive => WITHIN).",
+      "id": 11,
+      "type": "Listing",
+      "gold_answer": "The Black Gate, Cirith Ungol and Mount Doom (inferred).",
+      "expected_provenance": "inferred",
+      "provenance_ok": true,
+      "reference": "MATCH (p:Place)-[:WITHIN]->(:Place {name: 'Mordor'}) RETURN p.name AS place ORDER BY place",
+      "reference_rows": [
+        {
+          "place": "Black Gate"
+        },
+        {
+          "place": "Cirith Ungol"
+        },
+        {
+          "place": "Mount Doom"
+        }
+      ],
+      "seconds": 11.1,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Which characters are Elves?",
+      "version": "v4",
+      "cypher": "MATCH (c:Character)-[:INSTANCE_OF]->(:Class)-[:subClassOf*0..]->(:Class {label: 'Elf'}) RETURN c.name AS character ORDER BY character",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character)-[:INSTANCE_OF]->(:Class)-[:subClassOf*0..]->(:Class {label: 'Elf'}) RETURN c.name AS character ORDER BY character",
+          "llm_cypher": "MATCH (c:Character)-[:INSTANCE_OF]->(:Class)-[:subClassOf*0..]->(:Class {label: 'Elf'}) RETURN c.name AS character ORDER BY character",
+          "repaired": false,
+          "error": null,
+          "rows": 6
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1339,
+            "output_tokens": 37,
+            "seconds": 3.98,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 309,
+            "output_tokens": 30,
+            "seconds": 3.56,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 7.746,
+        "llm_seconds": 7.54,
+        "input_tokens": 1648,
+        "output_tokens": 67
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "classes",
+        "types": [
+          "INSTANCE_OF",
+          "subClassOf"
+        ],
+        "names": []
+      },
+      "error": null,
+      "rows": [
+        {
+          "character": "Arwen"
+        },
+        {
+          "character": "Celeborn"
+        },
+        {
+          "character": "Elrond"
+        },
+        {
+          "character": "Galadriel"
+        },
+        {
+          "character": "Glorfindel"
+        },
+        {
+          "character": "Legolas"
+        }
+      ],
+      "answer": "The characters that are Elves are Arwen, Celeborn, Elrond, Galadriel, Glorfindel, and Legolas.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "INSTANCE_OF",
+          "subClassOf"
+        ],
+        "inferred_types": [],
+        "wikidata_types": [],
+        "text": "Provenance: EXPLICIT. From our own graph (explicit): INSTANCE_OF, subClassOf."
+      },
+      "final_answer": "The characters that are Elves are Arwen, Celeborn, Elrond, Galadriel, Glorfindel, and Legolas.\nProvenance: EXPLICIT. From our own graph (explicit): INSTANCE_OF, subClassOf.",
+      "id": 12,
+      "type": "Listing",
+      "gold_answer": "Arwen, Celeborn, Elrond, Galadriel, Glorfindel and Legolas.",
+      "expected_provenance": "explicit",
+      "provenance_ok": true,
+      "reference": "MATCH (c:Character)-[:INSTANCE_OF]->(:Class {label: 'Elf'}) RETURN c.name AS elf ORDER BY elf",
+      "reference_rows": [
+        {
+          "elf": "Arwen"
+        },
+        {
+          "elf": "Celeborn"
+        },
+        {
+          "elf": "Elrond"
+        },
+        {
+          "elf": "Galadriel"
+        },
+        {
+          "elf": "Glorfindel"
+        },
+        {
+          "elf": "Legolas"
+        }
+      ],
+      "seconds": 7.7,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Are there more Men or more Elves among the characters?",
+      "version": "v4",
+      "cypher": "MATCH (c:Character)-[:INSTANCE_OF]->(:Class)-[:subClassOf*0..]->(k:Class) WHERE k.label IN ['Man', 'Elf'] RETURN k.label AS race, count(DISTINCT c) AS count",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character)-[:INSTANCE_OF]->(:Class)-[:subClassOf*0..]->(k:Class) WHERE k.label IN ['Man', 'Elf'] RETURN k.label AS race, count(DISTINCT c) AS count",
+          "llm_cypher": "MATCH (c:Character)-[:INSTANCE_OF]->(:Class)-[:subClassOf*0..]->(k:Class) WHERE k.label IN ['Man', 'Elf'] RETURN k.label AS race, count(DISTINCT c) AS count",
+          "repaired": false,
+          "error": null,
+          "rows": 2
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1345,
+            "output_tokens": 50,
+            "seconds": 9.646,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 306,
+            "output_tokens": 23,
+            "seconds": 2.459,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 12.322,
+        "llm_seconds": 12.105,
+        "input_tokens": 1651,
+        "output_tokens": 73
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "classes",
+        "types": [
+          "INSTANCE_OF",
+          "subClassOf"
+        ],
+        "names": []
+      },
+      "error": null,
+      "rows": [
+        {
+          "race": "Elf",
+          "count": 6
+        },
+        {
+          "race": "Man",
+          "count": 12
+        }
+      ],
+      "answer": "There are more Men than Elves among the characters. There are 12 Men compared to 6 Elves.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "INSTANCE_OF",
+          "subClassOf"
+        ],
+        "inferred_types": [],
+        "wikidata_types": [],
+        "text": "Provenance: EXPLICIT. From our own graph (explicit): INSTANCE_OF, subClassOf."
+      },
+      "final_answer": "There are more Men than Elves among the characters. There are 12 Men compared to 6 Elves.\nProvenance: EXPLICIT. From our own graph (explicit): INSTANCE_OF, subClassOf.",
+      "id": 13,
+      "type": "Comparison",
+      "gold_answer": "More Men: 12 Men and 6 Elves.",
+      "expected_provenance": "explicit",
+      "provenance_ok": true,
+      "reference": "MATCH (c:Character) WHERE c.race IN ['Man', 'Elf'] RETURN c.race AS race, count(*) AS characters ORDER BY characters DESC",
+      "reference_rows": [
+        {
+          "race": "Man",
+          "characters": 12
+        },
+        {
+          "race": "Elf",
+          "characters": 6
+        }
+      ],
+      "seconds": 12.3,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Who was in more places, Aragorn or Théoden?",
+      "version": "v4",
+      "cypher": "MATCH (c:Character)\nWHERE c.name IN ['Aragorn', 'Théoden']\nOPTIONAL MATCH (c)-[:WAS_IN]->(p:Place)\nRETURN c.name AS character, count(DISTINCT p) AS places\nORDER BY places DESC",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character)\nWHERE c.name IN ['Aragorn', 'Théoden']\nOPTIONAL MATCH (c)-[:WAS_IN]->(p:Place)\nRETURN c.name AS character, count(DISTINCT p) AS places\nORDER BY places DESC",
+          "llm_cypher": "MATCH (c:Character)\nWHERE c.name IN ['Aragorn', 'Théoden']\nOPTIONAL MATCH (c)-[:WAS_IN]->(p:Place)\nRETURN c.name AS character, count(DISTINCT p) AS places\nORDER BY places DESC",
+          "repaired": false,
+          "error": null,
+          "rows": 2
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1327,
+            "output_tokens": 55,
+            "seconds": 7.376,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 327,
+            "output_tokens": 32,
+            "seconds": 4.214,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 11.798,
+        "llm_seconds": 11.59,
+        "input_tokens": 1654,
+        "output_tokens": 87
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "words of the question",
+        "types": [
+          "WAS_IN"
+        ],
+        "names": [
+          "Aragorn",
+          "Théoden"
+        ]
+      },
+      "error": null,
+      "rows": [
+        {
+          "character": "Aragorn",
+          "places": 8
+        },
+        {
+          "character": "Théoden",
+          "places": 5
+        }
+      ],
+      "answer": "Aragorn was in more places than Théoden. It is inferred that Aragorn was in 8 places, while Théoden was in 5 places.",
+      "provenance": {
+        "kind": "inferred",
+        "explicit_types": [],
+        "inferred_types": [
+          "WAS_IN"
+        ],
+        "wikidata_types": [],
+        "text": "Provenance: INFERRED. Inferred by our rules: WAS_IN (R3: took part in Event + TOOK_PLACE_IN + WITHIN (R2) => WAS_IN)."
+      },
+      "final_answer": "Aragorn was in more places than Théoden. It is inferred that Aragorn was in 8 places, while Théoden was in 5 places.\nProvenance: INFERRED. Inferred by our rules: WAS_IN (R3: took part in Event + TOOK_PLACE_IN + WITHIN (R2) => WAS_IN).",
+      "id": 14,
+      "type": "Comparison",
+      "gold_answer": "Aragorn: 8 places, against 5 for Théoden (inferred).",
+      "expected_provenance": "inferred",
+      "provenance_ok": true,
+      "reference": "MATCH (c:Character)-[:WAS_IN]->(p:Place) WHERE c.name IN ['Aragorn', 'Théoden'] RETURN c.name AS character, count(p) AS places ORDER BY places DESC",
+      "reference_rows": [
+        {
+          "character": "Aragorn",
+          "places": 8
+        },
+        {
+          "character": "Théoden",
+          "places": 5
+        }
+      ],
+      "seconds": 11.8,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Which battle had more fighters, Helm's Deep or the Pelennor Fields?",
+      "version": "v4",
+      "cypher": "MATCH (e:Event) WHERE e.name IN ['Battle of Helm\\'s Deep', 'Battle of the Pelennor Fields'] OPTIONAL MATCH (f)-[:FOUGHT_IN]->(e) RETURN e.name AS battle, count(f) AS fighters ORDER BY fighters DESC",
+      "attempts": [
+        {
+          "cypher": "MATCH (e:Event) WHERE e.name IN ['Battle of Helm\\'s Deep', 'Battle of the Pelennor Fields'] OPTIONAL MATCH (f)-[:FOUGHT_IN]->(e) RETURN e.name AS battle, count(f) AS fighters ORDER BY fighters DESC",
+          "llm_cypher": "MATCH (e:Event) WHERE e.name IN ['Battle of Helm\\'s Deep', 'Battle of the Pelennor Fields'] OPTIONAL MATCH (f)-[:FOUGHT_IN]->(e) RETURN e.name AS battle, count(f) AS fighters ORDER BY fighters DESC",
+          "repaired": false,
+          "error": null,
+          "rows": 2
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1568,
+            "output_tokens": 55,
+            "seconds": 19.406,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 325,
+            "output_tokens": 43,
+            "seconds": 2.523,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 22.313,
+        "llm_seconds": 21.929,
+        "input_tokens": 1893,
+        "output_tokens": 98
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "words of the question; classes",
+        "types": [
+          "BEARS",
+          "FOUGHT_IN",
+          "INSTANCE_OF",
+          "POSSESSED",
+          "WIELDS",
+          "subClassOf"
+        ],
+        "names": [
+          "Battle of Helm's Deep",
+          "Helm's Deep",
+          "Battle of the Pelennor Fields"
+        ]
+      },
+      "error": null,
+      "rows": [
+        {
+          "battle": "Battle of the Pelennor Fields",
+          "fighters": 6
+        },
+        {
+          "battle": "Battle of Helm's Deep",
+          "fighters": 4
+        }
+      ],
+      "answer": "The Battle of the Pelennor Fields had more fighters than the Battle of Helm's Deep. The Battle of the Pelennor Fields had 6 fighters, while the Battle of Helm's Deep had 4.",
+      "provenance": {
+        "kind": "explicit",
+        "explicit_types": [
+          "FOUGHT_IN"
+        ],
+        "inferred_types": [],
+        "wikidata_types": [],
+        "text": "Provenance: EXPLICIT. From our own graph (explicit): FOUGHT_IN."
+      },
+      "final_answer": "The Battle of the Pelennor Fields had more fighters than the Battle of Helm's Deep. The Battle of the Pelennor Fields had 6 fighters, while the Battle of Helm's Deep had 4.\nProvenance: EXPLICIT. From our own graph (explicit): FOUGHT_IN.",
+      "id": 15,
+      "type": "Comparison",
+      "gold_answer": "The Battle of the Pelennor Fields: 6 fighters, against 4 at Helm's Deep.",
+      "expected_provenance": "explicit",
+      "provenance_ok": true,
+      "reference": "MATCH (x)-[:FOUGHT_IN]->(e:Event) WHERE e.name IN ['Battle of Helm\\'s Deep', 'Battle of the Pelennor Fields'] RETURN e.name AS battle, count(x) AS fighters ORDER BY fighters DESC",
+      "reference_rows": [
+        {
+          "battle": "Battle of the Pelennor Fields",
+          "fighters": 6
+        },
+        {
+          "battle": "Battle of Helm's Deep",
+          "fighters": 4
+        }
+      ],
+      "seconds": 22.3,
+      "auto_check": {
+        "verdict": "match",
+        "coverage": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "question": "Which characters of the graph also appear in The Hobbit, according to Wikidata?",
+      "version": "v4",
+      "cypher": "MATCH (c:Character)-[r:APPEARS_IN]->(w:Work {name: 'The Hobbit'}) WHERE r.source = 'wikidata' OR r.wikidata_confirmed = true RETURN c.name AS character ORDER BY character",
+      "attempts": [
+        {
+          "cypher": "MATCH (c:Character)-[r:APPEARS_IN]->(w:Work {name: 'The Hobbit'}) WHERE r.source = 'wikidata' OR r.wikidata_confirmed = true RETURN c.name AS character ORDER BY character",
+          "llm_cypher": "MATCH (c:Character)-[r:APPEARS_IN]->(w:Work {name: 'The Hobbit'}) WHERE r.source = 'wikidata' OR r.wikidata_confirmed = true RETURN c.name AS character ORDER BY character",
+          "repaired": false,
+          "error": null,
+          "rows": 5
+        }
+      ],
+      "usage": {
+        "calls": [
+          {
+            "step": "text2cypher",
+            "input_tokens": 1406,
+            "output_tokens": 49,
+            "seconds": 8.142,
+            "token_count": "tiktoken estimate"
+          },
+          {
+            "step": "answer",
+            "input_tokens": 339,
+            "output_tokens": 36,
+            "seconds": 2.819,
+            "token_count": "tiktoken estimate"
+          }
+        ],
+        "total_seconds": 11.34,
+        "llm_seconds": 10.961,
+        "input_tokens": 1745,
+        "output_tokens": 85
+      },
+      "schema": {
+        "mode": "pruned",
+        "reason": "words of the question",
+        "types": [
+          "APPEARS_IN"
+        ],
+        "names": [
+          "The Hobbit"
+        ]
+      },
+      "error": null,
+      "rows": [
+        {
+          "character": "Bilbo Baggins"
+        },
+        {
+          "character": "Elrond"
+        },
+        {
+          "character": "Gandalf"
+        },
+        {
+          "character": "Gollum"
+        },
+        {
+          "character": "Sauron"
+        }
+      ],
+      "answer": "According to Wikidata, the characters that also appear in The Hobbit are Bilbo Baggins, Elrond, Gandalf, Gollum, and Sauron.",
+      "provenance": {
+        "kind": "wikidata",
+        "explicit_types": [],
+        "inferred_types": [],
+        "wikidata_types": [
+          "APPEARS_IN"
+        ],
+        "text": "Provenance: WIKIDATA. According to Wikidata (external source): APPEARS_IN."
+      },
+      "final_answer": "According to Wikidata, the characters that also appear in The Hobbit are Bilbo Baggins, Elrond, Gandalf, Gollum, and Sauron.\nProvenance: WIKIDATA. According to Wikidata (external source): APPEARS_IN.",
+      "id": 16,
+      "type": "Wikidata",
+      "gold_answer": "According to Wikidata (P1441 present in work): Bilbo Baggins, Elrond, Gandalf, Gollum and Sauron.",
+      "expected_provenance": "wikidata",
+      "provenance_ok": true,
+      "reference": "MATCH (c:Character)-[r:APPEARS_IN {source: 'wikidata'}]->(:Work {name: 'The Hobbit'}) RETURN c.name AS character, c.wikidata_id AS qid ORDER BY character",
+      "reference_rows": [
+        {
+          "character": "Bilbo Baggins",
+          "qid": "Q185737"
+        },
+        {
+          "character": "Elrond",
+          "qid": "Q208426"
+        },
+        {
+          "character": "Gandalf",
+          "qid": "Q177499"
+        },
+        {
+          "character": "Gollum",
+          "qid": "Q15007"
+        },
+        {
+          "character": "Sauron",
+          "qid": "Q2281"
+        }
+      ],
+      "seconds": 11.3,
+      "auto_check": {
+        "verdict": "partial",
+        "coverage": 0.5,
+        "missing": [
+          "q15007",
+          "q177499",
+          "q185737",
+          "q208426",
+          "q2281"
+        ]
+      }
+    }
+  ]
+}

@@ -1,73 +1,22 @@
-"""Task 3 - Test questions, reference queries and the test runner.
+"""Final project, Task 4 - Test runner.
 
-12 questions, 7 question types. Each has a hand-written reference query
-(checked on the graph); the chatbot's result is compared with it
-automatically (graphrag.auto_check) to help the error analysis. The final
-correct / wrong verdict in the report is still decided by a person.
+The 16 questions, gold answers and reference queries are in evaluation/test_set.json (written by
+part A and B). The chatbot's rows are compared with those of the reference query automatically
+(graphrag.auto_check). This only helps the error analysis: the final verdict on each answer
+(correct / incomplete / wrong) is decided by a person, against the gold answer.
+
+The 12 questions of Assignment 4 were written for the old graph (32 nodes). They are in the git
+history of this file; their results stay in results/test_results*.json.
 """
 import datetime
 import json
 import re
 import time
 
+from compare_schema import load_questions
 from graphrag import auto_check
 
-QUESTIONS = [
-    {"id": 1, "type": "Entity information", "expected": "explicit",
-     "accept": ["explicit + inferred"],  # an answer that also lists his (inferred) companions is fine
-     "question": "Who is Aragorn?",
-     "reference": "MATCH (c:Character {name: 'Aragorn'}) "
-                  "OPTIONAL MATCH (c)-[:MEMBER_OF]->(g:Group) "
-                  "RETURN c.name AS name, c.race AS race, c.alias AS alias, collect(g.name) AS member_of"},
-    {"id": 2, "type": "Entity information", "expected": "explicit",
-     "question": "What do we know about the One Ring?",
-     "reference": "MATCH (r:Artifact {name: 'One Ring'}) "
-                  "OPTIONAL MATCH (r)-[:FORGED_IN]->(p:Place) "
-                  "OPTIONAL MATCH (c:Character)-[rel]->(r) "
-                  "RETURN r.name AS artifact, r.type AS type, p.name AS forged_in, "
-                  "collect(c.name) AS characters"},
-    {"id": 3, "type": "Relationship", "expected": "explicit + inferred",
-     "question": "What is the relationship between Sam and Frodo?",
-     "reference": "MATCH (:Character {name: 'Samwise Gamgee'})-[r]-(:Character {name: 'Frodo Baggins'}) "
-                  "RETURN type(r) AS relation"},
-    {"id": 4, "type": "Relationship", "expected": "inferred",
-     "question": "Are Legolas and Gimli companions?",
-     "reference": "MATCH (:Character {name: 'Legolas'})-[r:COMPANION_OF]-(:Character {name: 'Gimli'}) "
-                  "RETURN count(r) > 0 AS are_companions"},
-    {"id": 5, "type": "Path-finding", "expected": "explicit",
-     "question": "How can one get from the Shire to Mordor?",
-     "reference": "MATCH p = (:Place {name: 'The Shire'})-[:ROUTE_TO*]->(:Place {name: 'Mordor'}) "
-                  "RETURN [n IN nodes(p) | n.name] AS route"},
-    {"id": 6, "type": "Path-finding", "expected": "explicit",
-     "question": "How is Bilbo connected to Mordor?",
-     "reference": "MATCH p = shortestPath((:Character {name: 'Bilbo Baggins'})-[*]-(:Place {name: 'Mordor'})) "
-                  "WHERE none(n IN nodes(p) WHERE n:Resource) "
-                  "RETURN [n IN nodes(p) | n.name] AS nodes, [r IN relationships(p) | type(r)] AS relations"},
-    {"id": 7, "type": "Listing", "expected": "inferred",
-     "question": "Who are Gimli's companions?",
-     "reference": "MATCH (:Character {name: 'Gimli'})-[:COMPANION_OF]-(c:Character) "
-                  "RETURN c.name AS companion ORDER BY companion"},
-    {"id": 8, "type": "Listing", "expected": "explicit",
-     "question": "Which members of the Fellowship are Hobbits?",
-     "reference": "MATCH (c:Character {race: 'Hobbit'})-[:MEMBER_OF]->(:Group {name: 'Fellowship of the Ring'}) "
-                  "RETURN c.name AS hobbit ORDER BY hobbit"},
-    {"id": 9, "type": "Comparison", "expected": "explicit",
-     "question": "Are there more Hobbits or Men in the Fellowship?",
-     "reference": "MATCH (c:Character)-[:MEMBER_OF]->(:Group {name: 'Fellowship of the Ring'}) "
-                  "WHERE c.race IN ['Hobbit', 'Man'] RETURN c.race AS race, count(*) AS members"},
-    {"id": 10, "type": "Comparison", "expected": "inferred",
-     "question": "Who has more companions, Frodo or Gandalf?",
-     "reference": "MATCH (c:Character)-[:COMPANION_OF]-(x:Character) "
-                  "WHERE c.name IN ['Frodo Baggins', 'Gandalf'] "
-                  "RETURN c.name AS character, count(DISTINCT x) AS companions"},
-    {"id": 11, "type": "Aggregation (ontology)", "expected": "explicit",
-     "question": "How many characters are in the graph, and of which kinds?",
-     "reference": "MATCH (n)-[:INSTANCE_OF]->(k:Class)-[:subClassOf*0..]->(:Class {label: 'Character'}) "
-                  "RETURN k.label AS kind, count(n) AS characters ORDER BY characters DESC"},
-    {"id": 12, "type": "Out-of-graph", "expected": "none",
-     "question": "Who killed Boromir?",
-     "reference": None},  # the graph has no such fact: the bot must say so, not invent it
-]
+QUESTIONS = [{**q, "reference": q["reference_cypher"], "expected": q["provenance"]} for q in load_questions()]
 
 
 class ReferenceLLM:
@@ -86,15 +35,26 @@ class ReferenceLLM:
         return self.by_question.get(question) or "MATCH (n:Character {name: 'nobody'}) RETURN n.name AS name"
 
 
-def run_tests(bot, versions=("v1", "v2", "v3"), questions=QUESTIONS, pause=0.0):
-    results = []
+def run_tests(bot, versions=("v4",), questions=QUESTIONS, pause=0.0, done=None):
+    """done: results of a run that stopped early (LLM not reachable); its answers are kept as they are
+    and only the missing questions are asked."""
+    results = list(done or [])
+    answered = {(r["version"], r["id"]) for r in results}
     for version in versions:
         for q in questions:
+            if (version, q["id"]) in answered:
+                continue
             ref_rows = bot.run_query(q["reference"])[1] if q["reference"] else []
             t0 = time.time()
-            res = bot.ask(q["question"], version=version)
-            res.update({"id": q["id"], "type": q["type"], "expected_provenance": q["expected"],
-                        "accepted_provenance": [q["expected"]] + q.get("accept", []),
+            try:
+                res = bot.ask(q["question"], version=version)
+            except Exception as e:  # noqa: BLE001  keep the answers we already have (e.g. LLM quota reached)
+                print(f"[{version}] stopped at Q{q['id']}: {type(e).__name__}: {str(e)[:200]}")
+                return results
+            res.update({"id": q["id"], "type": q["type"], "gold_answer": q["gold_answer"],
+                        "expected_provenance": q["expected"],
+                        # more detail than the gold answer is allowed, so more origins are too
+                        "provenance_ok": q["expected"] in res["provenance"]["kind"].split(" + "),
                         "reference": q["reference"], "reference_rows": ref_rows,
                         "seconds": round(time.time() - t0, 1)})
             if q["reference"]:
@@ -130,14 +90,14 @@ def save_results(results, meta, json_path="test_results.json", md_path="test_res
         json.dump(payload, f, ensure_ascii=False, indent=2)
     lines = [f"# Test results - {meta.get('provider')} / {meta.get('model') or 'default model'} - "
              f"{meta.get('date')}", "", summary(results), "",
-             "| # | Prompt | Type | Question | Generated Cypher (final) | Attempts | Raw result | Answer | "
-             "Provenance | Auto-check |", "|---|---|---|---|---|---|---|---|---|---|"]
+             "| # | Prompt | Type | Question | Gold answer | Chatbot answer | Provenance (expected) | Auto-check | "
+             "Attempts | Generated Cypher (final) | Raw result |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in results:
         rows = json.dumps(r["rows"], ensure_ascii=False)
         lines.append("| " + " | ".join([
-            str(r["id"]), r["version"], r["type"], _cell(r["question"]), "`" + _cell(r["cypher"]) + "`",
-            str(len(r["attempts"])), _cell(rows, 250), _cell(r["answer"]),
-            r["provenance"]["kind"], r["auto_check"]["verdict"]]) + " |")
+            str(r["id"]), r["version"], r["type"], _cell(r["question"]), _cell(r["gold_answer"]), _cell(r["answer"]),
+            f"{r['provenance']['kind']} ({r['expected_provenance']})", r["auto_check"]["verdict"],
+            str(len(r["attempts"])), "`" + _cell(r["cypher"]) + "`", _cell(rows, 250)]) + " |")
     lines += ["", "## Queries that failed or were corrected", ""]
     for r in results:
         noted = any(a.get("note") for a in r["attempts"])
