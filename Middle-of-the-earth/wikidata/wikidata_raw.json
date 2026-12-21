@@ -1,0 +1,3830 @@
+{
+  "properties": {
+    "Q79734": {
+      "node": "Middle-earth",
+      "description": "fictional continent in Arda",
+      "aliases": [
+        "Dark Lands",
+        "Endor",
+        "Endóre",
+        "Ennor",
+        "Ennorath",
+        "Great Lands",
+        "Hither Lands",
+        "Middle Earth",
+        "Middle-Earth"
+      ],
+      "instance_of": [
+        "fictional continent"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Children of Húrin",
+        "The History of Middle-earth",
+        "The Hobbit",
+        "The Lord of the Rings",
+        "The Silmarillion",
+        "Unfinished Tales"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q309019",
+        "Q331651",
+        "Q334335",
+        "Q334750",
+        "Q74287",
+        "Q79762"
+      ]
+    },
+    "Q177329": {
+      "node": "Frodo Baggins",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "Hobbit",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Lord of the Rings",
+        "The Lord of the Rings",
+        "The Silmarillion"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q79762",
+        "Q905691"
+      ]
+    },
+    "Q177499": {
+      "node": "Gandalf",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Gandalf the Grey",
+        "Gandalf the White",
+        "Grey Pilgrim",
+        "Incánus",
+        "Mithrandir",
+        "Olorin",
+        "Olórin",
+        "Tharkûn",
+        "The White Rider"
+      ],
+      "instance_of": [
+        "Istari",
+        "Maiar",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "The Fellowship of the Ring",
+        "The Hobbit",
+        "The Lord of the Rings",
+        "The Silmarillion",
+        "The Two Towers"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q208002",
+        "Q332388",
+        "Q74287",
+        "Q79762"
+      ]
+    },
+    "Q180322": {
+      "node": "Aragorn",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Strider"
+      ],
+      "instance_of": [
+        "fictional human",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Lord of the Rings",
+        "The Silmarillion"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q334335",
+        "Q79762"
+      ]
+    },
+    "Q185737": {
+      "node": "Bilbo Baggins",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Bilbo"
+      ],
+      "instance_of": [
+        "Hobbit",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Fellowship of the Ring",
+        "The Hobbit",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q208002",
+        "Q334335",
+        "Q74287"
+      ]
+    },
+    "Q202886": {
+      "node": "Mordor",
+      "description": "fictional country in Middle-earth",
+      "aliases": [
+        "Black Land",
+        "Land of Shadow",
+        "Nargûn"
+      ],
+      "instance_of": [
+        "fictional country"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Akallabêth",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q331142"
+      ]
+    },
+    "Q204274": {
+      "node": "Galadriel",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth elf",
+        "film character",
+        "television character"
+      ],
+      "gender": [
+        "female"
+      ],
+      "present_in_work": [
+        "The Hobbit trilogy",
+        "The Lord of the Rings",
+        "The Lord of the Rings: The Rings of Power",
+        "The Silmarillion",
+        "Unfinished Tales"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q309019",
+        "Q59149852",
+        "Q74331",
+        "Q79762"
+      ]
+    },
+    "Q206018": {
+      "node": "Arwen",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Arwen Evenstar",
+        "Arwen Undómiel",
+        "Evenstar",
+        "Undómiel"
+      ],
+      "instance_of": [
+        "film character",
+        "half-elven",
+        "literary character"
+      ],
+      "gender": [
+        "female"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q334335"
+      ]
+    },
+    "Q206324": {
+      "node": "Isildur",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth man",
+        "film character",
+        "television character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Lord of the Rings",
+        "The Lord of the Rings: The Rings of Power",
+        "The Silmarillion"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q190214",
+        "Q334335",
+        "Q378913",
+        "Q59149852",
+        "Q79762"
+      ]
+    },
+    "Q206818": {
+      "node": "Gimli",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth dwarf",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q334335"
+      ]
+    },
+    "Q208426": {
+      "node": "Elrond",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "film character",
+        "half-elven",
+        "literary character",
+        "television character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Hobbit",
+        "The Lord of the Rings",
+        "The Silmarillion",
+        "Unfinished Tales"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q309019",
+        "Q334335",
+        "Q74287",
+        "Q79762"
+      ]
+    },
+    "Q213480": {
+      "node": "Legolas",
+      "description": "fictional elf from Tolkien's legendarium",
+      "aliases": [
+        "Greenleaf",
+        "Legolas Greenleaf"
+      ],
+      "instance_of": [
+        "Middle-earth elf",
+        "fictional prince",
+        "film character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q213586": {
+      "node": "Gondor",
+      "description": "fictional country in Middle-earth",
+      "aliases": [],
+      "instance_of": [
+        "fictional country"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Lord of the Rings",
+        "The Silmarillion",
+        "Unfinished Tales"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q309019",
+        "Q334335",
+        "Q79762"
+      ]
+    },
+    "Q216489": {
+      "node": "Saruman",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Curunír",
+        "Saruman of Many Colors",
+        "Saruman the White"
+      ],
+      "instance_of": [
+        "Istari",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "The Lord of the Rings",
+        "The Lord of the Rings: The Two Towers",
+        "The Silmarillion",
+        "Unfinished Tales"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q2353071",
+        "Q309019",
+        "Q79762"
+      ]
+    },
+    "Q2281": {
+      "node": "Sauron",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Annatar",
+        "Artano",
+        "Aulendil",
+        "Gorthaur",
+        "Lord of the Rings",
+        "Mairon",
+        "Necromancer"
+      ],
+      "instance_of": [
+        "Maiar",
+        "film character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Hobbit",
+        "The Lord of the Rings",
+        "The Silmarillion",
+        "Unfinished Tales"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q309019",
+        "Q334335",
+        "Q74287",
+        "Q79762"
+      ]
+    },
+    "Q15007": {
+      "node": "Gollum",
+      "description": "fictional character from The Hobbit",
+      "aliases": [
+        "Smeagol"
+      ],
+      "instance_of": [
+        "CGI character",
+        "Hobbit",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "The Hobbit",
+        "The Lord of the Rings",
+        "The Lord of the Rings: Gollum"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q74287",
+        "Q93235255"
+      ]
+    },
+    "Q19852": {
+      "node": "One Ring",
+      "description": "fictional object from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Ash nazg",
+        "Isildur's Bane",
+        "Master-ring",
+        "My precious",
+        "One Ring to rule them all",
+        "the One Ring"
+      ],
+      "instance_of": [
+        "fictional ring",
+        "plot device"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "Of the Rings of Power and the Third Age",
+        "The Hobbit",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q331226",
+        "Q334335",
+        "Q74287"
+      ]
+    },
+    "Q20149": {
+      "node": "Narsil",
+      "description": "sword from The Lord of the Rings series",
+      "aliases": [],
+      "instance_of": [
+        "fictional sword"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q20152": {
+      "node": "Sting",
+      "description": "artefact from J. R. R. Tolkien's fantasy universe",
+      "aliases": [],
+      "instance_of": [
+        "fictional dagger"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Hobbit",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q74287"
+      ]
+    },
+    "Q46854": {
+      "node": "Moria",
+      "description": "fictional country in Middle-earth",
+      "aliases": [
+        "Hadhodrond",
+        "Khazad-dûm"
+      ],
+      "instance_of": [
+        "fictional country",
+        "fictional underground location"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings",
+        "The Silmarillion"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q79762"
+      ]
+    },
+    "Q2396866": {
+      "node": "Amon Hen",
+      "description": "fictional place",
+      "aliases": [],
+      "instance_of": [
+        "fictional hill"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q2472094": {
+      "node": "Ring of Barahir",
+      "description": "fictional object from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Ring of Felagund"
+      ],
+      "instance_of": [
+        "fictional object"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Beren and Lúthien",
+        "The Lord of the Rings",
+        "The Silmarillion"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q4355253",
+        "Q79762"
+      ]
+    },
+    "Q216605": {
+      "node": "Éomer",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Éomer Éadig"
+      ],
+      "instance_of": [
+        "Middle-earth man",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q334335"
+      ]
+    },
+    "Q218728": {
+      "node": "The Shire",
+      "description": "fictional region in Middle-earth",
+      "aliases": [
+        "Shire"
+      ],
+      "instance_of": [
+        "fictional country",
+        "fictional geographic region"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Hobbit",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q334335",
+        "Q74287"
+      ]
+    },
+    "Q219473": {
+      "node": "Samwise Gamgee",
+      "description": "Hobbit from the Tolkien universe",
+      "aliases": [
+        "Sam",
+        "Sam Gamgee",
+        "Samwise"
+      ],
+      "instance_of": [
+        "Hobbit",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q219493": {
+      "node": "Pippin Took",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Peregrin",
+        "Pippin",
+        "Pippin Took"
+      ],
+      "instance_of": [
+        "Hobbit",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Fellowship of the Ring",
+        "The Lord of the Rings",
+        "The Return of the King"
+      ],
+      "work_qids": [
+        "Q115285",
+        "Q15228",
+        "Q208002",
+        "Q334335"
+      ]
+    },
+    "Q219498": {
+      "node": "Merry Brandybuck",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Meriadoc",
+        "Merry",
+        "Merry Brandybuck"
+      ],
+      "instance_of": [
+        "Hobbit",
+        "film character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Fellowship of the Ring",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q208002",
+        "Q334335"
+      ]
+    },
+    "Q219504": {
+      "node": "Boromir",
+      "description": "fictional character",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth man",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q220110": {
+      "node": "Rohan",
+      "description": "fictional country in Middle-earth",
+      "aliases": [
+        "Riddermark"
+      ],
+      "instance_of": [
+        "fictional country"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings",
+        "The Silmarillion"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q79762"
+      ]
+    },
+    "Q223468": {
+      "node": "Faramir",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth man",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q334335"
+      ]
+    },
+    "Q308659": {
+      "node": "Lothlórien",
+      "description": "fictional country in Middle-earth",
+      "aliases": [
+        "Lórien",
+        "Lórinand"
+      ],
+      "instance_of": [
+        "fictional country",
+        "fictional forest"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings",
+        "Unfinished Tales"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q309019"
+      ]
+    },
+    "Q308657": {
+      "node": "Minas Tirith",
+      "description": "fictional city in Middle-earth",
+      "aliases": [
+        "Minas Anor",
+        "Mundburg"
+      ],
+      "instance_of": [
+        "Middle-earth locality",
+        "fictional capital city"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q334335"
+      ]
+    },
+    "Q308661": {
+      "node": "Nazgûl",
+      "description": "character group from J. R. R. Tolkien's legendarium",
+      "aliases": [
+        "Black Riders",
+        "Dark Riders",
+        "Nine Riders",
+        "Ring-wraiths",
+        "Ringwraiths",
+        "the Nine"
+      ],
+      "instance_of": [
+        "group of fictional characters"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q308813": {
+      "node": "Théoden",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Théoden Ednew"
+      ],
+      "instance_of": [
+        "Middle-earth man",
+        "film character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q334335"
+      ]
+    },
+    "Q559524": {
+      "node": "Lord of the Nazgûl",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Black Captain",
+        "Lord of the Nazgûl",
+        "The Witch-king of Angmar",
+        "Witch-king"
+      ],
+      "instance_of": [
+        "Nazgûl",
+        "film character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q334335"
+      ]
+    },
+    "Q716565": {
+      "node": "Éowyn",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Dernhelm"
+      ],
+      "instance_of": [
+        "Middle-earth man",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "female"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q334335"
+      ]
+    },
+    "Q717079": {
+      "node": "Isengard",
+      "description": "large fortress in J. R. R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "fictional castle"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q718380": {
+      "node": "Denethor",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Denethor II"
+      ],
+      "instance_of": [
+        "Middle-earth man",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q334335"
+      ]
+    },
+    "Q719208": {
+      "node": "Celeborn",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth elf",
+        "film character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "The Lord of the Rings",
+        "The Silmarillion"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q79762"
+      ]
+    },
+    "Q748450": {
+      "node": "Gríma Wormtongue",
+      "description": "Lord of the Rings character",
+      "aliases": [
+        "Grima Wormtongue"
+      ],
+      "instance_of": [
+        "Middle-earth man",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q753773": {
+      "node": "Glorfindel",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth elf"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "The Lord of the Rings",
+        "The Silmarillion"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q79762"
+      ]
+    },
+    "Q754477": {
+      "node": "Treebeard",
+      "description": "Ent from Middle-earth",
+      "aliases": [
+        "Fangorn"
+      ],
+      "instance_of": [
+        "Ent",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q901288": {
+      "node": "Weathertop",
+      "description": "fictional hill in Middle-earth",
+      "aliases": [
+        "Amon Sûl"
+      ],
+      "instance_of": [
+        "fictional hill"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Hobbit",
+        "The Lord of the Rings",
+        "The Silmarillion"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q334335",
+        "Q74287",
+        "Q79762"
+      ]
+    },
+    "Q1089103": {
+      "node": "Bag End",
+      "description": "Middle-earth",
+      "aliases": [],
+      "instance_of": [
+        "smial"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Hobbit",
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q74287"
+      ]
+    },
+    "Q1234661": {
+      "node": "Shelob",
+      "description": "fictional character in The Lord of the Rings",
+      "aliases": [],
+      "instance_of": [
+        "Great Spider",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "female organism"
+      ],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q1417506": {
+      "node": "Fangorn Forest",
+      "description": "forest located in the fictional world of Middle-earth, home of the Ents",
+      "aliases": [],
+      "instance_of": [
+        "fictional forest"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q1641279": {
+      "node": "Helm's Deep",
+      "description": "Middle-earth",
+      "aliases": [],
+      "instance_of": [
+        "fictional canyon"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q1752756": {
+      "node": "Ithilien",
+      "description": "fictional place in Middle-earth",
+      "aliases": [],
+      "instance_of": [
+        "fictional geographic region"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q1764229": {
+      "node": "Battle of Helm's Deep",
+      "description": "fictional battle",
+      "aliases": [
+        "Battle of Helm's Deep",
+        "Battle of the Helm's Deep"
+      ],
+      "instance_of": [
+        "fictional battle"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q1781719": {
+      "node": "Orthanc",
+      "description": "Middle-earth",
+      "aliases": [],
+      "instance_of": [
+        "fictional tower"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q1798461": {
+      "node": "Rohirrim",
+      "description": "fictional people from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Eorlingas"
+      ],
+      "instance_of": [
+        "Middle-earth people"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Lord of the Rings",
+        "Unfinished Tales"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q309019",
+        "Q334335"
+      ]
+    },
+    "Q1995792": {
+      "node": "Black Gate",
+      "description": "fictional gate in Middle-earth",
+      "aliases": [
+        "Black Gate",
+        "Black gate"
+      ],
+      "instance_of": [
+        "fictional gate"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q2069869": {
+      "node": "Edoras",
+      "description": "fictional city in Middle-earth",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth locality",
+        "fictional capital city"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings",
+        "Unfinished Tales"
+      ],
+      "work_qids": [
+        "Q15228",
+        "Q309019"
+      ]
+    },
+    "Q2071479": {
+      "node": "Fellowship of the Ring",
+      "description": "fictional group from J. R. R. Tolkien's The Lord of the Rings",
+      "aliases": [
+        "Company of the Ring",
+        "the Fellowship of the Ring"
+      ],
+      "instance_of": [
+        "fictional organization",
+        "group of fictional characters"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q2249758": {
+      "node": "Balrog",
+      "description": "Balrog of Moria",
+      "aliases": [
+        "Flame of Udun",
+        "Flame of Udûn",
+        "Nameless Terror"
+      ],
+      "instance_of": [
+        "Balrogs"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q2266196": {
+      "node": "Cirith Ungol",
+      "description": "fictional mountain pass",
+      "aliases": [
+        "Shelob’s Lair"
+      ],
+      "instance_of": [
+        "fictional mountain pass"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q2487902": {
+      "node": "Gilraen",
+      "description": "character in the fantasy universe of The Lord of the Rings",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth man"
+      ],
+      "gender": [
+        "female"
+      ],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q2862943": {
+      "node": "Dead Men of Dunharrow",
+      "description": "",
+      "aliases": [],
+      "instance_of": [
+        "group of fictional characters"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q7476340": {
+      "node": "Rosie Cotton",
+      "description": "fictional character",
+      "aliases": [
+        "Rose Gardner",
+        "Rosie Cotton",
+        "Rosie Gardner"
+      ],
+      "instance_of": [
+        "Hobbit",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "female"
+      ],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q14917772": {
+      "node": "Andúril",
+      "description": "sword from The Lord of the Rings series",
+      "aliases": [
+        "Flame of the West",
+        "Sword Reforged"
+      ],
+      "instance_of": [
+        "fictional sword"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q15228"
+      ]
+    },
+    "Q2631743": {
+      "node": "Council of Elrond",
+      "description": "meeting in the Lord of the Rings",
+      "aliases": [
+        "The Council of Elrond"
+      ],
+      "instance_of": [
+        "chapter",
+        "fictional occurrence"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "The Fellowship of the Ring"
+      ],
+      "work_qids": [
+        "Q208002"
+      ]
+    },
+    "Q719736": {
+      "node": "Elendil",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Elendil Voronda",
+        "Elendil the Tall",
+        "Nimruzîr"
+      ],
+      "instance_of": [
+        "Dúnedain",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Silmarillion"
+      ],
+      "work_qids": [
+        "Q334335",
+        "Q79762"
+      ]
+    },
+    "Q982944": {
+      "node": "Mount Doom",
+      "description": "fictional volcano in Middle-earth",
+      "aliases": [
+        "Amon Amarth",
+        "Orodruin"
+      ],
+      "instance_of": [
+        "fictional volcano"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Silmarillion"
+      ],
+      "work_qids": [
+        "Q334335",
+        "Q79762"
+      ]
+    },
+    "Q2068026": {
+      "node": "Arathorn II",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [
+        "Arathorn"
+      ],
+      "instance_of": [
+        "Middle-earth man"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Silmarillion"
+      ],
+      "work_qids": [
+        "Q334335",
+        "Q79762"
+      ]
+    },
+    "Q213223": {
+      "node": "Arnor",
+      "description": "fictional country in Middle-earth",
+      "aliases": [
+        "Northern Kingdom"
+      ],
+      "instance_of": [
+        "fictional country"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "The Silmarillion",
+        "Unfinished Tales"
+      ],
+      "work_qids": [
+        "Q309019",
+        "Q334335",
+        "Q79762"
+      ]
+    },
+    "Q218562": {
+      "node": "Rivendell",
+      "description": "fictional city in Middle-earth",
+      "aliases": [
+        "Imladris"
+      ],
+      "instance_of": [
+        "Middle-earth locality",
+        "fictional city-state"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "Unfinished Tales"
+      ],
+      "work_qids": [
+        "Q309019",
+        "Q334335"
+      ]
+    },
+    "Q1800282": {
+      "node": "Grey Havens",
+      "description": "fictional port settlement in Middle-earth",
+      "aliases": [
+        "Mithlond"
+      ],
+      "instance_of": [
+        "Middle-earth locality"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings",
+        "Unfinished Tales"
+      ],
+      "work_qids": [
+        "Q309019",
+        "Q334335"
+      ]
+    },
+    "Q513414": {
+      "node": "Dead Marshes",
+      "description": "fictional marsh from Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "fictional marsh"
+      ],
+      "gender": [],
+      "present_in_work": [],
+      "work_qids": []
+    },
+    "Q931519": {
+      "node": "Battle of the Pelennor Fields",
+      "description": "fictional battle",
+      "aliases": [
+        "Battle of Pelennor Fields"
+      ],
+      "instance_of": [
+        "fictional battle"
+      ],
+      "gender": [],
+      "present_in_work": [],
+      "work_qids": []
+    },
+    "Q2070581": {
+      "node": "Battle of the Morannon",
+      "description": "Fictional battle in The Lord of the Rings by J. R. R. Tolkien",
+      "aliases": [],
+      "instance_of": [
+        "fictional battle"
+      ],
+      "gender": [],
+      "present_in_work": [],
+      "work_qids": []
+    },
+    "Q2292830": {
+      "node": "Rangers of the North",
+      "description": "Human group from J. R. R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth people"
+      ],
+      "gender": [],
+      "present_in_work": [],
+      "work_qids": []
+    },
+    "Q2339170": {
+      "node": "Emyn Muil",
+      "description": "fictional mountain in J.R.R. Tolkien's Middle-earth",
+      "aliases": [],
+      "instance_of": [
+        "fictional mountain"
+      ],
+      "gender": [],
+      "present_in_work": [],
+      "work_qids": []
+    },
+    "Q3744329": {
+      "node": "Phial of Galadriel",
+      "description": "fictional object",
+      "aliases": [
+        "Star-glass"
+      ],
+      "instance_of": [
+        "fictional object",
+        "vial"
+      ],
+      "gender": [],
+      "present_in_work": [],
+      "work_qids": []
+    },
+    "Q5173143": {
+      "node": "Corsairs of Umbar",
+      "description": "human people from J. R. R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth people"
+      ],
+      "gender": [],
+      "present_in_work": [],
+      "work_qids": []
+    },
+    "Q6667893": {
+      "node": "Ents",
+      "description": "tree-ish race from J. R. R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth race"
+      ],
+      "gender": [],
+      "present_in_work": [],
+      "work_qids": []
+    },
+    "Q7515806": {
+      "node": "Uruk-hai",
+      "description": "Orcish race from J. R. R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth race"
+      ],
+      "gender": [],
+      "present_in_work": [],
+      "work_qids": []
+    },
+    "Q10380801": {
+      "node": "Undying Lands",
+      "description": "",
+      "aliases": [],
+      "instance_of": [
+        "fictional geographic region"
+      ],
+      "gender": [],
+      "present_in_work": [],
+      "work_qids": []
+    },
+    "Q724417": {
+      "node": "Palantír",
+      "description": "fictional object from J.R.R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "class of fictional entities"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q334335"
+      ]
+    },
+    "Q731638": {
+      "node": "Bree",
+      "description": "fictional village in Middle-earth",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth locality"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q334335"
+      ]
+    },
+    "Q1632303": {
+      "node": "Eldarion",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "Middle-earth man",
+        "film character",
+        "literary character"
+      ],
+      "gender": [
+        "male"
+      ],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q334335"
+      ]
+    },
+    "Q1646073": {
+      "node": "War of the Ring",
+      "description": "fictional war from J.R.R. Tolkien's legendarium",
+      "aliases": [],
+      "instance_of": [
+        "fictional war"
+      ],
+      "gender": [],
+      "present_in_work": [
+        "Appendices of The Lord of the Rings"
+      ],
+      "work_qids": [
+        "Q334335"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "source": "Eldarion",
+      "source_qid": "Q1632303",
+      "property": "P22",
+      "property_label": "father",
+      "target": "Aragorn",
+      "target_qid": "Q180322"
+    },
+    {
+      "source": "Eldarion",
+      "source_qid": "Q1632303",
+      "property": "P25",
+      "property_label": "mother",
+      "target": "Arwen",
+      "target_qid": "Q206018"
+    },
+    {
+      "source": "Arathorn II",
+      "source_qid": "Q2068026",
+      "property": "P40",
+      "property_label": "child",
+      "target": "Aragorn",
+      "target_qid": "Q180322"
+    },
+    {
+      "source": "Gilraen",
+      "source_qid": "Q2487902",
+      "property": "P40",
+      "property_label": "child",
+      "target": "Aragorn",
+      "target_qid": "Q180322"
+    },
+    {
+      "source": "Elrond",
+      "source_qid": "Q208426",
+      "property": "P40",
+      "property_label": "child",
+      "target": "Arwen",
+      "target_qid": "Q206018"
+    },
+    {
+      "source": "Mordor",
+      "source_qid": "Q202886",
+      "property": "P30",
+      "property_label": "continent",
+      "target": "Middle-earth",
+      "target_qid": "Q79734"
+    },
+    {
+      "source": "Rohan",
+      "source_qid": "Q220110",
+      "property": "P30",
+      "property_label": "continent",
+      "target": "Middle-earth",
+      "target_qid": "Q79734"
+    },
+    {
+      "source": "Arwen",
+      "source_qid": "Q206018",
+      "property": "P26",
+      "property_label": "spouse",
+      "target": "Aragorn",
+      "target_qid": "Q180322"
+    },
+    {
+      "source": "Celeborn",
+      "source_qid": "Q719208",
+      "property": "P26",
+      "property_label": "spouse",
+      "target": "Galadriel",
+      "target_qid": "Q204274"
+    },
+    {
+      "source": "Aragorn",
+      "source_qid": "Q180322",
+      "property": "P26",
+      "property_label": "spouse",
+      "target": "Arwen",
+      "target_qid": "Q206018"
+    },
+    {
+      "source": "Gondor",
+      "source_qid": "Q213586",
+      "property": "P112",
+      "property_label": "founder",
+      "target": "Isildur",
+      "target_qid": "Q206324"
+    },
+    {
+      "source": "Mordor",
+      "source_qid": "Q202886",
+      "property": "P35",
+      "property_label": "head of state",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Lothlórien",
+      "source_qid": "Q308659",
+      "property": "P47",
+      "property_label": "shares border with",
+      "target": "Moria",
+      "target_qid": "Q46854"
+    },
+    {
+      "source": "Gondor",
+      "source_qid": "Q213586",
+      "property": "P47",
+      "property_label": "shares border with",
+      "target": "Mordor",
+      "target_qid": "Q202886"
+    },
+    {
+      "source": "Ithilien",
+      "source_qid": "Q1752756",
+      "property": "P47",
+      "property_label": "shares border with",
+      "target": "Mordor",
+      "target_qid": "Q202886"
+    },
+    {
+      "source": "One Ring",
+      "source_qid": "Q19852",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "One Ring",
+      "source_qid": "Q19852",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Gollum",
+      "target_qid": "Q15007"
+    },
+    {
+      "source": "One Ring",
+      "source_qid": "Q19852",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Frodo Baggins",
+      "target_qid": "Q177329"
+    },
+    {
+      "source": "Sting",
+      "source_qid": "Q20152",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Frodo Baggins",
+      "target_qid": "Q177329"
+    },
+    {
+      "source": "Bag End",
+      "source_qid": "Q1089103",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Frodo Baggins",
+      "target_qid": "Q177329"
+    },
+    {
+      "source": "Phial of Galadriel",
+      "source_qid": "Q3744329",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Frodo Baggins",
+      "target_qid": "Q177329"
+    },
+    {
+      "source": "Ring of Barahir",
+      "source_qid": "Q2472094",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Aragorn",
+      "target_qid": "Q180322"
+    },
+    {
+      "source": "Andúril",
+      "source_qid": "Q14917772",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Aragorn",
+      "target_qid": "Q180322"
+    },
+    {
+      "source": "One Ring",
+      "source_qid": "Q19852",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Bilbo Baggins",
+      "target_qid": "Q185737"
+    },
+    {
+      "source": "Sting",
+      "source_qid": "Q20152",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Bilbo Baggins",
+      "target_qid": "Q185737"
+    },
+    {
+      "source": "Bag End",
+      "source_qid": "Q1089103",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Bilbo Baggins",
+      "target_qid": "Q185737"
+    },
+    {
+      "source": "One Ring",
+      "source_qid": "Q19852",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Isildur",
+      "target_qid": "Q206324"
+    },
+    {
+      "source": "One Ring",
+      "source_qid": "Q19852",
+      "property": "P170",
+      "property_label": "creator",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Phial of Galadriel",
+      "source_qid": "Q3744329",
+      "property": "P170",
+      "property_label": "creator",
+      "target": "Galadriel",
+      "target_qid": "Q204274"
+    },
+    {
+      "source": "Andúril",
+      "source_qid": "Q14917772",
+      "property": "P155",
+      "property_label": "follows",
+      "target": "Narsil",
+      "target_qid": "Q20149"
+    },
+    {
+      "source": "Balrog",
+      "source_qid": "Q2249758",
+      "property": "P157",
+      "property_label": "killed by",
+      "target": "Gandalf",
+      "target_qid": "Q177499"
+    },
+    {
+      "source": "Rivendell",
+      "source_qid": "Q218562",
+      "property": "P6",
+      "property_label": "head of government",
+      "target": "Elrond",
+      "target_qid": "Q208426"
+    },
+    {
+      "source": "Minas Tirith",
+      "source_qid": "Q308657",
+      "property": "P17",
+      "property_label": "country",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "Edoras",
+      "source_qid": "Q2069869",
+      "property": "P17",
+      "property_label": "country",
+      "target": "Rohan",
+      "target_qid": "Q220110"
+    },
+    {
+      "source": "War of the Ring",
+      "source_qid": "Q1646073",
+      "property": "P276",
+      "property_label": "location",
+      "target": "Middle-earth",
+      "target_qid": "Q79734"
+    },
+    {
+      "source": "Fellowship of the Ring",
+      "source_qid": "Q2071479",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Frodo Baggins",
+      "target_qid": "Q177329"
+    },
+    {
+      "source": "Fellowship of the Ring",
+      "source_qid": "Q2071479",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Gandalf",
+      "target_qid": "Q177499"
+    },
+    {
+      "source": "Fellowship of the Ring",
+      "source_qid": "Q2071479",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Aragorn",
+      "target_qid": "Q180322"
+    },
+    {
+      "source": "Middle-earth",
+      "source_qid": "Q79734",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Mordor",
+      "target_qid": "Q202886"
+    },
+    {
+      "source": "Samwise Gamgee",
+      "source_qid": "Q219473",
+      "property": "P520",
+      "property_label": "armament",
+      "target": "One Ring",
+      "target_qid": "Q19852"
+    },
+    {
+      "source": "Aragorn",
+      "source_qid": "Q180322",
+      "property": "P520",
+      "property_label": "armament",
+      "target": "Narsil",
+      "target_qid": "Q20149"
+    },
+    {
+      "source": "Isildur",
+      "source_qid": "Q206324",
+      "property": "P520",
+      "property_label": "armament",
+      "target": "Narsil",
+      "target_qid": "Q20149"
+    },
+    {
+      "source": "Elendil",
+      "source_qid": "Q719736",
+      "property": "P520",
+      "property_label": "armament",
+      "target": "Narsil",
+      "target_qid": "Q20149"
+    },
+    {
+      "source": "Samwise Gamgee",
+      "source_qid": "Q219473",
+      "property": "P520",
+      "property_label": "armament",
+      "target": "Sting",
+      "target_qid": "Q20152"
+    },
+    {
+      "source": "Moria",
+      "source_qid": "Q46854",
+      "property": "P706",
+      "property_label": "located in/on physical feature",
+      "target": "Middle-earth",
+      "target_qid": "Q79734"
+    },
+    {
+      "source": "Gondor",
+      "source_qid": "Q213586",
+      "property": "P706",
+      "property_label": "located in/on physical feature",
+      "target": "Middle-earth",
+      "target_qid": "Q79734"
+    },
+    {
+      "source": "Rivendell",
+      "source_qid": "Q218562",
+      "property": "P706",
+      "property_label": "located in/on physical feature",
+      "target": "Middle-earth",
+      "target_qid": "Q79734"
+    },
+    {
+      "source": "Rohan",
+      "source_qid": "Q220110",
+      "property": "P706",
+      "property_label": "located in/on physical feature",
+      "target": "Middle-earth",
+      "target_qid": "Q79734"
+    },
+    {
+      "source": "Lothlórien",
+      "source_qid": "Q308659",
+      "property": "P706",
+      "property_label": "located in/on physical feature",
+      "target": "Middle-earth",
+      "target_qid": "Q79734"
+    },
+    {
+      "source": "Fangorn Forest",
+      "source_qid": "Q1417506",
+      "property": "P706",
+      "property_label": "located in/on physical feature",
+      "target": "Middle-earth",
+      "target_qid": "Q79734"
+    },
+    {
+      "source": "Mount Doom",
+      "source_qid": "Q982944",
+      "property": "P706",
+      "property_label": "located in/on physical feature",
+      "target": "Mordor",
+      "target_qid": "Q202886"
+    },
+    {
+      "source": "Balrog",
+      "source_qid": "Q2249758",
+      "property": "P551",
+      "property_label": "residence",
+      "target": "Moria",
+      "target_qid": "Q46854"
+    },
+    {
+      "source": "Boromir",
+      "source_qid": "Q219504",
+      "property": "P19",
+      "property_label": "place of birth",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "Arwen",
+      "source_qid": "Q206018",
+      "property": "P19",
+      "property_label": "place of birth",
+      "target": "Rivendell",
+      "target_qid": "Q218562"
+    },
+    {
+      "source": "Frodo Baggins",
+      "source_qid": "Q177329",
+      "property": "P19",
+      "property_label": "place of birth",
+      "target": "The Shire",
+      "target_qid": "Q218728"
+    },
+    {
+      "source": "War of the Ring",
+      "source_qid": "Q1646073",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Council of Elrond",
+      "source_qid": "Q2631743",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Frodo Baggins",
+      "target_qid": "Q177329"
+    },
+    {
+      "source": "Council of Elrond",
+      "source_qid": "Q2631743",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Gandalf",
+      "target_qid": "Q177499"
+    },
+    {
+      "source": "Council of Elrond",
+      "source_qid": "Q2631743",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Bilbo Baggins",
+      "target_qid": "Q185737"
+    },
+    {
+      "source": "Arwen",
+      "source_qid": "Q206018",
+      "property": "P20",
+      "property_label": "place of death",
+      "target": "Lothlórien",
+      "target_qid": "Q308659"
+    },
+    {
+      "source": "Arwen",
+      "source_qid": "Q206018",
+      "property": "P22",
+      "property_label": "father",
+      "target": "Elrond",
+      "target_qid": "Q208426"
+    },
+    {
+      "source": "Bilbo Baggins",
+      "source_qid": "Q185737",
+      "property": "P1038",
+      "property_label": "relative",
+      "target": "Frodo Baggins",
+      "target_qid": "Q177329"
+    },
+    {
+      "source": "Frodo Baggins",
+      "source_qid": "Q177329",
+      "property": "P1038",
+      "property_label": "relative",
+      "target": "Bilbo Baggins",
+      "target_qid": "Q185737"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P1830",
+      "property_label": "owner of",
+      "target": "One Ring",
+      "target_qid": "Q19852"
+    },
+    {
+      "source": "Gollum",
+      "source_qid": "Q15007",
+      "property": "P1830",
+      "property_label": "owner of",
+      "target": "One Ring",
+      "target_qid": "Q19852"
+    },
+    {
+      "source": "Frodo Baggins",
+      "source_qid": "Q177329",
+      "property": "P1830",
+      "property_label": "owner of",
+      "target": "One Ring",
+      "target_qid": "Q19852"
+    },
+    {
+      "source": "Bilbo Baggins",
+      "source_qid": "Q185737",
+      "property": "P1830",
+      "property_label": "owner of",
+      "target": "One Ring",
+      "target_qid": "Q19852"
+    },
+    {
+      "source": "Isildur",
+      "source_qid": "Q206324",
+      "property": "P1830",
+      "property_label": "owner of",
+      "target": "One Ring",
+      "target_qid": "Q19852"
+    },
+    {
+      "source": "Samwise Gamgee",
+      "source_qid": "Q219473",
+      "property": "P1830",
+      "property_label": "owner of",
+      "target": "One Ring",
+      "target_qid": "Q19852"
+    },
+    {
+      "source": "Frodo Baggins",
+      "source_qid": "Q177329",
+      "property": "P1830",
+      "property_label": "owner of",
+      "target": "Sting",
+      "target_qid": "Q20152"
+    },
+    {
+      "source": "Bilbo Baggins",
+      "source_qid": "Q185737",
+      "property": "P1830",
+      "property_label": "owner of",
+      "target": "Sting",
+      "target_qid": "Q20152"
+    },
+    {
+      "source": "Samwise Gamgee",
+      "source_qid": "Q219473",
+      "property": "P1830",
+      "property_label": "owner of",
+      "target": "Sting",
+      "target_qid": "Q20152"
+    },
+    {
+      "source": "Rosie Cotton",
+      "source_qid": "Q7476340",
+      "property": "P26",
+      "property_label": "spouse",
+      "target": "Samwise Gamgee",
+      "target_qid": "Q219473"
+    },
+    {
+      "source": "Éowyn",
+      "source_qid": "Q716565",
+      "property": "P26",
+      "property_label": "spouse",
+      "target": "Faramir",
+      "target_qid": "Q223468"
+    },
+    {
+      "source": "Faramir",
+      "source_qid": "Q223468",
+      "property": "P26",
+      "property_label": "spouse",
+      "target": "Éowyn",
+      "target_qid": "Q716565"
+    },
+    {
+      "source": "Faramir",
+      "source_qid": "Q223468",
+      "property": "P27",
+      "property_label": "country of citizenship",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "Denethor",
+      "source_qid": "Q718380",
+      "property": "P27",
+      "property_label": "country of citizenship",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "Frodo Baggins",
+      "source_qid": "Q177329",
+      "property": "P27",
+      "property_label": "country of citizenship",
+      "target": "The Shire",
+      "target_qid": "Q218728"
+    },
+    {
+      "source": "Bilbo Baggins",
+      "source_qid": "Q185737",
+      "property": "P27",
+      "property_label": "country of citizenship",
+      "target": "The Shire",
+      "target_qid": "Q218728"
+    },
+    {
+      "source": "Samwise Gamgee",
+      "source_qid": "Q219473",
+      "property": "P27",
+      "property_label": "country of citizenship",
+      "target": "The Shire",
+      "target_qid": "Q218728"
+    },
+    {
+      "source": "Pippin Took",
+      "source_qid": "Q219493",
+      "property": "P27",
+      "property_label": "country of citizenship",
+      "target": "The Shire",
+      "target_qid": "Q218728"
+    },
+    {
+      "source": "Merry Brandybuck",
+      "source_qid": "Q219498",
+      "property": "P27",
+      "property_label": "country of citizenship",
+      "target": "The Shire",
+      "target_qid": "Q218728"
+    },
+    {
+      "source": "Rosie Cotton",
+      "source_qid": "Q7476340",
+      "property": "P27",
+      "property_label": "country of citizenship",
+      "target": "The Shire",
+      "target_qid": "Q218728"
+    },
+    {
+      "source": "Éomer",
+      "source_qid": "Q216605",
+      "property": "P27",
+      "property_label": "country of citizenship",
+      "target": "Rohan",
+      "target_qid": "Q220110"
+    },
+    {
+      "source": "Théoden",
+      "source_qid": "Q308813",
+      "property": "P27",
+      "property_label": "country of citizenship",
+      "target": "Rohan",
+      "target_qid": "Q220110"
+    },
+    {
+      "source": "Éowyn",
+      "source_qid": "Q716565",
+      "property": "P27",
+      "property_label": "country of citizenship",
+      "target": "Rohan",
+      "target_qid": "Q220110"
+    },
+    {
+      "source": "Samwise Gamgee",
+      "source_qid": "Q219473",
+      "property": "P3342",
+      "property_label": "significant person",
+      "target": "Frodo Baggins",
+      "target_qid": "Q177329"
+    },
+    {
+      "source": "Bilbo Baggins",
+      "source_qid": "Q185737",
+      "property": "P3342",
+      "property_label": "significant person",
+      "target": "Gandalf",
+      "target_qid": "Q177499"
+    },
+    {
+      "source": "Frodo Baggins",
+      "source_qid": "Q177329",
+      "property": "P3828",
+      "property_label": "wears",
+      "target": "One Ring",
+      "target_qid": "Q19852"
+    },
+    {
+      "source": "Frodo Baggins",
+      "source_qid": "Q177329",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Gandalf",
+      "source_qid": "Q177499",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Aragorn",
+      "source_qid": "Q180322",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Galadriel",
+      "source_qid": "Q204274",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Arwen",
+      "source_qid": "Q206018",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Isildur",
+      "source_qid": "Q206324",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Elrond",
+      "source_qid": "Q208426",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Saruman",
+      "source_qid": "Q216489",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Éomer",
+      "source_qid": "Q216605",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Samwise Gamgee",
+      "source_qid": "Q219473",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Pippin Took",
+      "source_qid": "Q219493",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Merry Brandybuck",
+      "source_qid": "Q219498",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Boromir",
+      "source_qid": "Q219504",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Faramir",
+      "source_qid": "Q223468",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Théoden",
+      "source_qid": "Q308813",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Éowyn",
+      "source_qid": "Q716565",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Denethor",
+      "source_qid": "Q718380",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Celeborn",
+      "source_qid": "Q719208",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Elendil",
+      "source_qid": "Q719736",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Fellowship of the Ring",
+      "source_qid": "Q2071479",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Sauron",
+      "target_qid": "Q2281"
+    },
+    {
+      "source": "Frodo Baggins",
+      "source_qid": "Q177329",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Gollum",
+      "target_qid": "Q15007"
+    },
+    {
+      "source": "Bilbo Baggins",
+      "source_qid": "Q185737",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Gollum",
+      "target_qid": "Q15007"
+    },
+    {
+      "source": "Samwise Gamgee",
+      "source_qid": "Q219473",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Gollum",
+      "target_qid": "Q15007"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Frodo Baggins",
+      "target_qid": "Q177329"
+    },
+    {
+      "source": "Gollum",
+      "source_qid": "Q15007",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Frodo Baggins",
+      "target_qid": "Q177329"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Gandalf",
+      "target_qid": "Q177499"
+    },
+    {
+      "source": "Saruman",
+      "source_qid": "Q216489",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Gandalf",
+      "target_qid": "Q177499"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Aragorn",
+      "target_qid": "Q180322"
+    },
+    {
+      "source": "Gollum",
+      "source_qid": "Q15007",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Bilbo Baggins",
+      "target_qid": "Q185737"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Galadriel",
+      "target_qid": "Q204274"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Arwen",
+      "target_qid": "Q206018"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Isildur",
+      "target_qid": "Q206324"
+    },
+    {
+      "source": "Gollum",
+      "source_qid": "Q15007",
+      "property": "P20",
+      "property_label": "place of death",
+      "target": "Mount Doom",
+      "target_qid": "Q982944"
+    },
+    {
+      "source": "Boromir",
+      "source_qid": "Q219504",
+      "property": "P20",
+      "property_label": "place of death",
+      "target": "Amon Hen",
+      "target_qid": "Q2396866"
+    },
+    {
+      "source": "Boromir",
+      "source_qid": "Q219504",
+      "property": "P22",
+      "property_label": "father",
+      "target": "Denethor",
+      "target_qid": "Q718380"
+    },
+    {
+      "source": "Faramir",
+      "source_qid": "Q223468",
+      "property": "P22",
+      "property_label": "father",
+      "target": "Denethor",
+      "target_qid": "Q718380"
+    },
+    {
+      "source": "Isildur",
+      "source_qid": "Q206324",
+      "property": "P22",
+      "property_label": "father",
+      "target": "Elendil",
+      "target_qid": "Q719736"
+    },
+    {
+      "source": "Aragorn",
+      "source_qid": "Q180322",
+      "property": "P22",
+      "property_label": "father",
+      "target": "Arathorn II",
+      "target_qid": "Q2068026"
+    },
+    {
+      "source": "Lord of the Nazgûl",
+      "source_qid": "Q559524",
+      "property": "P31",
+      "property_label": "instance of",
+      "target": "Nazgûl",
+      "target_qid": "Q308661"
+    },
+    {
+      "source": "Gondor",
+      "source_qid": "Q213586",
+      "property": "P36",
+      "property_label": "capital",
+      "target": "Minas Tirith",
+      "target_qid": "Q308657"
+    },
+    {
+      "source": "Isengard",
+      "source_qid": "Q717079",
+      "property": "P35",
+      "property_label": "head of state",
+      "target": "Saruman",
+      "target_qid": "Q216489"
+    },
+    {
+      "source": "Aragorn",
+      "source_qid": "Q180322",
+      "property": "P25",
+      "property_label": "mother",
+      "target": "Gilraen",
+      "target_qid": "Q2487902"
+    },
+    {
+      "source": "Elendil",
+      "source_qid": "Q719736",
+      "property": "P40",
+      "property_label": "child",
+      "target": "Isildur",
+      "target_qid": "Q206324"
+    },
+    {
+      "source": "Denethor",
+      "source_qid": "Q718380",
+      "property": "P40",
+      "property_label": "child",
+      "target": "Boromir",
+      "target_qid": "Q219504"
+    },
+    {
+      "source": "Denethor",
+      "source_qid": "Q718380",
+      "property": "P40",
+      "property_label": "child",
+      "target": "Faramir",
+      "target_qid": "Q223468"
+    },
+    {
+      "source": "Galadriel",
+      "source_qid": "Q204274",
+      "property": "P26",
+      "property_label": "spouse",
+      "target": "Celeborn",
+      "target_qid": "Q719208"
+    },
+    {
+      "source": "Gilraen",
+      "source_qid": "Q2487902",
+      "property": "P26",
+      "property_label": "spouse",
+      "target": "Arathorn II",
+      "target_qid": "Q2068026"
+    },
+    {
+      "source": "Arathorn II",
+      "source_qid": "Q2068026",
+      "property": "P26",
+      "property_label": "spouse",
+      "target": "Gilraen",
+      "target_qid": "Q2487902"
+    },
+    {
+      "source": "Samwise Gamgee",
+      "source_qid": "Q219473",
+      "property": "P26",
+      "property_label": "spouse",
+      "target": "Rosie Cotton",
+      "target_qid": "Q7476340"
+    },
+    {
+      "source": "Rivendell",
+      "source_qid": "Q218562",
+      "property": "P47",
+      "property_label": "shares border with",
+      "target": "Arnor",
+      "target_qid": "Q213223"
+    },
+    {
+      "source": "Mordor",
+      "source_qid": "Q202886",
+      "property": "P47",
+      "property_label": "shares border with",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "Rohan",
+      "source_qid": "Q220110",
+      "property": "P47",
+      "property_label": "shares border with",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "Arnor",
+      "source_qid": "Q213223",
+      "property": "P47",
+      "property_label": "shares border with",
+      "target": "Rivendell",
+      "target_qid": "Q218562"
+    },
+    {
+      "source": "Gondor",
+      "source_qid": "Q213586",
+      "property": "P47",
+      "property_label": "shares border with",
+      "target": "Rohan",
+      "target_qid": "Q220110"
+    },
+    {
+      "source": "Moria",
+      "source_qid": "Q46854",
+      "property": "P47",
+      "property_label": "shares border with",
+      "target": "Lothlórien",
+      "target_qid": "Q308659"
+    },
+    {
+      "source": "Treebeard",
+      "source_qid": "Q754477",
+      "property": "P31",
+      "property_label": "instance of",
+      "target": "Ents",
+      "target_qid": "Q6667893"
+    },
+    {
+      "source": "Rohan",
+      "source_qid": "Q220110",
+      "property": "P36",
+      "property_label": "capital",
+      "target": "Edoras",
+      "target_qid": "Q2069869"
+    },
+    {
+      "source": "Aragorn",
+      "source_qid": "Q180322",
+      "property": "P40",
+      "property_label": "child",
+      "target": "Eldarion",
+      "target_qid": "Q1632303"
+    },
+    {
+      "source": "Arwen",
+      "source_qid": "Q206018",
+      "property": "P40",
+      "property_label": "child",
+      "target": "Eldarion",
+      "target_qid": "Q1632303"
+    },
+    {
+      "source": "One Ring",
+      "source_qid": "Q19852",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Samwise Gamgee",
+      "target_qid": "Q219473"
+    },
+    {
+      "source": "Sting",
+      "source_qid": "Q20152",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Samwise Gamgee",
+      "target_qid": "Q219473"
+    },
+    {
+      "source": "Bag End",
+      "source_qid": "Q1089103",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Samwise Gamgee",
+      "target_qid": "Q219473"
+    },
+    {
+      "source": "Mordor",
+      "source_qid": "Q202886",
+      "property": "P47",
+      "property_label": "shares border with",
+      "target": "Ithilien",
+      "target_qid": "Q1752756"
+    },
+    {
+      "source": "Bree",
+      "source_qid": "Q731638",
+      "property": "P131",
+      "property_label": "located in the administrative territorial entity",
+      "target": "Arnor",
+      "target_qid": "Q213223"
+    },
+    {
+      "source": "Minas Tirith",
+      "source_qid": "Q308657",
+      "property": "P131",
+      "property_label": "located in the administrative territorial entity",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "Ithilien",
+      "source_qid": "Q1752756",
+      "property": "P131",
+      "property_label": "located in the administrative territorial entity",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "Emyn Muil",
+      "source_qid": "Q2339170",
+      "property": "P131",
+      "property_label": "located in the administrative territorial entity",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "Narsil",
+      "source_qid": "Q20149",
+      "property": "P127",
+      "property_label": "owned by",
+      "target": "Elendil",
+      "target_qid": "Q719736"
+    },
+    {
+      "source": "Arnor",
+      "source_qid": "Q213223",
+      "property": "P112",
+      "property_label": "founder",
+      "target": "Elendil",
+      "target_qid": "Q719736"
+    },
+    {
+      "source": "Narsil",
+      "source_qid": "Q20149",
+      "property": "P156",
+      "property_label": "followed by",
+      "target": "Andúril",
+      "target_qid": "Q14917772"
+    },
+    {
+      "source": "Lord of the Nazgûl",
+      "source_qid": "Q559524",
+      "property": "P157",
+      "property_label": "killed by",
+      "target": "Éowyn",
+      "target_qid": "Q716565"
+    },
+    {
+      "source": "Council of Elrond",
+      "source_qid": "Q2631743",
+      "property": "P276",
+      "property_label": "location",
+      "target": "Rivendell",
+      "target_qid": "Q218562"
+    },
+    {
+      "source": "Éomer",
+      "source_qid": "Q216605",
+      "property": "P172",
+      "property_label": "ethnic group",
+      "target": "Rohirrim",
+      "target_qid": "Q1798461"
+    },
+    {
+      "source": "Théoden",
+      "source_qid": "Q308813",
+      "property": "P172",
+      "property_label": "ethnic group",
+      "target": "Rohirrim",
+      "target_qid": "Q1798461"
+    },
+    {
+      "source": "Éowyn",
+      "source_qid": "Q716565",
+      "property": "P172",
+      "property_label": "ethnic group",
+      "target": "Rohirrim",
+      "target_qid": "Q1798461"
+    },
+    {
+      "source": "Gríma Wormtongue",
+      "source_qid": "Q748450",
+      "property": "P172",
+      "property_label": "ethnic group",
+      "target": "Rohirrim",
+      "target_qid": "Q1798461"
+    },
+    {
+      "source": "Aragorn",
+      "source_qid": "Q180322",
+      "property": "P172",
+      "property_label": "ethnic group",
+      "target": "Rangers of the North",
+      "target_qid": "Q2292830"
+    },
+    {
+      "source": "Arathorn II",
+      "source_qid": "Q2068026",
+      "property": "P172",
+      "property_label": "ethnic group",
+      "target": "Rangers of the North",
+      "target_qid": "Q2292830"
+    },
+    {
+      "source": "Gilraen",
+      "source_qid": "Q2487902",
+      "property": "P172",
+      "property_label": "ethnic group",
+      "target": "Rangers of the North",
+      "target_qid": "Q2292830"
+    },
+    {
+      "source": "Orthanc",
+      "source_qid": "Q1781719",
+      "property": "P361",
+      "property_label": "part of",
+      "target": "Isengard",
+      "target_qid": "Q717079"
+    },
+    {
+      "source": "Arnor",
+      "source_qid": "Q213223",
+      "property": "P156",
+      "property_label": "followed by",
+      "target": "Rivendell",
+      "target_qid": "Q218562"
+    },
+    {
+      "source": "Rivendell",
+      "source_qid": "Q218562",
+      "property": "P155",
+      "property_label": "follows",
+      "target": "Arnor",
+      "target_qid": "Q213223"
+    },
+    {
+      "source": "Fellowship of the Ring",
+      "source_qid": "Q2071479",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Gimli",
+      "target_qid": "Q206818"
+    },
+    {
+      "source": "Middle-earth",
+      "source_qid": "Q79734",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Arnor",
+      "target_qid": "Q213223"
+    },
+    {
+      "source": "Fellowship of the Ring",
+      "source_qid": "Q2071479",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Legolas",
+      "target_qid": "Q213480"
+    },
+    {
+      "source": "Middle-earth",
+      "source_qid": "Q79734",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "Fellowship of the Ring",
+      "source_qid": "Q2071479",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Samwise Gamgee",
+      "target_qid": "Q219473"
+    },
+    {
+      "source": "Fellowship of the Ring",
+      "source_qid": "Q2071479",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Pippin Took",
+      "target_qid": "Q219493"
+    },
+    {
+      "source": "Fellowship of the Ring",
+      "source_qid": "Q2071479",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Merry Brandybuck",
+      "target_qid": "Q219498"
+    },
+    {
+      "source": "Fellowship of the Ring",
+      "source_qid": "Q2071479",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Boromir",
+      "target_qid": "Q219504"
+    },
+    {
+      "source": "Middle-earth",
+      "source_qid": "Q79734",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Rohan",
+      "target_qid": "Q220110"
+    },
+    {
+      "source": "Nazgûl",
+      "source_qid": "Q308661",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Lord of the Nazgûl",
+      "target_qid": "Q559524"
+    },
+    {
+      "source": "Fellowship of the Ring",
+      "source_qid": "Q2071479",
+      "property": "P461",
+      "property_label": "opposite of",
+      "target": "Nazgûl",
+      "target_qid": "Q308661"
+    },
+    {
+      "source": "Boromir",
+      "source_qid": "Q219504",
+      "property": "P495",
+      "property_label": "country of origin",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "Saruman",
+      "source_qid": "Q216489",
+      "property": "P157",
+      "property_label": "killed by",
+      "target": "Gríma Wormtongue",
+      "target_qid": "Q748450"
+    },
+    {
+      "source": "Bilbo Baggins",
+      "source_qid": "Q185737",
+      "property": "P551",
+      "property_label": "residence",
+      "target": "Rivendell",
+      "target_qid": "Q218562"
+    },
+    {
+      "source": "Arwen",
+      "source_qid": "Q206018",
+      "property": "P551",
+      "property_label": "residence",
+      "target": "Rivendell",
+      "target_qid": "Q218562"
+    },
+    {
+      "source": "Elrond",
+      "source_qid": "Q208426",
+      "property": "P551",
+      "property_label": "residence",
+      "target": "Rivendell",
+      "target_qid": "Q218562"
+    },
+    {
+      "source": "Rohirrim",
+      "source_qid": "Q1798461",
+      "property": "P551",
+      "property_label": "residence",
+      "target": "Rohan",
+      "target_qid": "Q220110"
+    },
+    {
+      "source": "Nazgûl",
+      "source_qid": "Q308661",
+      "property": "P461",
+      "property_label": "opposite of",
+      "target": "Fellowship of the Ring",
+      "target_qid": "Q2071479"
+    },
+    {
+      "source": "Battle of Helm's Deep",
+      "source_qid": "Q1764229",
+      "property": "P276",
+      "property_label": "location",
+      "target": "Helm's Deep",
+      "target_qid": "Q1641279"
+    },
+    {
+      "source": "Battle of the Morannon",
+      "source_qid": "Q2070581",
+      "property": "P276",
+      "property_label": "location",
+      "target": "Black Gate",
+      "target_qid": "Q1995792"
+    },
+    {
+      "source": "Frodo Baggins",
+      "source_qid": "Q177329",
+      "property": "P463",
+      "property_label": "member of",
+      "target": "Fellowship of the Ring",
+      "target_qid": "Q2071479"
+    },
+    {
+      "source": "Gandalf",
+      "source_qid": "Q177499",
+      "property": "P463",
+      "property_label": "member of",
+      "target": "Fellowship of the Ring",
+      "target_qid": "Q2071479"
+    },
+    {
+      "source": "Aragorn",
+      "source_qid": "Q180322",
+      "property": "P463",
+      "property_label": "member of",
+      "target": "Fellowship of the Ring",
+      "target_qid": "Q2071479"
+    },
+    {
+      "source": "Gimli",
+      "source_qid": "Q206818",
+      "property": "P463",
+      "property_label": "member of",
+      "target": "Fellowship of the Ring",
+      "target_qid": "Q2071479"
+    },
+    {
+      "source": "Legolas",
+      "source_qid": "Q213480",
+      "property": "P463",
+      "property_label": "member of",
+      "target": "Fellowship of the Ring",
+      "target_qid": "Q2071479"
+    },
+    {
+      "source": "Samwise Gamgee",
+      "source_qid": "Q219473",
+      "property": "P463",
+      "property_label": "member of",
+      "target": "Fellowship of the Ring",
+      "target_qid": "Q2071479"
+    },
+    {
+      "source": "Pippin Took",
+      "source_qid": "Q219493",
+      "property": "P463",
+      "property_label": "member of",
+      "target": "Fellowship of the Ring",
+      "target_qid": "Q2071479"
+    },
+    {
+      "source": "Merry Brandybuck",
+      "source_qid": "Q219498",
+      "property": "P463",
+      "property_label": "member of",
+      "target": "Fellowship of the Ring",
+      "target_qid": "Q2071479"
+    },
+    {
+      "source": "Boromir",
+      "source_qid": "Q219504",
+      "property": "P463",
+      "property_label": "member of",
+      "target": "Fellowship of the Ring",
+      "target_qid": "Q2071479"
+    },
+    {
+      "source": "Samwise Gamgee",
+      "source_qid": "Q219473",
+      "property": "P520",
+      "property_label": "armament",
+      "target": "Phial of Galadriel",
+      "target_qid": "Q3744329"
+    },
+    {
+      "source": "Aragorn",
+      "source_qid": "Q180322",
+      "property": "P520",
+      "property_label": "armament",
+      "target": "Andúril",
+      "target_qid": "Q14917772"
+    },
+    {
+      "source": "War of the Ring",
+      "source_qid": "Q1646073",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Battle of the Pelennor Fields",
+      "target_qid": "Q931519"
+    },
+    {
+      "source": "Mordor",
+      "source_qid": "Q202886",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Mount Doom",
+      "target_qid": "Q982944"
+    },
+    {
+      "source": "War of the Ring",
+      "source_qid": "Q1646073",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Battle of Helm's Deep",
+      "target_qid": "Q1764229"
+    },
+    {
+      "source": "Isengard",
+      "source_qid": "Q717079",
+      "property": "P527",
+      "property_label": "has part(s)",
+      "target": "Orthanc",
+      "target_qid": "Q1781719"
+    },
+    {
+      "source": "Council of Elrond",
+      "source_qid": "Q2631743",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Gimli",
+      "target_qid": "Q206818"
+    },
+    {
+      "source": "Council of Elrond",
+      "source_qid": "Q2631743",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Elrond",
+      "target_qid": "Q208426"
+    },
+    {
+      "source": "Council of Elrond",
+      "source_qid": "Q2631743",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Legolas",
+      "target_qid": "Q213480"
+    },
+    {
+      "source": "Battle of the Pelennor Fields",
+      "source_qid": "Q931519",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "War of the Ring",
+      "source_qid": "Q1646073",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "Battle of the Morannon",
+      "source_qid": "Q2070581",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "War of the Ring",
+      "source_qid": "Q1646073",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Rivendell",
+      "target_qid": "Q218562"
+    },
+    {
+      "source": "War of the Ring",
+      "source_qid": "Q1646073",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "The Shire",
+      "target_qid": "Q218728"
+    },
+    {
+      "source": "Council of Elrond",
+      "source_qid": "Q2631743",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Boromir",
+      "target_qid": "Q219504"
+    },
+    {
+      "source": "Battle of the Pelennor Fields",
+      "source_qid": "Q931519",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Rohan",
+      "target_qid": "Q220110"
+    },
+    {
+      "source": "War of the Ring",
+      "source_qid": "Q1646073",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Rohan",
+      "target_qid": "Q220110"
+    },
+    {
+      "source": "Battle of the Morannon",
+      "source_qid": "Q2070581",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Rohan",
+      "target_qid": "Q220110"
+    },
+    {
+      "source": "War of the Ring",
+      "source_qid": "Q1646073",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Lothlórien",
+      "target_qid": "Q308659"
+    },
+    {
+      "source": "Ithilien",
+      "source_qid": "Q1752756",
+      "property": "P706",
+      "property_label": "located in/on physical feature",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "Edoras",
+      "source_qid": "Q2069869",
+      "property": "P706",
+      "property_label": "located in/on physical feature",
+      "target": "Rohan",
+      "target_qid": "Q220110"
+    },
+    {
+      "source": "Frodo Baggins",
+      "source_qid": "Q177329",
+      "property": "P551",
+      "property_label": "residence",
+      "target": "Bag End",
+      "target_qid": "Q1089103"
+    },
+    {
+      "source": "Bilbo Baggins",
+      "source_qid": "Q185737",
+      "property": "P551",
+      "property_label": "residence",
+      "target": "Bag End",
+      "target_qid": "Q1089103"
+    },
+    {
+      "source": "Treebeard",
+      "source_qid": "Q754477",
+      "property": "P551",
+      "property_label": "residence",
+      "target": "Fangorn Forest",
+      "target_qid": "Q1417506"
+    },
+    {
+      "source": "Faramir",
+      "source_qid": "Q223468",
+      "property": "P551",
+      "property_label": "residence",
+      "target": "Ithilien",
+      "target_qid": "Q1752756"
+    },
+    {
+      "source": "Éomer",
+      "source_qid": "Q216605",
+      "property": "P551",
+      "property_label": "residence",
+      "target": "Edoras",
+      "target_qid": "Q2069869"
+    },
+    {
+      "source": "Théoden",
+      "source_qid": "Q308813",
+      "property": "P551",
+      "property_label": "residence",
+      "target": "Edoras",
+      "target_qid": "Q2069869"
+    },
+    {
+      "source": "Uruk-hai",
+      "source_qid": "Q7515806",
+      "property": "P945",
+      "property_label": "allegiance",
+      "target": "Saruman",
+      "target_qid": "Q216489"
+    },
+    {
+      "source": "Merry Brandybuck",
+      "source_qid": "Q219498",
+      "property": "P945",
+      "property_label": "allegiance",
+      "target": "Rohan",
+      "target_qid": "Q220110"
+    },
+    {
+      "source": "Frodo Baggins",
+      "source_qid": "Q177329",
+      "property": "P607",
+      "property_label": "participated in conflict",
+      "target": "War of the Ring",
+      "target_qid": "Q1646073"
+    },
+    {
+      "source": "Merry Brandybuck",
+      "source_qid": "Q219498",
+      "property": "P607",
+      "property_label": "participated in conflict",
+      "target": "War of the Ring",
+      "target_qid": "Q1646073"
+    },
+    {
+      "source": "Minas Tirith",
+      "source_qid": "Q308657",
+      "property": "P1376",
+      "property_label": "capital of",
+      "target": "Gondor",
+      "target_qid": "Q213586"
+    },
+    {
+      "source": "Edoras",
+      "source_qid": "Q2069869",
+      "property": "P1376",
+      "property_label": "capital of",
+      "target": "Rohan",
+      "target_qid": "Q220110"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Denethor",
+      "target_qid": "Q718380"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Elendil",
+      "target_qid": "Q719736"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Fellowship of the Ring",
+      "target_qid": "Q2071479"
+    },
+    {
+      "source": "Éowyn",
+      "source_qid": "Q716565",
+      "property": "P3373",
+      "property_label": "sibling",
+      "target": "Éomer",
+      "target_qid": "Q216605"
+    },
+    {
+      "source": "Faramir",
+      "source_qid": "Q223468",
+      "property": "P3373",
+      "property_label": "sibling",
+      "target": "Boromir",
+      "target_qid": "Q219504"
+    },
+    {
+      "source": "Boromir",
+      "source_qid": "Q219504",
+      "property": "P3373",
+      "property_label": "sibling",
+      "target": "Faramir",
+      "target_qid": "Q223468"
+    },
+    {
+      "source": "Éomer",
+      "source_qid": "Q216605",
+      "property": "P3373",
+      "property_label": "sibling",
+      "target": "Éowyn",
+      "target_qid": "Q716565"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Elrond",
+      "target_qid": "Q208426"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Saruman",
+      "target_qid": "Q216489"
+    },
+    {
+      "source": "Gandalf",
+      "source_qid": "Q177499",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Saruman",
+      "target_qid": "Q216489"
+    },
+    {
+      "source": "Théoden",
+      "source_qid": "Q308813",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Saruman",
+      "target_qid": "Q216489"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Éomer",
+      "target_qid": "Q216605"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Samwise Gamgee",
+      "target_qid": "Q219473"
+    },
+    {
+      "source": "Gollum",
+      "source_qid": "Q15007",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Samwise Gamgee",
+      "target_qid": "Q219473"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Pippin Took",
+      "target_qid": "Q219493"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Merry Brandybuck",
+      "target_qid": "Q219498"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Boromir",
+      "target_qid": "Q219504"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Faramir",
+      "target_qid": "Q223468"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Théoden",
+      "target_qid": "Q308813"
+    },
+    {
+      "source": "Saruman",
+      "source_qid": "Q216489",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Théoden",
+      "target_qid": "Q308813"
+    },
+    {
+      "source": "Sauron",
+      "source_qid": "Q2281",
+      "property": "P7047",
+      "property_label": "enemy",
+      "target": "Éowyn",
+      "target_qid": "Q716565"
+    },
+    {
+      "source": "Aragorn",
+      "source_qid": "Q180322",
+      "property": "P1416",
+      "property_label": "affiliation",
+      "target": "Fellowship of the Ring",
+      "target_qid": "Q2071479"
+    },
+    {
+      "source": "Orthanc",
+      "source_qid": "Q1781719",
+      "property": "P706",
+      "property_label": "located in/on physical feature",
+      "target": "Isengard",
+      "target_qid": "Q717079"
+    },
+    {
+      "source": "Council of Elrond",
+      "source_qid": "Q2631743",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Glorfindel",
+      "target_qid": "Q753773"
+    },
+    {
+      "source": "Battle of the Morannon",
+      "source_qid": "Q2070581",
+      "property": "P710",
+      "property_label": "participant",
+      "target": "Rohirrim",
+      "target_qid": "Q1798461"
+    },
+    {
+      "source": "Helm's Deep",
+      "source_qid": "Q1641279",
+      "property": "P793",
+      "property_label": "significant event",
+      "target": "Battle of Helm's Deep",
+      "target_qid": "Q1764229"
+    },
+    {
+      "source": "Gandalf",
+      "source_qid": "Q177499",
+      "property": "P1344",
+      "property_label": "participant in",
+      "target": "War of the Ring",
+      "target_qid": "Q1646073"
+    },
+    {
+      "source": "Gandalf",
+      "source_qid": "Q177499",
+      "property": "P1344",
+      "property_label": "participant in",
+      "target": "Fellowship of the Ring",
+      "target_qid": "Q2071479"
+    },
+    {
+      "source": "Frodo Baggins",
+      "source_qid": "Q177329",
+      "property": "P1344",
+      "property_label": "participant in",
+      "target": "Council of Elrond",
+      "target_qid": "Q2631743"
+    },
+    {
+      "source": "Gandalf",
+      "source_qid": "Q177499",
+      "property": "P1344",
+      "property_label": "participant in",
+      "target": "Council of Elrond",
+      "target_qid": "Q2631743"
+    },
+    {
+      "source": "Bilbo Baggins",
+      "source_qid": "Q185737",
+      "property": "P1344",
+      "property_label": "participant in",
+      "target": "Council of Elrond",
+      "target_qid": "Q2631743"
+    },
+    {
+      "source": "Gimli",
+      "source_qid": "Q206818",
+      "property": "P1344",
+      "property_label": "participant in",
+      "target": "Council of Elrond",
+      "target_qid": "Q2631743"
+    },
+    {
+      "source": "Elrond",
+      "source_qid": "Q208426",
+      "property": "P1344",
+      "property_label": "participant in",
+      "target": "Council of Elrond",
+      "target_qid": "Q2631743"
+    },
+    {
+      "source": "Legolas",
+      "source_qid": "Q213480",
+      "property": "P1344",
+      "property_label": "participant in",
+      "target": "Council of Elrond",
+      "target_qid": "Q2631743"
+    },
+    {
+      "source": "Boromir",
+      "source_qid": "Q219504",
+      "property": "P1344",
+      "property_label": "participant in",
+      "target": "Council of Elrond",
+      "target_qid": "Q2631743"
+    },
+    {
+      "source": "Glorfindel",
+      "source_qid": "Q753773",
+      "property": "P1344",
+      "property_label": "participant in",
+      "target": "Council of Elrond",
+      "target_qid": "Q2631743"
+    },
+    {
+      "source": "Frodo Baggins",
+      "source_qid": "Q177329",
+      "property": "P1830",
+      "property_label": "owner of",
+      "target": "Bag End",
+      "target_qid": "Q1089103"
+    },
+    {
+      "source": "Bilbo Baggins",
+      "source_qid": "Q185737",
+      "property": "P1830",
+      "property_label": "owner of",
+      "target": "Bag End",
+      "target_qid": "Q1089103"
+    },
+    {
+      "source": "Samwise Gamgee",
+      "source_qid": "Q219473",
+      "property": "P1830",
+      "property_label": "owner of",
+      "target": "Bag End",
+      "target_qid": "Q1089103"
+    },
+    {
+      "source": "Frodo Baggins",
+      "source_qid": "Q177329",
+      "property": "P1830",
+      "property_label": "owner of",
+      "target": "Phial of Galadriel",
+      "target_qid": "Q3744329"
+    },
+    {
+      "source": "Aragorn",
+      "source_qid": "Q180322",
+      "property": "P1830",
+      "property_label": "owner of",
+      "target": "Andúril",
+      "target_qid": "Q14917772"
+    }
+  ]
+}

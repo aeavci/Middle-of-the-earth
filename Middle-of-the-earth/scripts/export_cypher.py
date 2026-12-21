@@ -20,9 +20,11 @@ from neo4j import GraphDatabase
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "export" / "lotr_kg_export.cypher"
-LABEL_ORDER = ["Character", "Group", "Place", "Artifact", "Event", "Class", "Property"]
+LABEL_ORDER = ["Character", "Group", "Place", "Artifact", "Event", "Work", "Class", "Property"]
 KEY_ORDER = ["name", "label", "uri", "race", "category", "alias", "title", "type", "size", "comment",
-             "journey", "order", "period", "inferred", "rule", "via"]
+             "journey", "order", "period", "inferred", "rule", "via",
+             "wikidata_id", "wd_description", "wd_aliases", "wd_instance_of", "wd_gender",
+             "source", "property", "property_label", "wikidata_confirmed", "wikidata_property"]
 
 
 def literal(v):
@@ -89,12 +91,15 @@ def main():
     def rel_line(r):
         return f"  ({var[r['a']]})-[:{r['type']}{props_map(r['props'])}]->({var[r['b']]})"
 
-    lpg_nodes = [n for n in nodes if "Resource" not in n["labels"]]
+    work_nodes = [n for n in nodes if "Work" in n["labels"]]
+    lpg_nodes = [n for n in nodes if "Resource" not in n["labels"] and "Work" not in n["labels"]]
     onto_nodes = [n for n in nodes if "Resource" in n["labels"]]
     inferred = [r for r in rels if r["props"].get("inferred") is True]
+    wikidata = [r for r in rels if r["props"].get("source") == "wikidata"]
     instance_of = [r for r in rels if r["type"] == "INSTANCE_OF"]
     ontology = [r for r in rels if r["a_res"] and r["b_res"]]
-    lpg = [r for r in rels if r not in inferred and r not in instance_of and r not in ontology]
+    lpg = [r for r in rels if r not in inferred and r not in instance_of and r not in ontology
+           and r not in wikidata]
     sort_rels = lambda rs: sorted(rs, key=lambda r: (r["type"], var[r["a"]], var[r["b"]]))  # noqa: E731
 
     sections = [
@@ -108,11 +113,18 @@ def main():
          [rel_line(r) for r in sort_rels(instance_of)]),
         (f"6. Inferred relationships (Task 2, rules R1-R3 in cypher/04_inference.cypher, inferred: true): "
          f"{len(inferred)}", [rel_line(r) for r in sort_rels(inferred)]),
+        (f"7. Wikidata Work nodes (wikidata/03_integrate.py, source: 'wikidata'): {len(work_nodes)}",
+         [node_line(n) for n in work_nodes]),
+        (f"8. Wikidata relationships (wikidata/03_integrate.py, source: 'wikidata'): {len(wikidata)}",
+         [rel_line(r) for r in sort_rels(wikidata)]),
     ]
+    sections = [(t, l) for t, l in sections if l]
     out = [
         "// The Lord of the Rings Knowledge Graph - full Cypher export",
         f"// Exported from Neo4j by scripts/export_cypher.py on {datetime.date.today().isoformat()}.",
-        f"// {len(nodes)} nodes, {len(rels)} relationships = LPG + ontology + INSTANCE_OF + inference.",
+        f"// {len(nodes)} nodes, {len(rels)} relationships = LPG + ontology + INSTANCE_OF + inference"
+        " + Wikidata enrichment.",
+        "// Wikidata node properties (wikidata_id, wd_*) are on the LPG nodes; range indexes at the end.",
         "// Run on an EMPTY database (MATCH (n) DETACH DELETE n first).",
         "// Statement 1 is the constraint created by rdflib-neo4j; statement 2 is a single CREATE",
         "// (the variables only exist inside one statement).",
@@ -127,10 +139,16 @@ def main():
         body += [l + "," for l in lines]
     body[-1] = body[-1].rstrip(",")
     out += body + [";", ""]
+    index_file = ROOT / "cypher" / "05_indexes.cypher"
+    if index_file.exists():
+        out += ["// Range indexes (cypher/05_indexes.cypher)"]
+        out += re.findall(r"^CREATE RANGE INDEX[^;]+;", index_file.read_text(encoding="utf-8"), re.M)
+        out += [""]
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text("\n".join(out), encoding="utf-8")
     print(f"Wrote {OUT} ({len(nodes)} nodes, {len(rels)} relationships: {len(lpg)} LPG, "
-          f"{len(ontology)} ontology, {len(instance_of)} INSTANCE_OF, {len(inferred)} inferred)")
+          f"{len(ontology)} ontology, {len(instance_of)} INSTANCE_OF, {len(inferred)} inferred, "
+          f"{len(wikidata)} Wikidata)")
 
 
 if __name__ == "__main__":

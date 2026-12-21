@@ -1,294 +1,310 @@
 {
-  "description": "Test set of the final project: questions, gold-standard answers, and the reference Cypher query that checks each answer on the graph.",
-  "graph": "83 LPG nodes, 181 explicit relationships, 109 inferred relationships (rules R1-R3)",
-  "questions": [
+ "description": "Test set of the final project: questions, gold-standard answers, and the reference Cypher query that checks each answer on the graph.",
+ "graph": "83 LPG nodes, 181 explicit relationships, 109 inferred relationships (rules R1-R3)",
+ "questions": [
+  {
+   "id": 1,
+   "type": "Entity information",
+   "question": "Who is Faramir?",
+   "gold_answer": "A Man, son of Denethor. He is Steward of Gondor and Prince of Ithilien.",
+   "provenance": "explicit",
+   "reference_cypher": "MATCH (c:Character {name: 'Faramir'}) OPTIONAL MATCH (p:Character)-[:PARENT_OF]->(c) RETURN c.race AS race, c.title AS title, p.name AS parent",
+   "reference_rows": [
     {
-      "id": 1,
-      "type": "Entity information",
-      "question": "Who is Faramir?",
-      "gold_answer": "A Man, son of Denethor. He is Steward of Gondor and Prince of Ithilien.",
-      "provenance": "explicit",
-      "reference_cypher": "MATCH (c:Character {name: 'Faramir'}) OPTIONAL MATCH (p:Character)-[:PARENT_OF]->(c) RETURN c.race AS race, c.title AS title, p.name AS parent",
-      "reference_rows": [
-        {
-          "race": "Man",
-          "title": "Steward of Gondor and Prince of Ithilien",
-          "parent": "Denethor"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "type": "Entity information",
-      "question": "What is Andúril?",
-      "gold_answer": "A sword wielded by Aragorn. It was reforged from Narsil.",
-      "provenance": "explicit",
-      "reference_cypher": "MATCH (a:Artifact {name: 'Andúril'}) OPTIONAL MATCH (c:Character)-[:WIELDS]->(a) OPTIONAL MATCH (n:Artifact)-[:REFORGED_INTO]->(a) RETURN a.type AS type, c.name AS wielded_by, n.name AS reforged_from",
-      "reference_rows": [
-        {
-          "type": "sword",
-          "wielded_by": "Aragorn",
-          "reforged_from": "Narsil"
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "type": "Entity information",
-      "question": "What was the Battle of the Pelennor Fields?",
-      "gold_answer": "A battle of the War of the Ring. It took place in Minas Tirith.",
-      "provenance": "explicit",
-      "reference_cypher": "MATCH (e:Event {name: 'Battle of the Pelennor Fields'}) OPTIONAL MATCH (e)-[:TOOK_PLACE_IN]->(p:Place) OPTIONAL MATCH (e)-[:PART_OF]->(w:Event) RETURN e.category AS category, p.name AS place, w.name AS part_of",
-      "reference_rows": [
-        {
-          "category": "Battle",
-          "place": "Minas Tirith",
-          "part_of": "War of the Ring"
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "type": "Relationship",
-      "question": "What is the relationship between Éowyn and Théoden?",
-      "gold_answer": "Éowyn is the niece of Théoden.",
-      "provenance": "explicit",
-      "reference_cypher": "MATCH (:Character {name: 'Éowyn'})-[r]->(:Character {name: 'Théoden'}) WHERE r.inferred IS NULL RETURN type(r) AS relation",
-      "reference_rows": [
-        {
-          "relation": "NIECE_OF"
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "type": "Relationship",
-      "question": "How are Aragorn and Arwen related?",
-      "gold_answer": "Aragorn is married to Arwen.",
-      "provenance": "explicit",
-      "reference_cypher": "MATCH (a:Character {name: 'Aragorn'})-[r]-(b:Character {name: 'Arwen'}) RETURN type(r) AS relation, startNode(r).name AS from, coalesce(r.inferred, false) AS inferred",
-      "reference_rows": [
-        {
-          "relation": "MARRIED_TO",
-          "from": "Aragorn",
-          "inferred": false
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "type": "Relationship",
-      "question": "Was Éowyn ever in Gondor?",
-      "gold_answer": "Yes. She fought in the Battle of the Pelennor Fields, which took place in Gondor (inferred).",
-      "provenance": "inferred",
-      "reference_cypher": "MATCH (:Character {name: 'Éowyn'})-[r:WAS_IN]->(:Place {name: 'Gondor'}) RETURN count(r) > 0 AS was_in_gondor, collect(r.via) AS because_of",
-      "reference_rows": [
-        {
-          "was_in_gondor": true,
-          "because_of": [
-            [
-              "Battle of the Pelennor Fields"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "type": "Path-finding",
-      "question": "Which route leads from Rivendell to the Emyn Muil?",
-      "gold_answer": "Rivendell -> Moria -> Lothlórien -> Amon Hen -> Emyn Muil (4 steps).",
-      "provenance": "explicit",
-      "hops": 4,
-      "reference_cypher": "MATCH p = (:Place {name: 'Rivendell'})-[:ROUTE_TO*]->(:Place {name: 'Emyn Muil'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS hops",
-      "reference_rows": [
-        {
-          "route": [
-            "Rivendell",
-            "Moria",
-            "Lothlórien",
-            "Amon Hen",
-            "Emyn Muil"
-          ],
-          "hops": 4
-        }
-      ]
-    },
-    {
-      "id": 8,
-      "type": "Path-finding",
-      "question": "Which route leads from the Shire to Lothlórien?",
-      "gold_answer": "The Shire -> Bree -> Weathertop -> Rivendell -> Moria -> Lothlórien (5 steps).",
-      "provenance": "explicit",
-      "hops": 5,
-      "reference_cypher": "MATCH p = (:Place {name: 'The Shire'})-[:ROUTE_TO*]->(:Place {name: 'Lothlórien'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS hops",
-      "reference_rows": [
-        {
-          "route": [
-            "The Shire",
-            "Bree",
-            "Weathertop",
-            "Rivendell",
-            "Moria",
-            "Lothlórien"
-          ],
-          "hops": 5
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "type": "Path-finding",
-      "question": "Which route leads from the Dead Marshes to Mount Doom?",
-      "gold_answer": "Dead Marshes -> Black Gate -> Ithilien -> Cirith Ungol -> Mount Doom (4 steps).",
-      "provenance": "explicit",
-      "hops": 4,
-      "reference_cypher": "MATCH p = (:Place {name: 'Dead Marshes'})-[:ROUTE_TO*]->(:Place {name: 'Mount Doom'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS hops",
-      "reference_rows": [
-        {
-          "route": [
-            "Dead Marshes",
-            "Black Gate",
-            "Ithilien",
-            "Cirith Ungol",
-            "Mount Doom"
-          ],
-          "hops": 4
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "type": "Listing",
-      "question": "Who fought in the Battle of Helm's Deep?",
-      "gold_answer": "Aragorn, Gandalf, Théoden and the Rohirrim.",
-      "provenance": "explicit",
-      "reference_cypher": "MATCH (x)-[:FOUGHT_IN]->(:Event {name: 'Battle of Helm\\'s Deep'}) RETURN x.name AS fighter ORDER BY fighter",
-      "reference_rows": [
-        {
-          "fighter": "Aragorn"
-        },
-        {
-          "fighter": "Gandalf"
-        },
-        {
-          "fighter": "Rohirrim"
-        },
-        {
-          "fighter": "Théoden"
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "type": "Listing",
-      "question": "Which places are within Mordor?",
-      "gold_answer": "The Black Gate, Cirith Ungol and Mount Doom (inferred).",
-      "provenance": "inferred",
-      "reference_cypher": "MATCH (p:Place)-[:WITHIN]->(:Place {name: 'Mordor'}) RETURN p.name AS place ORDER BY place",
-      "reference_rows": [
-        {
-          "place": "Black Gate"
-        },
-        {
-          "place": "Cirith Ungol"
-        },
-        {
-          "place": "Mount Doom"
-        }
-      ]
-    },
-    {
-      "id": 12,
-      "type": "Listing",
-      "question": "Which characters are Elves?",
-      "gold_answer": "Arwen, Celeborn, Elrond, Galadriel, Glorfindel and Legolas.",
-      "provenance": "explicit",
-      "reference_cypher": "MATCH (c:Character)-[:INSTANCE_OF]->(:Class {label: 'Elf'}) RETURN c.name AS elf ORDER BY elf",
-      "reference_rows": [
-        {
-          "elf": "Arwen"
-        },
-        {
-          "elf": "Celeborn"
-        },
-        {
-          "elf": "Elrond"
-        },
-        {
-          "elf": "Galadriel"
-        },
-        {
-          "elf": "Glorfindel"
-        },
-        {
-          "elf": "Legolas"
-        }
-      ]
-    },
-    {
-      "id": 13,
-      "type": "Comparison",
-      "question": "Are there more Men or more Elves among the characters?",
-      "gold_answer": "More Men: 12 Men and 6 Elves.",
-      "provenance": "explicit",
-      "reference_cypher": "MATCH (c:Character) WHERE c.race IN ['Man', 'Elf'] RETURN c.race AS race, count(*) AS characters ORDER BY characters DESC",
-      "reference_rows": [
-        {
-          "race": "Man",
-          "characters": 12
-        },
-        {
-          "race": "Elf",
-          "characters": 6
-        }
-      ]
-    },
-    {
-      "id": 14,
-      "type": "Comparison",
-      "question": "Who was in more places, Aragorn or Théoden?",
-      "gold_answer": "Aragorn: 8 places, against 5 for Théoden (inferred).",
-      "provenance": "inferred",
-      "reference_cypher": "MATCH (c:Character)-[:WAS_IN]->(p:Place) WHERE c.name IN ['Aragorn', 'Théoden'] RETURN c.name AS character, count(p) AS places ORDER BY places DESC",
-      "reference_rows": [
-        {
-          "character": "Aragorn",
-          "places": 8
-        },
-        {
-          "character": "Théoden",
-          "places": 5
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "type": "Comparison",
-      "question": "Which battle had more fighters, Helm's Deep or the Pelennor Fields?",
-      "gold_answer": "The Battle of the Pelennor Fields: 6 fighters, against 4 at Helm's Deep.",
-      "provenance": "explicit",
-      "reference_cypher": "MATCH (x)-[:FOUGHT_IN]->(e:Event) WHERE e.name IN ['Battle of Helm\\'s Deep', 'Battle of the Pelennor Fields'] RETURN e.name AS battle, count(x) AS fighters ORDER BY fighters DESC",
-      "reference_rows": [
-        {
-          "battle": "Battle of the Pelennor Fields",
-          "fighters": 6
-        },
-        {
-          "battle": "Battle of Helm's Deep",
-          "fighters": 4
-        }
-      ]
-    },
-    {
-      "id": 16,
-      "type": "Wikidata",
-      "question": null,
-      "gold_answer": null,
-      "provenance": "wikidata",
-      "reference_cypher": null,
-      "reference_rows": null,
-      "note": "To be written once the Wikidata data is in the graph. The answer must come only from data tagged source: \"wikidata\"."
+     "race": "Man",
+     "title": "Steward of Gondor and Prince of Ithilien",
+     "parent": "Denethor"
     }
-  ]
+   ]
+  },
+  {
+   "id": 2,
+   "type": "Entity information",
+   "question": "What is Andúril?",
+   "gold_answer": "A sword wielded by Aragorn. It was reforged from Narsil.",
+   "provenance": "explicit",
+   "reference_cypher": "MATCH (a:Artifact {name: 'Andúril'}) OPTIONAL MATCH (c:Character)-[:WIELDS]->(a) OPTIONAL MATCH (n:Artifact)-[:REFORGED_INTO]->(a) RETURN a.type AS type, c.name AS wielded_by, n.name AS reforged_from",
+   "reference_rows": [
+    {
+     "type": "sword",
+     "wielded_by": "Aragorn",
+     "reforged_from": "Narsil"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "Entity information",
+   "question": "What was the Battle of the Pelennor Fields?",
+   "gold_answer": "A battle of the War of the Ring. It took place in Minas Tirith.",
+   "provenance": "explicit",
+   "reference_cypher": "MATCH (e:Event {name: 'Battle of the Pelennor Fields'}) OPTIONAL MATCH (e)-[:TOOK_PLACE_IN]->(p:Place) OPTIONAL MATCH (e)-[:PART_OF]->(w:Event) RETURN e.category AS category, p.name AS place, w.name AS part_of",
+   "reference_rows": [
+    {
+     "category": "Battle",
+     "place": "Minas Tirith",
+     "part_of": "War of the Ring"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "Relationship",
+   "question": "What is the relationship between Éowyn and Théoden?",
+   "gold_answer": "Éowyn is the niece of Théoden.",
+   "provenance": "explicit",
+   "reference_cypher": "MATCH (:Character {name: 'Éowyn'})-[r]->(:Character {name: 'Théoden'}) WHERE r.inferred IS NULL RETURN type(r) AS relation",
+   "reference_rows": [
+    {
+     "relation": "NIECE_OF"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "Relationship",
+   "question": "How are Aragorn and Arwen related?",
+   "gold_answer": "Aragorn is married to Arwen.",
+   "provenance": "explicit",
+   "reference_cypher": "MATCH (a:Character {name: 'Aragorn'})-[r]-(b:Character {name: 'Arwen'}) RETURN type(r) AS relation, startNode(r).name AS from, coalesce(r.inferred, false) AS inferred",
+   "reference_rows": [
+    {
+     "relation": "MARRIED_TO",
+     "from": "Aragorn",
+     "inferred": false
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "Relationship",
+   "question": "Was Éowyn ever in Gondor?",
+   "gold_answer": "Yes. She fought in the Battle of the Pelennor Fields, which took place in Gondor (inferred).",
+   "provenance": "inferred",
+   "reference_cypher": "MATCH (:Character {name: 'Éowyn'})-[r:WAS_IN]->(:Place {name: 'Gondor'}) RETURN count(r) > 0 AS was_in_gondor, collect(r.via) AS because_of",
+   "reference_rows": [
+    {
+     "was_in_gondor": true,
+     "because_of": [
+      [
+       "Battle of the Pelennor Fields"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "Path-finding",
+   "question": "Which route leads from Rivendell to the Emyn Muil?",
+   "gold_answer": "Rivendell -> Moria -> Lothlórien -> Amon Hen -> Emyn Muil (4 steps).",
+   "provenance": "explicit",
+   "hops": 4,
+   "reference_cypher": "MATCH p = (:Place {name: 'Rivendell'})-[:ROUTE_TO*]->(:Place {name: 'Emyn Muil'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS hops",
+   "reference_rows": [
+    {
+     "route": [
+      "Rivendell",
+      "Moria",
+      "Lothlórien",
+      "Amon Hen",
+      "Emyn Muil"
+     ],
+     "hops": 4
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "Path-finding",
+   "question": "Which route leads from the Shire to Lothlórien?",
+   "gold_answer": "The Shire -> Bree -> Weathertop -> Rivendell -> Moria -> Lothlórien (5 steps).",
+   "provenance": "explicit",
+   "hops": 5,
+   "reference_cypher": "MATCH p = (:Place {name: 'The Shire'})-[:ROUTE_TO*]->(:Place {name: 'Lothlórien'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS hops",
+   "reference_rows": [
+    {
+     "route": [
+      "The Shire",
+      "Bree",
+      "Weathertop",
+      "Rivendell",
+      "Moria",
+      "Lothlórien"
+     ],
+     "hops": 5
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "Path-finding",
+   "question": "Which route leads from the Dead Marshes to Mount Doom?",
+   "gold_answer": "Dead Marshes -> Black Gate -> Ithilien -> Cirith Ungol -> Mount Doom (4 steps).",
+   "provenance": "explicit",
+   "hops": 4,
+   "reference_cypher": "MATCH p = (:Place {name: 'Dead Marshes'})-[:ROUTE_TO*]->(:Place {name: 'Mount Doom'}) RETURN [n IN nodes(p) | n.name] AS route, length(p) AS hops",
+   "reference_rows": [
+    {
+     "route": [
+      "Dead Marshes",
+      "Black Gate",
+      "Ithilien",
+      "Cirith Ungol",
+      "Mount Doom"
+     ],
+     "hops": 4
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "Listing",
+   "question": "Who fought in the Battle of Helm's Deep?",
+   "gold_answer": "Aragorn, Gandalf, Théoden and the Rohirrim.",
+   "provenance": "explicit",
+   "reference_cypher": "MATCH (x)-[:FOUGHT_IN]->(:Event {name: 'Battle of Helm\\'s Deep'}) RETURN x.name AS fighter ORDER BY fighter",
+   "reference_rows": [
+    {
+     "fighter": "Aragorn"
+    },
+    {
+     "fighter": "Gandalf"
+    },
+    {
+     "fighter": "Rohirrim"
+    },
+    {
+     "fighter": "Théoden"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "Listing",
+   "question": "Which places are within Mordor?",
+   "gold_answer": "The Black Gate, Cirith Ungol and Mount Doom (inferred).",
+   "provenance": "inferred",
+   "reference_cypher": "MATCH (p:Place)-[:WITHIN]->(:Place {name: 'Mordor'}) RETURN p.name AS place ORDER BY place",
+   "reference_rows": [
+    {
+     "place": "Black Gate"
+    },
+    {
+     "place": "Cirith Ungol"
+    },
+    {
+     "place": "Mount Doom"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "type": "Listing",
+   "question": "Which characters are Elves?",
+   "gold_answer": "Arwen, Celeborn, Elrond, Galadriel, Glorfindel and Legolas.",
+   "provenance": "explicit",
+   "reference_cypher": "MATCH (c:Character)-[:INSTANCE_OF]->(:Class {label: 'Elf'}) RETURN c.name AS elf ORDER BY elf",
+   "reference_rows": [
+    {
+     "elf": "Arwen"
+    },
+    {
+     "elf": "Celeborn"
+    },
+    {
+     "elf": "Elrond"
+    },
+    {
+     "elf": "Galadriel"
+    },
+    {
+     "elf": "Glorfindel"
+    },
+    {
+     "elf": "Legolas"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "type": "Comparison",
+   "question": "Are there more Men or more Elves among the characters?",
+   "gold_answer": "More Men: 12 Men and 6 Elves.",
+   "provenance": "explicit",
+   "reference_cypher": "MATCH (c:Character) WHERE c.race IN ['Man', 'Elf'] RETURN c.race AS race, count(*) AS characters ORDER BY characters DESC",
+   "reference_rows": [
+    {
+     "race": "Man",
+     "characters": 12
+    },
+    {
+     "race": "Elf",
+     "characters": 6
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "type": "Comparison",
+   "question": "Who was in more places, Aragorn or Théoden?",
+   "gold_answer": "Aragorn: 8 places, against 5 for Théoden (inferred).",
+   "provenance": "inferred",
+   "reference_cypher": "MATCH (c:Character)-[:WAS_IN]->(p:Place) WHERE c.name IN ['Aragorn', 'Théoden'] RETURN c.name AS character, count(p) AS places ORDER BY places DESC",
+   "reference_rows": [
+    {
+     "character": "Aragorn",
+     "places": 8
+    },
+    {
+     "character": "Théoden",
+     "places": 5
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "type": "Comparison",
+   "question": "Which battle had more fighters, Helm's Deep or the Pelennor Fields?",
+   "gold_answer": "The Battle of the Pelennor Fields: 6 fighters, against 4 at Helm's Deep.",
+   "provenance": "explicit",
+   "reference_cypher": "MATCH (x)-[:FOUGHT_IN]->(e:Event) WHERE e.name IN ['Battle of Helm\\'s Deep', 'Battle of the Pelennor Fields'] RETURN e.name AS battle, count(x) AS fighters ORDER BY fighters DESC",
+   "reference_rows": [
+    {
+     "battle": "Battle of the Pelennor Fields",
+     "fighters": 6
+    },
+    {
+     "battle": "Battle of Helm's Deep",
+     "fighters": 4
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "type": "Wikidata",
+   "question": "Which characters of the graph also appear in The Hobbit, according to Wikidata?",
+   "gold_answer": "According to Wikidata (P1441 present in work): Bilbo Baggins, Elrond, Gandalf, Gollum and Sauron.",
+   "provenance": "wikidata",
+   "reference_cypher": "MATCH (c:Character)-[r:APPEARS_IN {source: 'wikidata'}]->(:Work {name: 'The Hobbit'}) RETURN c.name AS character, c.wikidata_id AS qid ORDER BY character",
+   "reference_rows": [
+    {
+     "character": "Bilbo Baggins"
+    },
+    {
+     "character": "Elrond"
+    },
+    {
+     "character": "Gandalf"
+    },
+    {
+     "character": "Gollum"
+    },
+    {
+     "character": "Sauron"
+    }
+   ],
+   "note": "Answerable only from Wikidata: APPEARS_IN and Work nodes exist only with source: \"wikidata\" (wikidata/03_integrate.py). The answer must say that the information comes from Wikidata. reference_rows taken from wikidata/wikidata_raw.json; check them on the graph."
+  }
+ ]
 }

@@ -23,9 +23,9 @@ Provenance: explicit 12, inferred 3. Path-finding questions need 4 or 5 hops.
 | 13 | Comparison | Are there more Men or more Elves among the characters? | More Men: 12 Men and 6 Elves. | explicit |
 | 14 | Comparison | Who was in more places, Aragorn or Théoden? | Aragorn: 8 places, against 5 for Théoden (inferred). | inferred |
 | 15 | Comparison | Which battle had more fighters, Helm's Deep or the Pelennor Fields? | The Battle of the Pelennor Fields: 6 fighters, against 4 at Helm's Deep. | explicit |
-| 16 | Wikidata | to be written | to be written | wikidata |
+| 16 | Wikidata | Which characters of the graph also appear in The Hobbit, according to Wikidata? | According to Wikidata: Bilbo Baggins, Elrond, Gandalf, Gollum and Sauron. | wikidata |
 
-Question 16 can only be written once the Wikidata data is in the graph: its answer must come only from data tagged `source: "wikidata"`.
+Question 16 can only be answered from Wikidata: `APPEARS_IN` relationships and `Work` nodes exist only with `source: "wikidata"` (built by `wikidata/03_integrate.py`). The answer must say that the information comes from Wikidata.
 
 Notes for the evaluation:
 
@@ -122,4 +122,10 @@ MATCH (c:Character)-[:WAS_IN]->(p:Place) WHERE c.name IN ['Aragorn', 'Théoden']
 
 ```cypher
 MATCH (x)-[:FOUGHT_IN]->(e:Event) WHERE e.name IN ['Battle of Helm\'s Deep', 'Battle of the Pelennor Fields'] RETURN e.name AS battle, count(x) AS fighters ORDER BY fighters DESC
+```
+
+**16. Which characters of the graph also appear in The Hobbit, according to Wikidata?**
+
+```cypher
+MATCH (c:Character)-[r:APPEARS_IN {source: 'wikidata'}]->(:Work {name: 'The Hobbit'}) RETURN c.name AS character, c.wikidata_id AS qid ORDER BY character
 ```

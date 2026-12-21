@@ -1,0 +1,5542 @@
+{
+  "Frodo Baggins": [
+    {
+      "rank": 0,
+      "qid": "Q177329",
+      "label": "Frodo Baggins",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "",
+        "",
+        "",
+        "Lord of the Rings",
+        "The Silmarillion"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q63882922",
+      "label": "Frodo Baggins",
+      "description": "musical character in the musical Lord of the Rings by A. R. Rahman",
+      "signal": "universe",
+      "universe": [
+        "Lord of the Rings"
+      ]
+    }
+  ],
+  "Samwise Gamgee": [
+    {
+      "rank": 0,
+      "qid": "Q219473",
+      "label": "Samwise Gamgee",
+      "description": "Hobbit from the Tolkien universe",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "Merry Brandybuck": [
+    {
+      "rank": 0,
+      "qid": "Q219498",
+      "label": "Meriadoc Brandybuck",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "The Fellowship of the Ring",
+        "Appendices of The Lord of the Rings"
+      ]
+    }
+  ],
+  "Pippin Took": [
+    {
+      "rank": 0,
+      "qid": "Q219493",
+      "label": "Peregrin Took",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "The Fellowship of the Ring",
+        "The Return of the King",
+        "Appendices of The Lord of the Rings"
+      ]
+    }
+  ],
+  "Bilbo Baggins": [
+    {
+      "rank": 0,
+      "qid": "Q185737",
+      "label": "Bilbo Baggins",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Hobbit",
+        "The Lord of the Rings",
+        "",
+        "The Fellowship of the Ring",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q16239090",
+      "label": "Bilbo Baggins",
+      "description": "Scottish band",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q63882909",
+      "label": "Bilbo Baggins",
+      "description": "musical character in the musical Lord of the Rings by A. R. Rahman",
+      "signal": "universe",
+      "universe": [
+        "Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 3,
+      "qid": "Q97870220",
+      "label": "Bilbo Baggins and my old dad: some not so random thoughts from a geriatrician in the time of COVID-19",
+      "description": "scientific article published on 25 July 2020",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Gandalf": [
+    {
+      "rank": 0,
+      "qid": "Q177499",
+      "label": "Gandalf",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Hobbit",
+        "The Lord of the Rings",
+        "",
+        "The Two Towers",
+        "The Silmarillion",
+        "The Fellowship of the Ring",
+        "",
+        ""
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q208870",
+      "label": "Gandalf",
+      "description": "Austrian composer",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q220967",
+      "label": "Gandalf",
+      "description": "Finnish melodic death metal band",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q587350",
+      "label": "Gandalf",
+      "description": "Norse mythical character",
+      "signal": "none",
+      "universe": [
+        "Norse mythology"
+      ]
+    },
+    {
+      "rank": 4,
+      "qid": "Q33057745",
+      "label": "Gandalf",
+      "description": "male given name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q3095082",
+      "label": "Gandalf",
+      "description": "late 1960s psychedelic rock group",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q105698819",
+      "label": "International Symposium on Games, Automata, Logics and Formal Verification",
+      "description": "conference series",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Aragorn": [
+    {
+      "rank": 0,
+      "qid": "Q180322",
+      "label": "Aragorn",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "",
+        "",
+        "The Silmarillion",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q2608783",
+      "label": "Aragorn I",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q102281041",
+      "label": "Aragorn Eloff",
+      "description": "South African philosopher and musician",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q4783733",
+      "label": "Aragorn",
+      "description": "racehorse",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q3549229",
+      "label": "Aragorn",
+      "description": "fictional winged horse in the Marvel Universe",
+      "signal": "none",
+      "universe": [
+        "Earth-616"
+      ]
+    },
+    {
+      "rank": 5,
+      "qid": "Q2450588",
+      "label": "Aragorn",
+      "description": "music from Hardy Mertens",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q18241882",
+      "label": "Aragorn",
+      "description": "rock group",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Boromir": [
+    {
+      "rank": 0,
+      "qid": "Q219504",
+      "label": "Boromir",
+      "description": "fictional character",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "House of Húrin"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q11961984",
+      "label": "Boromir",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion",
+        "The War of the Jewels",
+        "The Etymologies"
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q3642707",
+      "label": "Boromir of Gondor",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "Appendices of The Lord of the Rings",
+        "House of Húrin"
+      ]
+    },
+    {
+      "rank": 3,
+      "qid": "Q63882964",
+      "label": "Boromir",
+      "description": "musical character in the musical Lord of the Rings by A. R. Rahman",
+      "signal": "universe",
+      "universe": [
+        "Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 4,
+      "qid": "Q23826332",
+      "label": "BOROMIR IND",
+      "description": "Romanian company",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q18962821",
+      "label": "Boromir",
+      "description": "street in Geldrop, the Netherlands",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q125055553",
+      "label": "Boromir",
+      "description": "fictional character in Marvel Comics",
+      "signal": "none",
+      "universe": [
+        "Earth-616",
+        "Secret Wars II"
+      ]
+    }
+  ],
+  "Legolas": [
+    {
+      "rank": 0,
+      "qid": "Q213480",
+      "label": "Legolas",
+      "description": "fictional elf from Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q10556424",
+      "label": "Legolas",
+      "description": "horse",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q11349557",
+      "label": "Legolas",
+      "description": "Japanese-bred Thoroughbred racehorse",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q27968204",
+      "label": "Legolasia",
+      "description": "genus of wasp",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q136655143",
+      "label": "Legolas",
+      "description": "Nigerian music by odumodublvck",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q19323928",
+      "label": "Legolas",
+      "description": "street in Geldrop, the Netherlands",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q63882973",
+      "label": "Legolas Greenleaf",
+      "description": "musical character in the musical Lord of the Rings by A. R. Rahman",
+      "signal": "universe",
+      "universe": [
+        "Lord of the Rings"
+      ]
+    }
+  ],
+  "Gimli": [
+    {
+      "rank": 0,
+      "qid": "Q206818",
+      "label": "Gimli",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "",
+        "",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q1524758",
+      "label": "Gimli",
+      "description": "rural municipality in Manitoba, Canada",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q1659757",
+      "label": "Gimli",
+      "description": "town in Manitoba, Canada",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q610766",
+      "label": "Gimlé",
+      "description": "\"heaven\" in Norse mythology",
+      "signal": "none",
+      "universe": [
+        "Norse mythology",
+        "Völuspá"
+      ]
+    },
+    {
+      "rank": 4,
+      "qid": "Q29814315",
+      "label": "Guanylyl cyclase at 76C Dmel_CG42636",
+      "description": "protein found in Drosophila melanogaster",
+      "signal": "none",
+      "universe": [
+        "Periplasmic binding protein-like I",
+        "Nucleotide cyclase",
+        "Protein kinase-like domain superfamily",
+        "Serine-threonine/tyrosine-protein kinase, catalytic domain, protein family",
+        "Receptor, ligand binding region, protein family",
+        "Protein kinase domain, protein family",
+        "Adenylyl cyclase class-3/4/guanylyl cyclase family",
+        "Adenylyl cyclase class-4/guanylyl cyclase, conserved site, protein family"
+      ]
+    },
+    {
+      "rank": 5,
+      "qid": "Q3106666",
+      "label": "Gimli",
+      "description": "provincial electoral district in Manitoba, Canada",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q63882971",
+      "label": "Gimli",
+      "description": "musical character in the musical Lord of the Rings by A. R. Rahman",
+      "signal": "universe",
+      "universe": [
+        "Lord of the Rings"
+      ]
+    }
+  ],
+  "Sauron": [
+    {
+      "rank": 0,
+      "qid": "Q2281",
+      "label": "Sauron",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion",
+        "The Lord of the Rings",
+        "The Hobbit",
+        "Appendices of The Lord of the Rings",
+        "Unfinished Tales"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q576176",
+      "label": "Sauron",
+      "description": "spider genus",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q46997690",
+      "label": "Sauron",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q2915564",
+      "label": "Sauron",
+      "description": "fictional character in Marvel Comics",
+      "signal": "none",
+      "universe": [
+        "Earth-616",
+        "X-Men",
+        "Hulk and the Agents of S.M.A.S.H.",
+        "Uncanny X-Men"
+      ]
+    },
+    {
+      "rank": 4,
+      "qid": "Q29820711",
+      "label": "Sauron Dmel_CG7085",
+      "description": "protein found in Drosophila melanogaster",
+      "signal": "none",
+      "universe": [
+        "Golgi phosphoprotein 3-like",
+        "Golgi phosphoprotein 3-like domain superfamily"
+      ]
+    },
+    {
+      "rank": 5,
+      "qid": "Q29733771",
+      "label": "sau",
+      "description": "protein-coding gene in the species Drosophila melanogaster",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q42849632",
+      "label": "Sauron",
+      "description": "1977 board wargame",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Elrond": [
+    {
+      "rank": 0,
+      "qid": "Q208426",
+      "label": "Elrond",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Hobbit",
+        "The Lord of the Rings",
+        "The Silmarillion",
+        "",
+        "Appendices of The Lord of the Rings",
+        "Unfinished Tales"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q19116694",
+      "label": "Elrond",
+      "description": "street in Geldrop, the Netherlands",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q108884973",
+      "label": "Elrond Holding CZ",
+      "description": "Czech company",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q84345307",
+      "label": "Elrond Y L Teo",
+      "description": "researcher",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q117427828",
+      "label": "Princess Towers",
+      "description": "building in Ontario, Canada",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q218562",
+      "label": "Rivendell",
+      "description": "fictional city in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "Appendices of The Lord of the Rings",
+        "Unfinished Tales"
+      ]
+    },
+    {
+      "rank": 6,
+      "qid": "Q55763028",
+      "label": "ElRondeletiacomplejo en México",
+      "description": "scientific article",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Arwen": [
+    {
+      "rank": 0,
+      "qid": "Q206018",
+      "label": "Arwen",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "",
+        "",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q20000157",
+      "label": "Arwen",
+      "description": "female given name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q107378676",
+      "label": "Arwen",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q123871625",
+      "label": "Arwen",
+      "description": "Indonesian politician (born 1958 in Pekanbaru)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q52160937",
+      "label": "Arwen Gold",
+      "description": "Russian pornographic actress",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q61731671",
+      "label": "Arwen Elys Dayton",
+      "description": "American science fiction, fantasy and speculative fiction writer",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q103844433",
+      "label": "Arwen Wood",
+      "description": "British archaeologist, fl. 2020; Finds Liaison Officer for Buckinghamshire",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Galadriel": [
+    {
+      "rank": 0,
+      "qid": "Q204274",
+      "label": "Galadriel",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "The Silmarillion",
+        "Unfinished Tales",
+        "The Hobbit trilogy",
+        "",
+        "The Lord of the Rings: The Rings of Power"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q111266114",
+      "label": "Galadriel",
+      "description": "Austrian singer",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q10501962",
+      "label": "Galadriel",
+      "description": "Spanish band",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q13409193",
+      "label": "Galadriel",
+      "description": "Slovak band",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q85845976",
+      "label": "Galadriel",
+      "description": "Australian band",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q19161157",
+      "label": "Galadriel",
+      "description": "street in Geldrop, the Netherlands",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q125246242",
+      "label": "Galadriel",
+      "description": "female given name",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Celeborn": [
+    {
+      "rank": 0,
+      "qid": "Q719208",
+      "label": "Celeborn",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "The Silmarillion"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q5760069",
+      "label": "Celeborn",
+      "description": "fictional tree from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion"
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q18985055",
+      "label": "Celeborn",
+      "description": "street in Geldrop, the Netherlands",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q32156647",
+      "label": "Celeborn Creek",
+      "description": "creek in New Zealand",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q4749267",
+      "label": "Celeborn",
+      "description": "Wikimedia disambiguation page",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Glorfindel": [
+    {
+      "rank": 0,
+      "qid": "Q753773",
+      "label": "Glorfindel",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q63882953",
+      "label": "Glorfindel",
+      "description": "musical character in the musical Lord of the Rings by A. R. Rahman",
+      "signal": "universe",
+      "universe": [
+        "Lord of the Rings"
+      ]
+    }
+  ],
+  "Saruman": [
+    {
+      "rank": 0,
+      "qid": "Q216489",
+      "label": "Saruman",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "The Silmarillion",
+        "Unfinished Tales",
+        "",
+        "",
+        "The Lord of the Rings: The Two Towers",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q26239562",
+      "label": "Saruman",
+      "description": "village in Yapen Islands Regency, Papua, Indonesia",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q106940276",
+      "label": "Sarumanvirus",
+      "description": "genus of viruses",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q25181630",
+      "label": "Sarumana",
+      "description": "village in Sigi Regency, Central Sulawesi, Indonesia",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q56885926",
+      "label": "418532 Saruman",
+      "description": "asteroid",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q287388",
+      "label": "Even a Monkey Can Draw Manga",
+      "description": "Japanese manga series",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q19507530",
+      "label": "Saruman",
+      "description": "street in Geldrop, the Netherlands",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Gollum": [
+    {
+      "rank": 0,
+      "qid": "Q5580853",
+      "label": "Gollum",
+      "description": "genus of fishes",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 1,
+      "qid": "Q15007",
+      "label": "Gollum",
+      "description": "fictional character from The Hobbit",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Hobbit",
+        "The Lord of the Rings",
+        "",
+        "",
+        "",
+        "",
+        "The Lord of the Rings: Gollum"
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q102345",
+      "label": "Gollumjapyx smeagol",
+      "description": "species of Entognatha",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q13644858",
+      "label": "Gollumiella",
+      "description": "genus of insects",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q1108134",
+      "label": "Sulu gollumshark",
+      "description": "Gollum suluensis",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q589103",
+      "label": "slender smooth-hound",
+      "description": "species of shark (Gollum attenuatus)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q21230002",
+      "label": "Gollumudes",
+      "description": "genus of crustaceans",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Théoden": [
+    {
+      "rank": 0,
+      "qid": "Q308813",
+      "label": "Théoden",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q122978666",
+      "label": "Theoden",
+      "description": "male given name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q51448095",
+      "label": "Theoden Netoff",
+      "description": "researcher",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q108779243",
+      "label": "Theodense (Pauly-Wissowa)",
+      "description": "cross-reference in Paulys Realencyclopädie der classischen Altertumswissenschaft (RE)",
+      "signal": "none",
+      "universe": [
+        "Pauly–Wissowa"
+      ]
+    },
+    {
+      "rank": 4,
+      "qid": "Q19565960",
+      "label": "Theoden",
+      "description": "street in Geldrop, the Netherlands",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q85877612",
+      "label": "Teodenanda",
+      "description": "Gothic noble, daughter of Theodahad",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q27168638",
+      "label": "Theodenanda",
+      "description": "female given name",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Éomer": [
+    {
+      "rank": 0,
+      "qid": "Q216605",
+      "label": "Éomer",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q1941583",
+      "label": "Eomeropidae",
+      "description": "family of insects",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q21344542",
+      "label": "Eomerope",
+      "description": "genus of insects",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q12719645",
+      "label": "Eomer",
+      "description": "legendary king of the Angles",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q21254966",
+      "label": "Eomerope pacifica",
+      "description": "species of insect (fossil)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q21254953",
+      "label": "Eomerope macabeensis",
+      "description": "species of insect (fossil)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q21353467",
+      "label": "Eomerope asiatica",
+      "description": "species of insect (fossil)",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Éowyn": [
+    {
+      "rank": 0,
+      "qid": "Q716565",
+      "label": "Éowyn",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q110141231",
+      "label": "Eowyn Baughman",
+      "description": "Master of Science, atmospheric science, University of Washington",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q16910118",
+      "label": "Eowyn Ivey",
+      "description": "American writer",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q220957",
+      "label": "Rebecca Éowyn Denee Krueger",
+      "description": "singer, musician",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q10727030",
+      "label": "",
+      "description": "female given name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q141874088",
+      "label": "Éowyn",
+      "description": "female given name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q135917665",
+      "label": "Eowyn Mamalias",
+      "description": "Icelandic archer",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Faramir": [
+    {
+      "rank": 0,
+      "qid": "Q223468",
+      "label": "Faramir",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "Appendices of The Lord of the Rings",
+        "House of Húrin"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q23797196",
+      "label": "Faramir",
+      "description": "character of Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q19134789",
+      "label": "Faramir",
+      "description": "street in Geldrop, the Netherlands",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q12297499",
+      "label": "Faramir Took",
+      "description": "",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    },
+    {
+      "rank": 4,
+      "qid": "Q10411421",
+      "label": "Faramir's defense of Osgiliath",
+      "description": "",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    },
+    {
+      "rank": 5,
+      "qid": "Q5434815",
+      "label": "Faramir Colles",
+      "description": "colles on Titan",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q9257993",
+      "label": "Faramir",
+      "description": "Wikimedia disambiguation page",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Denethor": [
+    {
+      "rank": 0,
+      "qid": "Q718380",
+      "label": "Denethor",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "",
+        "Appendices of The Lord of the Rings",
+        "House of Húrin"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q1828562",
+      "label": "Denethor of Ossiriand",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion"
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q2716121",
+      "label": "Denethor I",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "Appendices of The Lord of the Rings",
+        "House of Húrin"
+      ]
+    },
+    {
+      "rank": 3,
+      "qid": "Q19015298",
+      "label": "Denethor",
+      "description": "street in Geldrop, the Netherlands",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q5221223",
+      "label": "Danthorpe",
+      "description": "village in the East Riding of Yorkshire, England, UK",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q1179862",
+      "label": "Denethor",
+      "description": "Wikimedia disambiguation page",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Gríma Wormtongue": [
+    {
+      "rank": 0,
+      "qid": "Q748450",
+      "label": "Gríma Wormtongue",
+      "description": "Lord of the Rings character",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        ""
+      ]
+    }
+  ],
+  "Isildur": [
+    {
+      "rank": 0,
+      "qid": "Q206324",
+      "label": "Isildur",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion",
+        "The Lord of the Rings",
+        "Appendices of The Lord of the Rings",
+        "The Lord of the Rings",
+        "The Lord of the Rings",
+        "",
+        "The Lord of the Rings: The Rings of Power"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q19852",
+      "label": "One Ring",
+      "description": "fictional object from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "Of the Rings of Power and the Third Age",
+        "The Hobbit",
+        "Appendices of The Lord of the Rings",
+        "Rings of Power"
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q1673984",
+      "label": "",
+      "description": "Swedish musical group",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q1358050",
+      "label": "Viktor Blom",
+      "description": "Swedish poker player",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q3661298",
+      "label": "House of Isildur",
+      "description": "Noble clan from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "Appendices of The Lord of the Rings",
+        "House of Elendil"
+      ]
+    },
+    {
+      "rank": 5,
+      "qid": "Q6081085",
+      "label": "Isildur's Bane",
+      "description": "Wikimedia disambiguation page",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Elendil": [
+    {
+      "rank": 0,
+      "qid": "Q719736",
+      "label": "Elendil",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q2629612",
+      "label": "Tar-Elendil",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "Appendices of The Lord of the Rings",
+        "Unfinished Tales"
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q3750696",
+      "label": "Elendilmir",
+      "description": "jewel in J. R. R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    },
+    {
+      "rank": 3,
+      "qid": "Q19116382",
+      "label": "Elendil",
+      "description": "street in Geldrop, the Netherlands",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q116718015",
+      "label": "",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q5861632",
+      "label": "Faithful",
+      "description": "fictional group of characters from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 6,
+      "qid": "Q134645103",
+      "label": "",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Arathorn II": [
+    {
+      "rank": 0,
+      "qid": "Q2068026",
+      "label": "Arathorn II",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion",
+        "Appendices of The Lord of the Rings"
+      ]
+    }
+  ],
+  "Gilraen": [
+    {
+      "rank": 0,
+      "qid": "Q2487902",
+      "label": "Gilraen",
+      "description": "character in the fantasy universe of The Lord of the Rings",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q18152949",
+      "label": "NumBuster!",
+      "description": "Mobile Phone",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q56535410",
+      "label": "Gilraen's Linnod : Function, Genre, Prototypes",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Eldarion": [
+    {
+      "rank": 0,
+      "qid": "Q1632303",
+      "label": "Eldarion",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "Appendices of The Lord of the Rings"
+      ]
+    }
+  ],
+  "Rosie Cotton": [
+    {
+      "rank": 0,
+      "qid": "Q7476340",
+      "label": "Rose Cotton",
+      "description": "fictional character",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        ""
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q75616071",
+      "label": "Rosie Louise Pack",
+      "description": "Peerage person ID=246998",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Treebeard": [
+    {
+      "rank": 0,
+      "qid": "Q754477",
+      "label": "Treebeard",
+      "description": "Ent from Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q63882988",
+      "label": "Treebeard",
+      "description": "musical character in the musical Lord of the Rings by A. R. Rahman",
+      "signal": "universe",
+      "universe": [
+        "Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q13081639",
+      "label": "Treebeard's Hill",
+      "description": "",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Two Towers"
+      ]
+    },
+    {
+      "rank": 3,
+      "qid": "Q130817879",
+      "label": "Treebeard: An Optimizing Compiler for Decision Tree Based ML Inference",
+      "description": "scientific article published on 03 November 2022",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Shelob": [
+    {
+      "rank": 0,
+      "qid": "Q1234661",
+      "label": "Shelob",
+      "description": "fictional character in The Lord of the Rings",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q135335577",
+      "label": "Shelob",
+      "description": "genus of arachnids",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q135335618",
+      "label": "Shelob inconstans",
+      "description": "species of arachnid",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q2266196",
+      "label": "Cirith Ungol",
+      "description": "fictional mountain pass",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        ""
+      ]
+    }
+  ],
+  "Balrog": [
+    {
+      "rank": 0,
+      "qid": "Q2249758",
+      "label": "Durin's Bane",
+      "description": "Balrog of Moria",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q716204",
+      "label": "Balrogs",
+      "description": "fictional creatures from the legendarium of J.R.R. Tolkien",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Fellowship of the Ring",
+        "The Silmarillion"
+      ]
+    }
+  ],
+  "Lord of the Nazgûl": [
+    {
+      "rank": 0,
+      "qid": "Q559524",
+      "label": "Witch-king of Angmar",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "",
+        "Appendices of The Lord of the Rings"
+      ]
+    }
+  ],
+  "Fellowship of the Ring": [
+    {
+      "rank": 0,
+      "qid": "Q127367",
+      "label": "",
+      "description": "2001 film directed by Peter Jackson",
+      "signal": "none",
+      "universe": [
+        "National Film Registry"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q208002",
+      "label": "The Fellowship of the Ring",
+      "description": "1954 novel by J. R. R. Tolkien, first volume of The Lord of the Rings",
+      "signal": "description",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q2071479",
+      "label": "Fellowship of the Ring",
+      "description": "fictional group from J. R. R. Tolkien's The Lord of the Rings",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        ""
+      ]
+    },
+    {
+      "rank": 3,
+      "qid": "Q36169006",
+      "label": "Fellowship of the rings: the replication of kinetoplast DNA.",
+      "description": "scientific article published on 01 August 2005",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q92816664",
+      "label": "Fellowship of the rings: a saga of strigolactones and other small signals",
+      "description": "scientific article published on 17 September 2019",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q80322401",
+      "label": "Fellowship of the rings",
+      "description": "scientific article published on 01 July 2004",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Nazgûl": [
+    {
+      "rank": 0,
+      "qid": "Q308661",
+      "label": "Nazgûl",
+      "description": "character group from J. R. R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        ""
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q13879490",
+      "label": "Nazgulia",
+      "description": "genus of insects",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q62533417",
+      "label": "Nazgul",
+      "description": "female given name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q103323789",
+      "label": "Nazgul Shamatayeva",
+      "description": "Ph.D. Karaganda State University 2019",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q115221231",
+      "label": "Nazgul Sadykova",
+      "description": "psychology researcher",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q102599511",
+      "label": "Nazgul Jenish",
+      "description": "Ph.D. University of Maryland College Park 2008",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q102375660",
+      "label": "Nazgul Asanalieva",
+      "description": "Dr. rer. nat. Universität Kassel 2011",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Rohirrim": [
+    {
+      "rank": 0,
+      "qid": "Q1798461",
+      "label": "Rohirrim",
+      "description": "fictional people from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "Appendices of The Lord of the Rings",
+        "Unfinished Tales"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q142060751",
+      "label": "Rohirrim",
+      "description": "American software company providing AI for government acquisition and proposal automation",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Ents": [
+    {
+      "rank": 0,
+      "qid": "Q380136",
+      "label": "Enterobacteriaceae",
+      "description": "family of bacteria",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 1,
+      "qid": "Q131027",
+      "label": "Entamoeba histolytica",
+      "description": "anaerobic parasitic protozoan",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q21102928",
+      "label": "Enterobacter cloacae subsp. cloacae ATCC 13047",
+      "description": "bacterial strain",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q21102927",
+      "label": "Enterobacter aerogenes KCTC 2190",
+      "description": "bacterial strain",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q4830453",
+      "label": "business",
+      "description": "organization undertaking commercial, industrial, or professional activity",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q189553",
+      "label": "otolaryngology",
+      "description": "surgical subspeciality concerned with ear, nose, and throat conditions",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q21102965",
+      "label": "Enterococcus faecalis V583",
+      "description": "bacterial strain",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 7,
+      "qid": "Q140014",
+      "label": "Enterococcus faecalis",
+      "description": "species of bacterium",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 8,
+      "qid": "Q21102966",
+      "label": "Enterococcus faecium DO",
+      "description": "bacterial strain",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 9,
+      "qid": "Q173799",
+      "label": "entertainment",
+      "description": "activity that holds attention or gives pleasure",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 10,
+      "qid": "Q20641742",
+      "label": "",
+      "description": "database for gene-specific information",
+      "signal": "none",
+      "universe": [
+        "Entrez",
+        "BLOD: Biomedical Linked Open Datasets"
+      ]
+    },
+    {
+      "rank": 11,
+      "qid": "Q44762",
+      "label": "Entre Ríos Province",
+      "description": "province of Argentina",
+      "signal": "none",
+      "universe": [
+        "South America Midwest Integrated Zone"
+      ]
+    },
+    {
+      "rank": 12,
+      "qid": "Q2099",
+      "label": "Entoloma",
+      "description": "genus of fungi",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 13,
+      "qid": "Q140010",
+      "label": "Enterococcus faecium",
+      "description": "species of bacterium",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 14,
+      "qid": "Q6881511",
+      "label": "enterprise",
+      "description": "organizational unit producing goods or services, which benefits from a certain degree of autonomy in decision-making, especially for the allocation of its current resources",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 15,
+      "qid": "Q47161189",
+      "label": "Entomological Review",
+      "description": "scientific journal",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 16,
+      "qid": "Q131524",
+      "label": "entrepreneur",
+      "description": "person who organizes and runs a business venture, assuming its business risks",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 17,
+      "qid": "Q1266546",
+      "label": "record linkage",
+      "description": "joining records or entities from different data sets that may or may not share a common identifier and matching the entities based on their properties",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 18,
+      "qid": "Q37192538",
+      "label": "Ent",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 19,
+      "qid": "Q5323129",
+      "label": "EIDR",
+      "description": "global unique identifier system for audio visual objects",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 20,
+      "qid": "Q167934",
+      "label": "serotonin",
+      "description": "monoamine neurotransmitter",
+      "signal": "none",
+      "universe": [
+        "G protein-coupled serotonin receptor activity",
+        "serotonin binding",
+        "serotonin receptor activity",
+        "serotonin biosynthetic process from tryptophan",
+        "response to serotonin",
+        "cellular response to serotonin",
+        "serotonin:sodium symporter activity",
+        "serotonin transport",
+        "synaptic transmission, serotonergic",
+        "serotonin uptake",
+        "serotonin metabolic process",
+        "serotonin biosynthetic process",
+        "serotonin catabolic process"
+      ]
+    },
+    {
+      "rank": 21,
+      "qid": "Q1253087",
+      "label": "Enterobius vermicularis",
+      "description": "species of worm",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 22,
+      "qid": "Q3055126",
+      "label": "entomologist",
+      "description": "zoologist specializing the study of insects (and often other arthropods)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 23,
+      "qid": "Q217776",
+      "label": "ESPN",
+      "description": "American broadcast sports network",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 24,
+      "qid": "Q59496158",
+      "label": "not yet determined",
+      "description": "entity for which the value has not been determined yet (for \"cannot be determined\" use unknown/Q24238356)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 25,
+      "qid": "Q147393",
+      "label": "Enterocytozoon bieneusi",
+      "description": "species of microsporidian fungi",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 26,
+      "qid": "Q10485005",
+      "label": "Entyloma",
+      "description": "genus of fungi",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 27,
+      "qid": "Q156103",
+      "label": "gastroenteritis",
+      "description": "medical condition characterized by inflammation of the stomach and/or small intestine",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 28,
+      "qid": "Q1936391",
+      "label": "Entomobryidae",
+      "description": "family of arthropods",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 29,
+      "qid": "Q6034931",
+      "label": "Enterobacterales",
+      "description": "order of bacteria",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 30,
+      "qid": "Q83319",
+      "label": "typhoid fever",
+      "description": "bacterial infectious disorder contracted by consumption of food or drink contaminated with Salmonella typhi. This disorder is common in developing countries and can be treated with antibiotics.",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 31,
+      "qid": "Q23072870",
+      "label": "Enteromius",
+      "description": "genus of fishes",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 32,
+      "qid": "Q274678",
+      "label": "Entrevaux",
+      "description": "commune in Alpes-de-Haute-Provence, France",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 33,
+      "qid": "Q10484814",
+      "label": "Entomobrya",
+      "description": "genus of arthropods",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 34,
+      "qid": "Q277760",
+      "label": "gatehouse",
+      "description": "building enclosing or accompanying a gateway",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 35,
+      "qid": "Q52004125",
+      "label": "allowed-entity-types constraint",
+      "description": "type of constraint for Wikidata properties: used to specify that a property may only be used on a certain listed entity type: Wikibase item, Wikibase property, lexeme, form, sense, Wikibase MediaInfo",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 36,
+      "qid": "Q16981651",
+      "label": "Enterococcus hirae",
+      "description": "species of bacterium",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 37,
+      "qid": "Q19904074",
+      "label": "Entamoeba invadens",
+      "description": "species of Tubulinea",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 38,
+      "qid": "Q2606031",
+      "label": "Entedon",
+      "description": "genus of insects",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 39,
+      "qid": "Q4532108",
+      "label": "Entomophthora",
+      "description": "genus of fungi",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 40,
+      "qid": "Q13567617",
+      "label": "Entodon",
+      "description": "genus of plants",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 41,
+      "qid": "Q3539945",
+      "label": "Entamoeba dispar",
+      "description": "species of amoebae",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 42,
+      "qid": "Q1007162",
+      "label": "Enter",
+      "description": "cadastral populated place in the Netherlands",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 43,
+      "qid": "Q275033",
+      "label": "Entertainment Weekly",
+      "description": "American entertainment magazine published by People Inc.",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 44,
+      "qid": "Q39286",
+      "label": "entomology",
+      "description": "scientific study of insects",
+      "signal": "none",
+      "universe": [
+        "arthropodology"
+      ]
+    },
+    {
+      "rank": 45,
+      "qid": "Q949694",
+      "label": "amebiasis",
+      "description": "human protozoa disease",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 46,
+      "qid": "Q17289087",
+      "label": "Entosthodon",
+      "description": "genus of plants",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 47,
+      "qid": "Q5380153",
+      "label": "Entephria",
+      "description": "genus of insects",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 48,
+      "qid": "Q5380235",
+      "label": "Enterographa",
+      "description": "genus of fungi",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 49,
+      "qid": "Q211970",
+      "label": "Entebbe",
+      "description": "city in Uganda",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 50,
+      "qid": "Q4532135",
+      "label": "Encyclopedic Lexicon",
+      "description": "encyclopedic dictionary",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 51,
+      "qid": "Q521036",
+      "label": "Institut national des sciences appliquées de Strasbourg",
+      "description": "French engineering and architecture institut in Strasbourg",
+      "signal": "none",
+      "universe": [
+        "site universitaire alsacien"
+      ]
+    },
+    {
+      "rank": 52,
+      "qid": "Q115390424",
+      "label": "Entsar Saheb",
+      "description": "researcher",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 53,
+      "qid": "Q831204",
+      "label": "Entschenkopf",
+      "description": "massif of the Allgäu Alps in Bavaria, Germany",
+      "signal": "none",
+      "universe": [
+        "Nebelhorn Chain",
+        "Daumen Group"
+      ]
+    },
+    {
+      "rank": 54,
+      "qid": "Q23083843",
+      "label": "enterobactin exporter EntS ECL_03110",
+      "description": "microbial gene found in Enterobacter cloacae subsp. cloacae ATCC 13047",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 55,
+      "qid": "Q23087903",
+      "label": "enterobactin exporter EntS b0591",
+      "description": "microbial gene found in Escherichia coli str. K-12 substr. MG1655",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 56,
+      "qid": "Q23412957",
+      "label": "nrsD, nreB; nickel permease involved in nickel and cobalt tolerance BDGL_003502",
+      "description": "microbial gene found in Acinetobacter pittii PHEA-2",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 57,
+      "qid": "Q23594235",
+      "label": "NrsD, nreB; nickel permease involved in nickel and cobalt tolerance BDGL_003502",
+      "description": "microbial protein found in Acinetobacter pittii PHEA-2",
+      "signal": "none",
+      "universe": [
+        "Transmembrane secretion effector",
+        "MFS transporter superfamily",
+        "membrane protein",
+        "Major facilitator superfamily domain"
+      ]
+    },
+    {
+      "rank": 58,
+      "qid": "Q24139255",
+      "label": "Enterobactin exporter EntS b0591",
+      "description": "microbial protein found in Escherichia coli str. K-12 substr. MG1655",
+      "signal": "none",
+      "universe": [
+        "Enterobactin exporter, EntS",
+        "MFS transporter superfamily",
+        "Major facilitator superfamily domain"
+      ]
+    },
+    {
+      "rank": 59,
+      "qid": "Q24135682",
+      "label": "Enterobactin exporter EntS ECL_03110",
+      "description": "microbial protein found in Enterobacter cloacae subsp. cloacae ATCC 13047",
+      "signal": "none",
+      "universe": [
+        "Transmembrane secretion effector",
+        "MFS transporter superfamily",
+        "membrane protein",
+        "Major facilitator superfamily domain"
+      ]
+    },
+    {
+      "rank": 60,
+      "qid": "Q19393394",
+      "label": "Trysil Airport",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 61,
+      "qid": "Q15120934",
+      "label": "Encyclopedia Georgia",
+      "description": "encyclopedia of Georgia",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 62,
+      "qid": "Q59208960",
+      "label": "Entsū-ji Temple",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 63,
+      "qid": "Q11394884",
+      "label": "Entsū-ji Temple",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 64,
+      "qid": "Q16543739",
+      "label": "Entscho Wladow",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 65,
+      "qid": "Q102359275",
+      "label": "Entsar Ahmed Abdalla Abdel-Rehim",
+      "description": "Ph.D. Freie Universität Berlin 2004",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 66,
+      "qid": "Q100443264",
+      "label": "Entsar R Abd-Allah",
+      "description": "researcher",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 67,
+      "qid": "Q37455941",
+      "label": "Entsminger",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 68,
+      "qid": "Q3487623",
+      "label": "Entomological Society of America",
+      "description": "scientific society in the United States",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 69,
+      "qid": "Q698306",
+      "label": "Enzo Cucchi",
+      "description": "Italian painter (born 1949)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 70,
+      "qid": "Q1413905",
+      "label": "European Network of Transmission System Operators for Electricity",
+      "description": "organization representing European transmission system operators",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 71,
+      "qid": "Q1370392",
+      "label": "Sengai",
+      "description": "Japanese artist (1750-1837)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 72,
+      "qid": "Q2513667",
+      "label": "European Network of Transmission System Operators for Gas",
+      "description": "organization",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 73,
+      "qid": "Q127774268",
+      "label": "entS",
+      "description": "enterobactin exporter EntS",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 74,
+      "qid": "Q11030584",
+      "label": "Entscheidungsproblem",
+      "description": "in computer science, the impossible task of algorithmically determining whether a given statement is provable from the axioms",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 75,
+      "qid": "Q47423610",
+      "label": "Gökçe Şimşek",
+      "description": "Turkish researcher (born 2000)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 76,
+      "qid": "Q16132884",
+      "label": "Encyclopaedia of Religious Zionism",
+      "description": "bio-bibliographical encyclopedia",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 77,
+      "qid": "Q1345459",
+      "label": "Entsorgungsbetriebe der Landeshauptstadt Wiesbaden",
+      "description": "company",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 78,
+      "qid": "Q153283",
+      "label": "",
+      "description": "asteroid",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 79,
+      "qid": "Q131312722",
+      "label": "Entschenrücken",
+      "description": "eastern back of Entschenkopf in the Allgäu Alps in Bavaria, Germany",
+      "signal": "none",
+      "universe": [
+        "Entschenkopf"
+      ]
+    },
+    {
+      "rank": 80,
+      "qid": "Q134380859",
+      "label": "Entschendorf",
+      "description": "cadastral municipality in Südoststeiermark district, Austria",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 81,
+      "qid": "Q135444338",
+      "label": "Entsū-in Temple",
+      "description": "Buddhist temple in Gosen, Japan",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 82,
+      "qid": "Q139880154",
+      "label": "Entstehung und Entwicklung der Klasse der besitzlosen Lohnarbeiter in Halle",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 83,
+      "qid": "Q139879746",
+      "label": "Entscheidungsfindung und Entscheidungsvermeidung in der Hanse. Das Beispiel der Sunddurchfahrt um 1440",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 84,
+      "qid": "Q131312829",
+      "label": "Vordere Entschenalpe",
+      "description": "mountain pasture with alpine cabin in the Allgäu Prealps in Bavaria, Germany",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 85,
+      "qid": "Q124679941",
+      "label": "Entsua",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 86,
+      "qid": "Q135444492",
+      "label": "Entsū-ji Temple",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 87,
+      "qid": "Q111757722",
+      "label": "Entschiltsch",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 88,
+      "qid": "Q131367671",
+      "label": "Entschenalpe",
+      "description": "mountain pasture in the Allgäu Alps in Bavaria, Germany",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 89,
+      "qid": "Q29019798",
+      "label": "Encyclopedia of great men in Israel",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 90,
+      "qid": "Q84225382",
+      "label": "Entsar A Saad",
+      "description": "researcher",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 91,
+      "qid": "Q4470538",
+      "label": "Ukrainian Encyclopedia (publishing)",
+      "description": "Ukrainian publishing house",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 92,
+      "qid": "Q47498508",
+      "label": "Entscheidungen",
+      "description": "Gerhard Schröder's autobiography",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 93,
+      "qid": "Q3055370",
+      "label": "Entsū-in Temple",
+      "description": "Buddhist temple in Miyagi Prefecture, Japan",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 94,
+      "qid": "Q104635257",
+      "label": "Encyclopedia of Ukraine (Munich, 1949–95)",
+      "description": "Ukrainian-language encyclopedia of Ukraine",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 95,
+      "qid": "Q27719094",
+      "label": "Decisions of the Federal Court of Justice in Civil Law Matters",
+      "description": "Collection of decisions of the Federal Court of Justice in civil law matters",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 96,
+      "qid": "Q110202337",
+      "label": "Entstehung und Untergang der Staaten",
+      "description": "article in: Handbuch der Politik",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 97,
+      "qid": "Q96699023",
+      "label": "Entsykpopedychnyi Visnyk Ukrainy [The Encyclopedia Herald of Ukraine]",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 98,
+      "qid": "Q11119490",
+      "label": "Entsotayakha",
+      "description": "river in Nenets AO, Russia",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 99,
+      "qid": "Q114876811",
+      "label": "Encyclopedia of men and women in the Bible",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 100,
+      "qid": "Q6667893",
+      "label": "Ent",
+      "description": "tree-ish race from J. R. R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    }
+  ],
+  "Uruk-hai": [
+    {
+      "rank": 0,
+      "qid": "Q7515806",
+      "label": "Uruk-hai",
+      "description": "Orcish race from J. R. R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q9367235",
+      "label": "Uruk-Hai",
+      "description": "Austrian band",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q5839840",
+      "label": "Uruk-hai sword",
+      "description": "",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 3,
+      "qid": "Q194061",
+      "label": "orc",
+      "description": "mythical race of bulky humanoid creatures",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q61846453",
+      "label": "",
+      "description": "Wikimedia disambiguation page",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Rangers of the North": [
+    {
+      "rank": 0,
+      "qid": "Q2292830",
+      "label": "Rangers of the North",
+      "description": "Human group from J. R. R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q65058758",
+      "label": "Rangers of the North: The Kingdom of Arthedain",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Three Hunters": [
+    {
+      "rank": 0,
+      "qid": "Q23699677",
+      "label": "Three Hunters in a Rocky Landscape",
+      "description": "painting by Sawrey Gilpin",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 1,
+      "qid": "Q65018530",
+      "label": "Three Hunters and Two Dogs near a Pool",
+      "description": "print in the National Gallery of Art (NGA 10419)",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Dead Men of Dunharrow": [
+    {
+      "rank": 0,
+      "qid": "Q2862943",
+      "label": "Dead Men of Dunharrow",
+      "description": "",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    }
+  ],
+  "Corsairs of Umbar": [
+    {
+      "rank": 0,
+      "qid": "Q5173143",
+      "label": "Corsairs of Umbar",
+      "description": "human people from J. R. R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    }
+  ],
+  "The Shire": [
+    {
+      "rank": 0,
+      "qid": "Q218728",
+      "label": "The Shire",
+      "description": "fictional region in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Hobbit",
+        "The Lord of the Rings",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q1353426",
+      "label": "The Shirelles",
+      "description": "African American girl group",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q66439801",
+      "label": "Rosa 'Cinco de Mayo'",
+      "description": "Floribunda rose cultivar",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q17028331",
+      "label": "The Shire",
+      "description": "television series",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q122549986",
+      "label": "The Shire",
+      "description": "populated place in East Baton Rouge Parish, Louisiana, United States",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q1070234",
+      "label": "Shire Hall",
+      "description": "Grade I listed building in Monmouth. Courthouse",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q1387066",
+      "label": "East Stirlingshire F.C.",
+      "description": "association football club",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Rivendell": [
+    {
+      "rank": 0,
+      "qid": "Q218562",
+      "label": "Rivendell",
+      "description": "fictional city in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "Appendices of The Lord of the Rings",
+        "Unfinished Tales"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q3433479",
+      "label": "Rivendell",
+      "description": "Austrian band",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q116136275",
+      "label": "Rivendellvirales",
+      "description": "order of viruses",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q133815853",
+      "label": "Rivendell",
+      "description": "2018 song by Bedoes",
+      "signal": "none",
+      "universe": [
+        "Kwiat Polskiej Młodzieży"
+      ]
+    },
+    {
+      "rank": 4,
+      "qid": "Q111873747",
+      "label": "Rivendell",
+      "description": "hotel in Dumfries, United Kingdom",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q111413430",
+      "label": "Rivendell",
+      "description": "hotel in Windhoek, Namibia",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q26509602",
+      "label": "Rivendell",
+      "description": "building in Marsh Gibbon, Aylesbury Vale, Buckinghamshire, England, UK",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Moria": [
+    {
+      "rank": 0,
+      "qid": "Q46854",
+      "label": "Moria",
+      "description": "fictional country in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "The Silmarillion",
+        "Unfinished Tales"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q95500248",
+      "label": "Khazad-dûm",
+      "description": "musical group",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q3932040",
+      "label": "Dwarf kingdom of the Dwarrowdelf",
+      "description": "fictional country in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    },
+    {
+      "rank": 3,
+      "qid": "Q244187",
+      "label": "Moria",
+      "description": "free Rogue-like video game",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q6912125",
+      "label": "Moria",
+      "description": "role-playing video game",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q27216487",
+      "label": "Moria",
+      "description": "genus of Gastropoda",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q127770",
+      "label": "Witzelsucht",
+      "description": "human neurological disorder",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 7,
+      "qid": "Q569869",
+      "label": "In Praise of Folly",
+      "description": "1509 essay by Desiderius Erasmus",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 8,
+      "qid": "Q135103118",
+      "label": "Moria",
+      "description": "genus of protists",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 9,
+      "qid": "Q22662670",
+      "label": "Moriarty",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 10,
+      "qid": "Q647874",
+      "label": "Moriat",
+      "description": "commune in Puy-de-Dôme, France",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 11,
+      "qid": "Q30752848",
+      "label": "Moria refugee camp",
+      "description": "refugee camp in Lesvos, Greece",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 12,
+      "qid": "Q1814710",
+      "label": "Moriah",
+      "description": "female given name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 13,
+      "qid": "Q14877073",
+      "label": "Moriaphila",
+      "description": "genus of insects",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 14,
+      "qid": "Q68518543",
+      "label": "Moria",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 15,
+      "qid": "Q18773402",
+      "label": "Moria",
+      "description": "Rijksmonument complex",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 16,
+      "qid": "Q20978866",
+      "label": "Moriah",
+      "description": "location in the Book of Genesis",
+      "signal": "none",
+      "universe": [
+        "Book of Genesis"
+      ]
+    },
+    {
+      "rank": 17,
+      "qid": "Q6912131",
+      "label": "Moria",
+      "description": "political party",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 18,
+      "qid": "Q1947806",
+      "label": "Moria",
+      "description": "nymph in Greek mythology",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 19,
+      "qid": "Q6912148",
+      "label": "Moriarty",
+      "description": "given name (Moriarty)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 20,
+      "qid": "Q3324066",
+      "label": "moria",
+      "description": "childish euphoria",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 21,
+      "qid": "Q6912127",
+      "label": "Moria",
+      "description": "type of public olive tree in ancient Greece",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 22,
+      "qid": "Q18614563",
+      "label": "Moria",
+      "description": "760th strip of the webcomic xkcd",
+      "signal": "none",
+      "universe": [
+        "xkcd"
+      ]
+    },
+    {
+      "rank": 23,
+      "qid": "Q105483632",
+      "label": "Moriamé",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 24,
+      "qid": "Q37528967",
+      "label": "Morian",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 25,
+      "qid": "Q17598499",
+      "label": "Moria",
+      "description": "house in Moerdijk, Netherlands",
+      "signal": "none",
+      "universe": [
+        "Moria"
+      ]
+    },
+    {
+      "rank": 26,
+      "qid": "Q5398895",
+      "label": "Morian",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 27,
+      "qid": "Q101582990",
+      "label": "Moria",
+      "description": "electoral ward in Tanur Municipality, Kerala, India",
+      "signal": "none",
+      "universe": [
+        "Tanur Municipality"
+      ]
+    },
+    {
+      "rank": 28,
+      "qid": "Q59132804",
+      "label": "Moria",
+      "description": "plantation in Surinam",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 29,
+      "qid": "Q17598500",
+      "label": "Moria",
+      "description": "farm in Moerdijk, Netherlands",
+      "signal": "none",
+      "universe": [
+        "Moria"
+      ]
+    },
+    {
+      "rank": 30,
+      "qid": "Q108450121",
+      "label": "Moriarty O’Brien",
+      "description": "Roman Catholic clergyman",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 31,
+      "qid": "Q111603131",
+      "label": "Moriah Evans",
+      "description": "American choreographer",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 32,
+      "qid": "Q19054298",
+      "label": "Moriarty, Henry Augustus (DNB12)",
+      "description": "entry in Dictionary of National Biography",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 33,
+      "qid": "Q106123182",
+      "label": "Moria nipponica",
+      "description": "species of mollusc",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 34,
+      "qid": "Q108463576",
+      "label": "Moriarty Kearney",
+      "description": "Roman Catholic clergyman",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 35,
+      "qid": "Q100274922",
+      "label": "Moriami",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 36,
+      "qid": "Q76425882",
+      "label": "Moriaud",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 37,
+      "qid": "Q106365977",
+      "label": "Moriano",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 38,
+      "qid": "Q1350842",
+      "label": "Moriaki Watanabe",
+      "description": "Japanese impresario, translator and writer (1933-2021)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 39,
+      "qid": "Q114246930",
+      "label": "Moriana Hernández",
+      "description": "socióloga, militante política, sindical y feminista uruguaya",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 40,
+      "qid": "Q21645923",
+      "label": "Moria, Lesbos",
+      "description": "village on Lesbos island, Greece",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 41,
+      "qid": "Q65111024",
+      "label": "Moriaud-Billod",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 42,
+      "qid": "Q103737610",
+      "label": "Moria Mahanaimy",
+      "description": "researcher",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 43,
+      "qid": "Q103319493",
+      "label": "Moriah J. Bellenger",
+      "description": "Ph.D. Oregon State University 2010",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 44,
+      "qid": "Q100736672",
+      "label": "Moriah Pellowe",
+      "description": "researcher",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 45,
+      "qid": "Q100276335",
+      "label": "Moriates",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 46,
+      "qid": "Q46445",
+      "label": "Moriago della Battaglia",
+      "description": "Italian comune",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 47,
+      "qid": "Q24852571",
+      "label": "Poppy",
+      "description": "American singer",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 48,
+      "qid": "Q5355696",
+      "label": "Morialta",
+      "description": "state electoral district of South Australia",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 49,
+      "qid": "Q6912134",
+      "label": "Moria Casán",
+      "description": "Argentine actress and TV personality",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 50,
+      "qid": "Q86845963",
+      "label": "Moriah E Thomason",
+      "description": "researcher",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 51,
+      "qid": "Q24900882",
+      "label": "Jacob Collier",
+      "description": "British musician (born 1994)",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Lothlórien": [
+    {
+      "rank": 0,
+      "qid": "Q308659",
+      "label": "Lothlórien",
+      "description": "fictional country in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "Unfinished Tales"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q125464955",
+      "label": "Lothlorien",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q139752613",
+      "label": "Lothlorien Conservation Covenant",
+      "description": "conservation covenant in Tasmania, Australia",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q105122891",
+      "label": "Lothlorien Hall",
+      "description": "building",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q26287512",
+      "label": "Lothlorien  Manor Cottage",
+      "description": "cottage in Burbage, Wiltshire, England, UK",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q113370232",
+      "label": "Lothlorien Emporium And Toy Museum",
+      "description": "museum in Moffat, Scotland, UK",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q125470544",
+      "label": "",
+      "description": "Wikimedia disambiguation page",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Mordor": [
+    {
+      "rank": 0,
+      "qid": "Q202886",
+      "label": "Mordor",
+      "description": "fictional country in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "Akallabêth"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q134167744",
+      "label": "Mordor",
+      "description": "science fiction fanzine",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q4044520",
+      "label": "Mordor",
+      "description": "Russian rock band",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q20671837",
+      "label": "Mordor Macula",
+      "description": "large dark area near Charon's north pole",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q65952300",
+      "label": "Mordor",
+      "description": "Swiss industrial/doom metal band",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q6910838",
+      "label": "Mordor: The Depths of Dejenol",
+      "description": "1995 video game",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q56340303",
+      "label": "Mordor",
+      "description": "informal name of group of office buildings located in district Mokotów in Warsaw",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Middle-earth": [
+    {
+      "rank": 0,
+      "qid": "Q79734",
+      "label": "Middle-earth",
+      "description": "fictional continent in Arda",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Hobbit",
+        "The Lord of the Rings",
+        "The Silmarillion",
+        "Unfinished Tales",
+        "The History of Middle-earth",
+        "The Children of Húrin",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q15709637",
+      "label": "Middle-earth: Shadow of Mordor",
+      "description": "2014 video game",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q28859887",
+      "label": "Middle-earth: Shadow of War",
+      "description": "2017 video game",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q1621322",
+      "label": "Middle-earth man",
+      "description": "humanoid species from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion",
+        "Children of Ilúvatar"
+      ]
+    },
+    {
+      "rank": 4,
+      "qid": "Q92204212",
+      "label": "Middle-earth: Shadow of Mordor - Game of the Year Edition",
+      "description": "video game edition",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q6841309",
+      "label": "Middle Earth",
+      "description": "album by Bob Catley",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q108371191",
+      "label": "Middle-earth",
+      "description": "video game series",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Gondor": [
+    {
+      "rank": 0,
+      "qid": "Q213586",
+      "label": "Gondor",
+      "description": "fictional country in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "Appendices of The Lord of the Rings",
+        "The Silmarillion",
+        "Unfinished Tales"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q61359737",
+      "label": "Göndör",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q1387984",
+      "label": "Gondoriz",
+      "description": "civil parish in the municipality of Arcos de Valdevez, Portugal",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q581381",
+      "label": "Gondoriz",
+      "description": "civil parish in the municipality of Terras de Bouro, Portugal",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q11031020",
+      "label": "Gondoriyo",
+      "description": "subdistrict in Semarang City, Central Java, Indonesia",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q14629918",
+      "label": "Gondoruso",
+      "description": "village in Lumajang Regency, East Java, Indonesia",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q113016061",
+      "label": "",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Rohan": [
+    {
+      "rank": 0,
+      "qid": "Q2162146",
+      "label": "Rohan",
+      "description": "male given name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 1,
+      "qid": "Q128962",
+      "label": "Rohan",
+      "description": "commune in Morbihan, France",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q36892666",
+      "label": "Rohan",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q25125894",
+      "label": "Rohan",
+      "description": "name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q509227",
+      "label": "Rohan Dennis",
+      "description": "Australian racing cyclist",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q220110",
+      "label": "Rohan",
+      "description": "fictional country in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 6,
+      "qid": "Q109463239",
+      "label": "Rohan",
+      "description": "Indian businessperson (born 1988, child of Upendra Kumar)",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Arnor": [
+    {
+      "rank": 0,
+      "qid": "Q1686433",
+      "label": "Arnór",
+      "description": "male given name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 1,
+      "qid": "Q213223",
+      "label": "Arnor",
+      "description": "fictional country in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion",
+        "Appendices of The Lord of the Rings",
+        "Unfinished Tales"
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q557163",
+      "label": "Arnór Guðjohnsen",
+      "description": "Icelandic association football player",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q697887",
+      "label": "Arnórsson",
+      "description": "Icelandic patronymic",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q16419893",
+      "label": "Arnór Helgason",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q116148430",
+      "label": "Arnorvirus",
+      "description": "genus of viruses",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q3101395",
+      "label": "George Arnald",
+      "description": "British artist (1763-1841)",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Ithilien": [
+    {
+      "rank": 0,
+      "qid": "Q1752756",
+      "label": "Ithilien",
+      "description": "fictional place in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q28827909",
+      "label": "Ithilien",
+      "description": "Belgian Folk Metal Band",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q132011914",
+      "label": "",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Bree": [
+    {
+      "rank": 0,
+      "qid": "Q275863",
+      "label": "Bree",
+      "description": "city in Limburg, Belgium",
+      "signal": "none",
+      "universe": [
+        "Emergency rescue zone North Limburg",
+        "Police Zone CARMA"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q3644172",
+      "label": "Bree",
+      "description": "female given name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q16275080",
+      "label": "Bree",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q625486",
+      "label": "Brée",
+      "description": "commune in Mayenne, France",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q48978764",
+      "label": "Bree",
+      "description": "name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q235053",
+      "label": "Bree Olson",
+      "description": "former American pornographic actress (born 1986)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q16533987",
+      "label": "Bree Daniels",
+      "description": "American pornographic actress",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 7,
+      "qid": "Q63116575",
+      "label": "Brée",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 8,
+      "qid": "Q601836",
+      "label": "Bree Van de Kamp",
+      "description": "fictional character on Desperate Housewives",
+      "signal": "none",
+      "universe": [
+        "Desperate Housewives"
+      ]
+    },
+    {
+      "rank": 9,
+      "qid": "Q21509072",
+      "label": "Breen",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 10,
+      "qid": "Q15956282",
+      "label": "Breel Embolo",
+      "description": "Swiss footballer",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 11,
+      "qid": "Q769580",
+      "label": "Breedon on the Hill",
+      "description": "village in Leicestershire, England, UK",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 12,
+      "qid": "Q88219854",
+      "label": "Erica Bree Rosenblum",
+      "description": "American herpetologist and evolutionary biologist",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 13,
+      "qid": "Q813687",
+      "label": "breech presentation",
+      "description": "malpresentation of the fetus at near term or during labor with the fetal cephalic pole in the fundus of the uterus",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 14,
+      "qid": "Q59722621",
+      "label": "Bree",
+      "description": "electoral district in County Wexford, Ireland",
+      "signal": "none",
+      "universe": [
+        "Wexford"
+      ]
+    },
+    {
+      "rank": 15,
+      "qid": "Q1160573",
+      "label": "horse breed",
+      "description": "selectively bred form of the domesticated horse",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 16,
+      "qid": "Q731638",
+      "label": "Bree",
+      "description": "fictional village in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 17,
+      "qid": "Q16860387",
+      "label": "Breed",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 18,
+      "qid": "Q38829",
+      "label": "breed",
+      "description": "group of domestic animals with a distinctive phenotype",
+      "signal": "none",
+      "universe": [
+        "animal breeding"
+      ]
+    },
+    {
+      "rank": 19,
+      "qid": "Q16860388",
+      "label": "Breese",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 20,
+      "qid": "Q37470275",
+      "label": "Breeze",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 21,
+      "qid": "Q18968210",
+      "label": "Bree",
+      "description": "street in Middelburg, the Netherlands",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 22,
+      "qid": "Q139577109",
+      "label": "Bree Brooks",
+      "description": "American pornographic actress, born 1979",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 23,
+      "qid": "Q2348209",
+      "label": "Breeding Science",
+      "description": "scientific journal",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 24,
+      "qid": "Q4960215",
+      "label": "Breeden",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 25,
+      "qid": "Q4096404",
+      "label": "Bree",
+      "description": "town in Leinster, Ireland",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 26,
+      "qid": "Q1524582",
+      "label": "rancher",
+      "description": "person who raises livestock on a ranch",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 27,
+      "qid": "Q15622363",
+      "label": "sheep breed",
+      "description": "breed of sheep",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 28,
+      "qid": "Q765421",
+      "label": "Breed",
+      "description": "song by Nirvana",
+      "signal": "none",
+      "universe": [
+        "Nevermind"
+      ]
+    },
+    {
+      "rank": 29,
+      "qid": "Q155700",
+      "label": "",
+      "description": "American singer and rapper (born 1989)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 30,
+      "qid": "Q1388896",
+      "label": "Breezeblocks",
+      "description": "2012 single by Alt-J",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 31,
+      "qid": "Q20048108",
+      "label": "Jodi Taylor",
+      "description": "American pornographic actress",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 32,
+      "qid": "Q21770467",
+      "label": "Bree",
+      "description": "town in Bree municipality, Belgium",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 33,
+      "qid": "Q18983273",
+      "label": "William Thomas Bree",
+      "description": "English cleric, botanist and entomologist (1787-1868)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 34,
+      "qid": "Q2123501",
+      "label": "Quirijn van Brekelenkam",
+      "description": "Dutch painter (1622-1668)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 35,
+      "qid": "Q809318",
+      "label": "Bartholomeus Breenbergh",
+      "description": "17th-century Dutch painter",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 36,
+      "qid": "Q26489391",
+      "label": "Bree Mills",
+      "description": "American director, screenwriter and producer of pornographic films",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 37,
+      "qid": "Q4960352",
+      "label": "Breezewood",
+      "description": "unincorporated community in Bedford County, Pennsylvania",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 38,
+      "qid": "Q15985271",
+      "label": "Breea",
+      "description": "genus of plants",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 39,
+      "qid": "Q47502400",
+      "label": "Gerome Breen",
+      "description": "researcher",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 40,
+      "qid": "Q109923688",
+      "label": "Breeders' Cup World Thoroughbred Championships",
+      "description": "2005 video game",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 41,
+      "qid": "Q97487918",
+      "label": "Breese Quinn",
+      "description": "particle physicist at University of Mississippi",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 42,
+      "qid": "Q52160997",
+      "label": "Bree Haze",
+      "description": "Latvian pornographic actress",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 43,
+      "qid": "Q37490428",
+      "label": "Breest",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 44,
+      "qid": "Q37325244",
+      "label": "Breeding",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 45,
+      "qid": "Q227675",
+      "label": "animal breeding",
+      "description": "procreation and rearing of animals under controlled conditions",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 46,
+      "qid": "Q15623573",
+      "label": "pigeon breed",
+      "description": "breed of pigeon",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 47,
+      "qid": "Q18968220",
+      "label": "Bree",
+      "description": "street in Rotterdam, the Netherlands",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 48,
+      "qid": "Q19967792",
+      "label": "Breel",
+      "description": "male given name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 49,
+      "qid": "Q101439435",
+      "label": "Breet",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Edoras": [
+    {
+      "rank": 0,
+      "qid": "Q2069869",
+      "label": "Edoras",
+      "description": "fictional city in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "Unfinished Tales"
+      ]
+    }
+  ],
+  "Minas Tirith": [
+    {
+      "rank": 0,
+      "qid": "Q308657",
+      "label": "Minas Tirith",
+      "description": "fictional city in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q2294726",
+      "label": "Minas Tirith",
+      "description": "",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q5770908",
+      "label": "Minas Tirith citadel",
+      "description": "",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 3,
+      "qid": "Q123501451",
+      "label": "Minas Tirith",
+      "description": "1988 role-playing game supplement",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q133859465",
+      "label": "MINAS TIRITH: a new tool for simulating radiation-induced DNA damage at the cell population level",
+      "description": "scientific article published on 24 January 2023",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q97197492",
+      "label": "Siege of Gondor",
+      "description": "fictional battle in The Lord of the Rings",
+      "signal": "universe",
+      "universe": [
+        "The Lord of the Rings",
+        "War of the Ring"
+      ]
+    }
+  ],
+  "Grey Havens": [
+    {
+      "rank": 0,
+      "qid": "Q1800282",
+      "label": "Grey Havens",
+      "description": "fictional port settlement in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "Appendices of The Lord of the Rings",
+        "Unfinished Tales"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q24970749",
+      "label": "Grey Havens Inn",
+      "description": "inn in Georgetown, United States of America",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Bag End": [
+    {
+      "rank": 0,
+      "qid": "Q1089103",
+      "label": "Bag-End",
+      "description": "Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Hobbit",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q26602047",
+      "label": "Bag End",
+      "description": "architectural structure in Slingsby, Ryedale, North Yorkshire, England, UK",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q4841365",
+      "label": "Bag Enderby",
+      "description": "village in Lincolnshire, England, UK",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q26671161",
+      "label": "Bag End Cottage",
+      "description": "cottage in Coulton, Ryedale, North Yorkshire, England, UK",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q26280926",
+      "label": "Bag End  Tharlings Cottage",
+      "description": "cottage in Oxted, Tandridge, Surrey, England, UK",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Isengard": [
+    {
+      "rank": 0,
+      "qid": "Q717079",
+      "label": "Isengard",
+      "description": "large fortress in J. R. R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q221072",
+      "label": "Isengard",
+      "description": "Norwegian black metal band",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q101351307",
+      "label": "Isengard von der Porten zu Montfort",
+      "description": "- Bef 1362",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q1491203",
+      "label": "Isengard von Hanau",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q110603863",
+      "label": "Isengard von Falkenstein",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q479019",
+      "label": "Isengard",
+      "description": "Swedish power-metal-band",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q22236578",
+      "label": "Isengard",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Orthanc": [
+    {
+      "rank": 0,
+      "qid": "Q1781719",
+      "label": "Orthanc",
+      "description": "Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "Isengard"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q7104382",
+      "label": "Orthanc",
+      "description": "lightweight DICOM server",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q85112004",
+      "label": "Orthanc",
+      "description": "Wikimedia disambiguation page",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Helm's Deep": [
+    {
+      "rank": 0,
+      "qid": "Q1641279",
+      "label": "Helm's Deep",
+      "description": "Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    }
+  ],
+  "Black Gate": [
+    {
+      "rank": 0,
+      "qid": "Q1995792",
+      "label": "Morannon",
+      "description": "fictional gate in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q2666226",
+      "label": "Black Gate",
+      "description": "Fantasy magazine",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q16294569",
+      "label": "Black Gate",
+      "description": "former city-gate in Dresden",
+      "signal": "none",
+      "universe": [
+        "Fortress Dresden"
+      ]
+    },
+    {
+      "rank": 3,
+      "qid": "Q16275139",
+      "label": "Black Gate",
+      "description": "Japanese manga series",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q48807634",
+      "label": "Kuromon",
+      "description": "mon (Japanese gate) in Tokyo National Museum",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q56291407",
+      "label": "Black Gate",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q119128259",
+      "label": "Black Gate",
+      "description": "painting by John Teasdale (1848–1926), Laing Art Gallery",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Cirith Ungol": [
+    {
+      "rank": 0,
+      "qid": "Q220938",
+      "label": "Cirith Ungol",
+      "description": "American heavy metal band",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 1,
+      "qid": "Q2266196",
+      "label": "Cirith Ungol",
+      "description": "fictional mountain pass",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        ""
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q18615005",
+      "label": "Cirith Ungol",
+      "description": "1087th strip of the webcomic xkcd",
+      "signal": "none",
+      "universe": [
+        "xkcd"
+      ]
+    },
+    {
+      "rank": 3,
+      "qid": "Q9088888",
+      "label": "Tower of Cirith Ungol",
+      "description": "fictional building",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    },
+    {
+      "rank": 4,
+      "qid": "Q25397376",
+      "label": "Cirith Ungol",
+      "description": "Wikimedia disambiguation page",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Fangorn Forest": [
+    {
+      "rank": 0,
+      "qid": "Q5111815",
+      "label": "Christopher \"Fangorn\" Baker",
+      "description": "English artist",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 1,
+      "qid": "Q754477",
+      "label": "Treebeard",
+      "description": "Ent from Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q1417506",
+      "label": "Fangorn",
+      "description": "forest located in the fictional world of Middle-earth, home of the Ents",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 3,
+      "qid": "Q19133878",
+      "label": "Fangorn",
+      "description": "street in Geldrop, the Netherlands",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q69549381",
+      "label": "Fangorn",
+      "description": "botanical garden in Armidale, New South Wales",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q126087805",
+      "label": "FANGORN",
+      "description": "FANGORN was a historically important programming language designed for linguistic analysis in the humanities",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q111119195",
+      "label": "Fangorn International Hostel",
+      "description": "hostel in Chongqing",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 7,
+      "qid": "Q124670712",
+      "label": "",
+      "description": "",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 8,
+      "qid": "Q41927462",
+      "label": "Fangorn Forest (F2): a machine learning approach to classify genes and genera in the family Geminiviridae.",
+      "description": "scientific article published on 30 September 2017",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 9,
+      "qid": "Q13081639",
+      "label": "Treebeard's Hill",
+      "description": "",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Two Towers"
+      ]
+    },
+    {
+      "rank": 10,
+      "qid": "Q398283",
+      "label": "Fangorn",
+      "description": "Wikimedia disambiguation page",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Weathertop": [
+    {
+      "rank": 0,
+      "qid": "Q901288",
+      "label": "Weathertop",
+      "description": "fictional hill in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Hobbit",
+        "The Lord of the Rings",
+        "The Silmarillion",
+        "Appendices of The Lord of the Rings"
+      ]
+    }
+  ],
+  "Amon Hen": [
+    {
+      "rank": 0,
+      "qid": "Q2396866",
+      "label": "Amon Hen",
+      "description": "fictional place",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q4747516",
+      "label": "Amon Henry Wilds",
+      "description": "English architect",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Emyn Muil": [
+    {
+      "rank": 0,
+      "qid": "Q2339170",
+      "label": "Emyn Muil",
+      "description": "fictional mountain in J.R.R. Tolkien's Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    }
+  ],
+  "Dead Marshes": [
+    {
+      "rank": 0,
+      "qid": "Q513414",
+      "label": "Dead Marshes",
+      "description": "fictional marsh from Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "Nindalf"
+      ]
+    }
+  ],
+  "Mount Doom": [
+    {
+      "rank": 0,
+      "qid": "Q982944",
+      "label": "Mount Doom",
+      "description": "fictional volcano in Middle-earth",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q137380160",
+      "label": "Mount Doom",
+      "description": "bouldering route in Austria",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q119584653",
+      "label": "Mount Doom*",
+      "description": "painting by Caroline Hulse (b.1949), West Greenwich Library, Greenwich Library Service",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Undying Lands": [
+    {
+      "rank": 0,
+      "qid": "Q10380801",
+      "label": "Undying Lands",
+      "description": "",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    }
+  ],
+  "One Ring": [
+    {
+      "rank": 0,
+      "qid": "Q19852",
+      "label": "One Ring",
+      "description": "fictional object from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings",
+        "Of the Rings of Power and the Third Age",
+        "The Hobbit",
+        "Appendices of The Lord of the Rings",
+        "Rings of Power"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q67910755",
+      "label": "1-ring heterocyclic compounds",
+      "description": "organic compounds that contain a single ring structure, made up of carbon and one or more additional elements",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q7093155",
+      "label": "One Ring Zero",
+      "description": "US musical ensemble",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q77752816",
+      "label": "One ring to rule a superfamily of E3 ubiquitin ligases",
+      "description": "scientific article published on 01 April 1999",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q36143730",
+      "label": "One ring to rule them all: Trafficking of heme and heme synthesis intermediates in the metazoans",
+      "description": "scientific article published on May 8, 2012",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q24594294",
+      "label": "One ring or two? Determination of ring number in carotenoids by lycopene epsilon-cyclases",
+      "description": "scientific article published on 27 February 2001",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q38202965",
+      "label": "One ring to rule them all? Genome sequencing provides new insights into the ‘master circle’ model of plant mitochondrial DNA structure",
+      "description": "scientific article published on December 1, 2013",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Sting": [
+    {
+      "rank": 0,
+      "qid": "Q483203",
+      "label": "Sting",
+      "description": "British musician (born 1951)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 1,
+      "qid": "Q44640",
+      "label": "Sting",
+      "description": "American professional wrestler",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q54911704",
+      "label": "bites and stings",
+      "description": "injuries inflicted by the teeth or poisoning caused by venoms of animals",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q2983159",
+      "label": "Sting",
+      "description": "Japanese game development studio",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q116730521",
+      "label": "Sting",
+      "description": "2023 studio album by Emarosa",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q62665",
+      "label": "",
+      "description": "1973 film by George Roy Hill",
+      "signal": "none",
+      "universe": [
+        "National Film Registry"
+      ]
+    },
+    {
+      "rank": 6,
+      "qid": "Q657076",
+      "label": "stinger",
+      "description": "organ",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 7,
+      "qid": "Q6283446",
+      "label": "sting operation",
+      "description": "deceptive way to catch a person committing a crime",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 8,
+      "qid": "Q18055374",
+      "label": "STING1",
+      "description": "protein-coding gene in the species Homo sapiens",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 9,
+      "qid": "Q155909",
+      "label": "Urtica dioica",
+      "description": "species of plant",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 10,
+      "qid": "Q7405894",
+      "label": "Salt Lake Sting",
+      "description": "defunct American soccer club",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 11,
+      "qid": "Q20152",
+      "label": "Sting",
+      "description": "artefact from J. R. R. Tolkien's fantasy universe",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Hobbit",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 12,
+      "qid": "Q110035557",
+      "label": "Sting",
+      "description": "episode of Saturday Night Live (S16 E11)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 13,
+      "qid": "Q677353",
+      "label": "Stinger",
+      "description": "1986 video game",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 14,
+      "qid": "Q64019544",
+      "label": "Stimulator of interferon response cGAMP interactor 1",
+      "description": "protein found in Danio rerio",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 15,
+      "qid": "Q25096263",
+      "label": "Sting",
+      "description": "album by Stellar",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 16,
+      "qid": "Q36905169",
+      "label": "Sting",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 17,
+      "qid": "Q111395863",
+      "label": "STiNG format",
+      "description": "file format",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 18,
+      "qid": "Q29720274",
+      "label": "aub",
+      "description": "protein-coding gene in the species Drosophila melanogaster",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 19,
+      "qid": "Q29813669",
+      "label": "Sting Dmel_CG1667",
+      "description": "protein found in Drosophila melanogaster",
+      "signal": "none",
+      "universe": [
+        "Stimulator of interferon genes protein",
+        "Stimulator of interferon genes protein, C-terminal domain superfamily",
+        "Stimulator of interferon genes protein, C-terminal domain, protein family"
+      ]
+    },
+    {
+      "rank": 20,
+      "qid": "Q24778197",
+      "label": "Stimulator of interferon genes protein",
+      "description": "InterPro Family",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 21,
+      "qid": "Q17079047",
+      "label": "sting",
+      "description": "short musical phrase",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 22,
+      "qid": "Q1000804",
+      "label": "sting",
+      "description": "short percussion sequence accompanying a joke",
+      "signal": "none",
+      "universe": [
+        "music terminology"
+      ]
+    },
+    {
+      "rank": 23,
+      "qid": "Q18265523",
+      "label": "Sting1",
+      "description": "protein-coding gene in the species Mus musculus",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 24,
+      "qid": "Q16335169",
+      "label": "STING",
+      "description": "software for analysis of the relationship between protein sequence, structure, function, and stability",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 25,
+      "qid": "Q5089416",
+      "label": "Cheeseekau",
+      "description": "Kispoko Shawnee chief",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 26,
+      "qid": "Q50811626",
+      "label": "Trendovi u Poslovanju",
+      "description": "Academic journal published by Visoka poslovna škola strukovnih studija Prof. dr Radomir Bojković, Kruševac, covering the subjects: Social Sciences: Commerce: Business",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 27,
+      "qid": "Q7617410",
+      "label": "Sting",
+      "description": "American-bred Thoroughbred racehorse",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 28,
+      "qid": "Q37497249",
+      "label": "Stingley",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 29,
+      "qid": "Q12681052",
+      "label": "Template:Sting",
+      "description": "navigation template",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 30,
+      "qid": "Q12617475",
+      "label": "Sting",
+      "description": "South Korean pro gamer",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 31,
+      "qid": "Q25211000",
+      "label": "Sting",
+      "description": "2016 single by Stellar",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 32,
+      "qid": "Q73703799",
+      "label": "Sting",
+      "description": "chapter 302 of Detective Conan manga",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 33,
+      "qid": "Q1765633",
+      "label": "Stinga",
+      "description": "genus of insects",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 34,
+      "qid": "Q83593903",
+      "label": "Stingelin",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 35,
+      "qid": "Q37238040",
+      "label": "Stingo",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 36,
+      "qid": "Q36996393",
+      "label": "Stinger",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 37,
+      "qid": "Q420237",
+      "label": "Pieter Cornelisz van Slingelandt",
+      "description": "Dutch Golden Age painter (1640-1691)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 38,
+      "qid": "Q7766537",
+      "label": "The Sting",
+      "description": "1992 film",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 39,
+      "qid": "Q7617411",
+      "label": "Sting Energy Drink",
+      "description": "energy Drink",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 40,
+      "qid": "Q19363458",
+      "label": "Sting",
+      "description": "2015 single by Eric Saade",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 41,
+      "qid": "Q114565991",
+      "label": "Sting",
+      "description": "2022 single by Fletcher",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 42,
+      "qid": "Q67808054",
+      "label": "STING investiční fond s proměnným základním kapitálem",
+      "description": "Czech company",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 43,
+      "qid": "Q29718052",
+      "label": "Sting",
+      "description": "protein-coding gene in the species Drosophila melanogaster",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 44,
+      "qid": "Q53673441",
+      "label": "Stinga",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 45,
+      "qid": "Q7617423",
+      "label": "Stinger",
+      "description": "1983 video game",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 46,
+      "qid": "Q7617408",
+      "label": "Sting: The Secret Operations",
+      "description": "2008 video game",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 47,
+      "qid": "Q108854363",
+      "label": "Stinglhamber",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 48,
+      "qid": "Q127768",
+      "label": "Meliponini",
+      "description": "stingless bees (stunted stinger) tribe of insects from honey bees family",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 49,
+      "qid": "Q83440807",
+      "label": "Stinglhammer",
+      "description": "family name",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Narsil": [
+    {
+      "rank": 0,
+      "qid": "Q20149",
+      "label": "Narsil",
+      "description": "sword from The Lord of the Rings series",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q121494091",
+      "label": "Narsil",
+      "description": "Czech Atari ST diskmagazine",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q2470786",
+      "label": "Narsilion",
+      "description": "Spanish band",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q14917772",
+      "label": "Andúril",
+      "description": "sword from The Lord of the Rings series",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 4,
+      "qid": "Q746728",
+      "label": "Two Trees of Valinor",
+      "description": "group of fictional trees from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion",
+        "Appendices of The Lord of the Rings"
+      ]
+    }
+  ],
+  "Andúril": [
+    {
+      "rank": 0,
+      "qid": "Q14917772",
+      "label": "Andúril",
+      "description": "sword from The Lord of the Rings series",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q29819499",
+      "label": "Dalmatian Dmel_CG8374",
+      "description": "protein found in Drosophila melanogaster",
+      "signal": "none",
+      "universe": [
+        "Sororin protein"
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q116148415",
+      "label": "Andurilvirus",
+      "description": "genus of viruses",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q61918830",
+      "label": "",
+      "description": "American defense contractor",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q4760313",
+      "label": "Anduril",
+      "description": "data analysis framework",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q116160818",
+      "label": "Andurilvirus erebor",
+      "description": "species of virus",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q116160819",
+      "label": "Andurilvirus finwe",
+      "description": "species of virus",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Phial of Galadriel": [
+    {
+      "rank": 0,
+      "qid": "Q3744329",
+      "label": "Phial of Galadriel",
+      "description": "fictional object",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    }
+  ],
+  "Palantír": [
+    {
+      "rank": 0,
+      "qid": "Q2047336",
+      "label": "Palantir Technologies",
+      "description": "American software and services company, specializing in data analysis",
+      "signal": "none",
+      "universe": [
+        "Russell 1000 Index",
+        "list of companies involved in the Gaza war",
+        "S&P 100",
+        "Nasdaq-100"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q724417",
+      "label": "Palantír",
+      "description": "fictional object from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 2,
+      "qid": "Q2339182",
+      "label": "Tar-Palantir",
+      "description": "fictional character from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion",
+        "Appendices of The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 3,
+      "qid": "Q116148467",
+      "label": "Palantirivirus",
+      "description": "genus of viruses",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q96212573",
+      "label": "Palantir Gotham",
+      "description": "data mining software",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q116160849",
+      "label": "Palantirivirus imlardis",
+      "description": "species of virus",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q19404767",
+      "label": "Palantir",
+      "description": "street in Geldrop, the Netherlands",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Ring of Barahir": [
+    {
+      "rank": 0,
+      "qid": "Q2472094",
+      "label": "Ring of Barahir",
+      "description": "fictional object from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Silmarillion",
+        "The Lord of the Rings",
+        "Beren and Lúthien"
+      ]
+    }
+  ],
+  "War of the Ring": [
+    {
+      "rank": 0,
+      "qid": "Q1646073",
+      "label": "War of the Ring",
+      "description": "fictional war from J.R.R. Tolkien's legendarium",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "Appendices of The Lord of the Rings",
+        "Third Age"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q913720",
+      "label": "War of the Ring",
+      "description": "2004 board game",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 2,
+      "qid": "Q7968700",
+      "label": "War of the Ring",
+      "description": "board game (SPI 1977)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 3,
+      "qid": "Q42552921",
+      "label": "War of the Ring: The Game of Middle Earth",
+      "description": "board wargame (FGU 1976)",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 4,
+      "qid": "Q2031084",
+      "label": "The Lord of the Rings: War of the Ring",
+      "description": "2003 video game",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 5,
+      "qid": "Q124709227",
+      "label": "War of the Ring Collector's Edition",
+      "description": "2010 board game",
+      "signal": "none",
+      "universe": []
+    },
+    {
+      "rank": 6,
+      "qid": "Q126679398",
+      "label": "War of the Ring: The Card Game",
+      "description": "2022 boardgame",
+      "signal": "none",
+      "universe": []
+    }
+  ],
+  "Council of Elrond": [
+    {
+      "rank": 0,
+      "qid": "Q2631743",
+      "label": "the Council of Elrond",
+      "description": "meeting in the Lord of the Rings",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Fellowship of the Ring",
+        "The Lord of the Rings"
+      ]
+    },
+    {
+      "rank": 1,
+      "qid": "Q4778520",
+      "label": "Aníron",
+      "description": "song composed by Enya performed by Enya",
+      "signal": "none",
+      "universe": [
+        ""
+      ]
+    }
+  ],
+  "Battle of Helm's Deep": [
+    {
+      "rank": 0,
+      "qid": "Q1764229",
+      "label": "Battle of the Hornburg",
+      "description": "fictional battle",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    }
+  ],
+  "Battle of the Pelennor Fields": [
+    {
+      "rank": 0,
+      "qid": "Q931519",
+      "label": "Battle of the Pelennor Fields",
+      "description": "fictional battle",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium",
+        "The Lord of the Rings"
+      ]
+    }
+  ],
+  "Battle of the Morannon": [
+    {
+      "rank": 0,
+      "qid": "Q2070581",
+      "label": "Battle of the Morannon",
+      "description": "Fictional battle in The Lord of the Rings by J. R. R. Tolkien",
+      "signal": "universe",
+      "universe": [
+        "Tolkien's legendarium"
+      ]
+    }
+  ],
+  "Scouring of the Shire": [
+    {
+      "rank": 0,
+      "qid": "Q7762658",
+      "label": "The Scouring of the Shire",
+      "description": "penultimate chapter of The Lord of the Rings",
+      "signal": "description",
+      "universe": [
+        "The Return of the King"
+      ]
+    }
+  ]
+}
